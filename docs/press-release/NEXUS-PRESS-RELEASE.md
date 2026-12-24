@@ -1,76 +1,54 @@
-# NEXUS — AI Production Incident Intelligence Platform
-### Press & GitHub Release Announcement
+# Introducing NEXUS: Production Incident Intelligence Built for Real Engineering Teams
 
-**Detect. Investigate. Understand. Resolve.**
+Every on-call engineer knows the drill when production goes sideways. You open one tab for error tracking, another for logs, a third for infrastructure metrics, and then you dig through recent CI/CD runs trying to figure out which deploy actually broke things. By the time you piece the timeline together, your users have already felt the impact.
 
----
+We built **NEXUS** to end that guesswork.
 
-## Overview: What NEXUS Is & What It Does
-
-**NEXUS** is a B2B, multi-tenant **AI Production Incident Intelligence Platform** built to help engineering teams detect abnormal production behavior, correlate failures across services and releases, and investigate root causes using verifiable evidence before taking action.
-
-Instead of forcing engineers to jump across separate log viewers, metric dashboards, error trackers, and CI/CD deployment logs during an outage, NEXUS unifies application **errors, logs, metrics, and deployment events** into a single, tenant-isolated incident lifecycle—combining deterministic correlation with an **evidence-pack-first** AI investigation workflow.
+NEXUS is a multi-tenant AI production incident intelligence platform designed to detect abnormal behavior, connect the dots across services and recent releases, and surface concrete, verifiable evidence so engineers can fix root causes fast.
 
 ---
 
-## How NEXUS Works
+## What NEXUS Does and How It Works
 
-NEXUS is architected as a **modular monolith with a dedicated worker entrypoint** (NestJS API + NestJS Worker, Next.js Web UI, and PostgreSQL with `pg-boss` as a durable queue):
+Under the hood, NEXUS runs as a modular monolith with a dedicated worker process (NestJS API and Worker, a Next.js dashboard, and PostgreSQL paired with `pg-boss` for durable background jobs). Here is how a single failure moves through the system:
 
-1. **Authenticated, Credential-Derived Ingestion**
-   - Applications send exceptions and telemetry through the thin Node.js SDK (`@nexus-monitor/node` via `POST /api/v1/ingest/events`), standard **OTLP/HTTP** exporters (`/api/v1/otlp/v1/logs` and `/v1/metrics`), or CI/CD pipelines (`POST /api/v1/ingest/deployments`).
-   - Organization, project, and environment identity are **derived strictly from the verified project API key**—never trusted from client-supplied payload fields.
-2. **Transactional Durability (`202 Accepted` = Committed)**
-   - Incoming batches are validated, checked against per-project rate limits, monthly tenant quotas, and overload admission controls, then written to `ingest_requests` and enqueued into `pg-boss` **within the same PostgreSQL transaction**.
-   - Workers process events asynchronously with at-least-once semantics, idempotent database writes (`ON CONFLICT DO NOTHING`), and 72-hour replay support.
-3. **Deterministic Grouping, Rules & Correlation**
-   - **Error Grouping:** Node.js stack traces are normalized into deterministic fingerprints (`error_groups`), tracking `first_seen_release`, `last_seen_release`, and automatic regression detection.
-   - **Rule Evaluation:** Both fast-path triggers (on new or regressed error groups) and scheduled sweeps (`RuleSweeper`) evaluate error-count and metric-threshold rules to open or update incidents safely using advisory locks and optimistic concurrency.
-   - **Service & Deployment Correlation:** `correlator_version=1` links related signals by shared trace ID and one-hop inferred or declared service dependencies (`peer.service` / trace co-occurrence), while `DeploymentCorrelator` surfaces recent releases as suspect changes.
-4. **Alerting & Evidence-Pack-First Investigation**
-   - Incidents route notifications to SSRF-validated, HMAC-signed webhooks and email channels.
-   - Redacted telemetry is assembled into structured evidence packs for investigation, keeping a strict boundary between **observed facts, hypotheses, and human-approved actions**.
+1. **Zero-Trust Ingestion:** Applications report exceptions, logs, metrics, and deployment events using our lightweight Node.js SDK (`@nexus-monitor/node`), standard **OTLP/HTTP** exporters, or CI hooks. Every incoming request is authenticated via a project API key, and your organization, project, and environment are derived directly from that credential on the server.
+2. **Durable by Default:** When an event batch arrives, NEXUS validates it, checks rate limits and quotas, stores the raw request, and queues a background job inside the **same PostgreSQL transaction**. Returning `202 Accepted` means the data is safely committed, with idempotent retries and 72-hour replay if anything downstream needs a second pass.
+3. **Noise Reduction and Deterministic Correlation:** Raw exceptions are normalized into deterministic fingerprints so identical errors group together cleanly. Fast-path and scheduled rules evaluate thresholds in the background, while our deterministic correlator links related failures using trace IDs, one-hop service dependencies, and recent deployment events.
+4. **Evidence Before Conclusions:** Alerts go out through SSRF-checked, HMAC-signed webhooks and email. When AI investigation runs, it works strictly from redacted evidence packs, keeping observed facts, hypotheses, and human-approved actions clearly separated.
 
 ---
 
-## Key Benefits for Engineering Teams
+## Why It Matters: Benefits, Speed, and Lower Complexity
 
-- **Faster Incident Triage:** All signals—stack traces, surrounding logs, metric spikes, and recent deployments—are correlated into one incident timeline.
-- **Zero Vendor-Lock-In Telemetry:** Supports both the lightweight `@nexus-monitor/node` SDK and standard OTLP/HTTP (protobuf and JSON).
-- **Multi-Tenant Security by Design:** Enforces PostgreSQL Row-Level Security (RLS) with transaction-local tenant context (`withTenant`), server-side RBAC, encrypted channel secrets (AES-256-GCM), and pre-storage secret scrubbing.
+The biggest cost in an outage isn't the fix itself; it's the time spent searching for what changed. NEXUS cuts down both investigation time and operational overhead:
 
----
-
-## Saving Time & Reducing Investigation Complexity
-
-During a production outage, the biggest bottleneck is **manual search and context-switching**. NEXUS reduces both operational time and query complexity through:
-
-- **Noise Collapse via Fingerprinting:** Thousands of identical runtime exceptions collapse into a single `error_group` with occurrence counts and release metadata, so engineers inspect one root issue instead of thousands of raw events.
-- **Fast-Path Rule Triggers:** Rather than polling entire tables on slow intervals, error-group writes enqueue fast-path rule checks inside the same tenant transaction for immediate detection.
-- **Keyset Cursor Pagination:** Log queries use HMAC-bound keyset cursors instead of expensive `OFFSET` scans, keeping pagination predictable as log volume grows.
-- **Deterministic One-Hop Correlation:** Linking errors to incidents via trace IDs and effective one-hop service dependencies eliminates manual cross-service log grepping.
+- **Thousands of alerts become one clear issue:** Error fingerprinting collapses repetitive stack traces into a single `error_group` with occurrence counts and release history.
+- **No slow polling loops:** Writing an error group triggers a fast-path rule check inside the same tenant transaction, catching spikes right away instead of waiting for heavy full-table scans.
+- **Predictable log queries at scale:** Log pagination relies on HMAC-bound keyset cursors rather than `OFFSET` scans, keeping query performance steady as data grows.
+- **Cross-service context without manual grepping:** Deterministic trace and dependency correlation connects upstream errors to downstream symptoms automatically.
 
 ---
 
-## Improving Code Quality & Engineering Discipline
+## Raising the Bar on Code Quality
 
-NEXUS is built to raise code quality both in the platform itself and in the teams that adopt it:
+NEXUS doesn't just monitor production; it enforces cleaner engineering habits across the codebase:
 
-- **Enforced Module Boundaries:** CI validates module imports against the ADR-001 allowed-dependency matrix using `dependency-cruiser`, preventing accidental tight coupling and circular dependencies.
-- **Release-Aware Error Tracking:** Every error group tracks `first_seen_release` and `last_seen_release`, giving developers immediate feedback on which commit or release introduced a bug or caused a regression.
-- **Reproducible Failure Lab:** NEXUS includes a dedicated Failure Lab (`apps/failure-lab` and `tools/failure-lab-capture`) with seeded, hand-labeled failure scenarios and real-SDK error fixtures so detection and grouping accuracy are measured against real baselines rather than assumptions.
-- **Route-by-Role Verification:** Server-side RBAC and cross-tenant isolation are verified by automated test matrices rather than UI-only checks.
+- **Strict module boundaries:** CI checks imports against an allowed-dependency matrix (`dependency-cruiser`), stopping tight coupling and circular imports before they ever merge.
+- **Release-aware debugging:** Every error group tracks `first_seen_release` and `last_seen_release`, making it obvious which commit introduced a bug or triggered a regression.
+- **Measured with a real Failure Lab:** Instead of guessing whether detection works, we test against seeded, hand-labeled failure scenarios and real SDK error fixtures in `apps/failure-lab` and `tools/failure-lab-capture`.
+- **Verified multi-tenant isolation:** PostgreSQL Row-Level Security (`withTenant`) and server-side RBAC are backed by automated route-by-role test matrices.
 
 ---
 
-## Keeping Production Resilient & Preventing Outages
+## Keeping Production Safe and Resilient
 
-NEXUS is designed so that **neither telemetry monitoring nor bad releases silently break production**:
+Monitoring should never become the reason your app slows down or crashes. NEXUS is engineered to protect live traffic:
 
-- **Non-Blocking Telemetry Path:** Application services never wait on rule evaluation, correlation, or AI synthesis. Ingestion returns `202` as soon as the batch is durably committed, protecting host application latency.
-- **Overload & Quota Protection:** Built-in admission control, per-project rate limits, and a 500-series-per-project metric cap prevent noisy services from exhausting shared database resources.
-- **Poison-Event Isolation & Safe Partitioning:** Malformed or unsupported events are isolated as `PoisonError`s without crashing worker loops, and time-series retention uses `DETACH PARTITION ... CONCURRENTLY` with `lock_timeout` to avoid blocking live production queries.
-- **Rapid Regression & Deployment Correlation:** By tying error spikes and regressions directly to recent deployment events, teams catch faulty releases early and resolve issues before they cascade into prolonged outages.
+- **Non-blocking telemetry:** Host applications get an immediate `202` once the batch is committed; rule evaluation, correlation, and AI synthesis happen completely off the request path.
+- **Built-in blast-radius limits:** Per-project rate limits, overload admission control, and a 500-series-per-project metric cap stop a noisy service from overwhelming the database.
+- **Graceful fault isolation:** Corrupt or unsupported payloads are quarantined as `PoisonError`s without taking down worker queues, and time-series cleanup uses `DETACH PARTITION ... CONCURRENTLY` with a `lock_timeout` so maintenance never locks live queries.
+- **Catching bad deploys early:** Tying error spikes and regressions directly to deployment events helps teams spot faulty releases and roll back before a minor bug turns into a full outage.
 
 ---
 
