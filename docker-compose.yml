@@ -1,0 +1,33 @@
+# Local development only (Phase 1). PostgreSQL 17 (PostgreSQL 16 is also validated: ADR-002).
+services:
+  postgres:
+    image: postgres:17
+    container_name: nexus-postgres
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nexus_dev_superuser}
+      POSTGRES_DB: nexus
+      NEXUS_OWNER_PASSWORD: ${NEXUS_OWNER_PASSWORD:-owner_dev_pw}
+      NEXUS_APP_PASSWORD: ${NEXUS_APP_PASSWORD:-app_dev_pw}
+      NEXUS_WORKER_PASSWORD: ${NEXUS_WORKER_PASSWORD:-worker_dev_pw}
+      NEXUS_MAINT_PASSWORD: ${NEXUS_MAINT_PASSWORD:-maint_dev_pw}
+    ports:
+      - "${POSTGRES_PORT:-55432}:5432"
+    command:
+      - postgres
+      - -c
+      - max_connections=200
+      - -c
+      - timezone=UTC
+      - -c
+      - synchronous_commit=on
+    volumes:
+      - nexus_pgdata:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d nexus"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  nexus_pgdata:

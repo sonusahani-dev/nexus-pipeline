@@ -1,0 +1,20 @@
+// Public surface of the platform module (ADR-001): other modules import only from here.
+export * from './tokens.js';
+export * from './problem.js';
+export * from './queue.js';
+export * from './config.js';
+export { PlatformModule } from './platform.module.js';
+export { installQueues } from './queue-install.js';
+export * from './security.js';
+export * from './authz.js';
+export * from './audit.js';
+export * from './client-ip.js';
+export * from './org-lifecycle.js';
+export * from './mail.js';
+export * from './event-writers.js';
+export * from './poison.js';
+export * from './job-queues.js';
+export * from './jobs.js';
+export { JobsModule } from './jobs.module.js';
+export * from './crypto.js';
+export * from './org-gate.js';

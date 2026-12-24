@@ -1,0 +1,43 @@
+{
+  "name": "@nexus/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "NestJS modular monolith: HTTP entrypoint (src/main.ts) and worker entrypoint (src/worker.ts)",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/main.js",
+    "start:worker": "node dist/worker.js",
+    "queue:install": "tsx src/cli/queue-install.ts",
+    "seed": "tsx src/cli/seed.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@nexus/database": "workspace:*",
+    "@nexus/shared": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "nodemailer": "10.3.1",
+    "pg": "^8.23.1",
+    "pg-boss": "^12.38.2",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^11.2.10",
+    "@nexus-monitor/node": "workspace:*",
+    "@swc/core": "^1.13.0",
+    "@types/express": "^5.0.0",
+    "@types/node": "^24.0.0",
+    "@types/nodemailer": "8.0.2",
+    "@types/pg": "^8.15.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "unplugin-swc": "^1.5.0",
+    "vitest": "^3.2.0"
+  }
+}

@@ -1,0 +1,38 @@
+# dependencies
+node_modules/
+spikes/node_modules/
+
+# build output
+dist/
+.next/
+out/
+*.tsbuildinfo
+coverage/
+
+# secrets and local env (only .env.example is tracked)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# database files
+*.sqlite
+*.sqlite3
+*.db
+pgdata/
+postgres-data/
+
+# generated fixtures
+spikes/*/fixtures/
+
+# logs / OS / editor
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# local agent tooling state
+.claude/settings.local.json

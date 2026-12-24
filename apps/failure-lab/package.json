@@ -1,0 +1,14 @@
+{
+  "name": "@nexus/failure-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "NEXUS Failure Lab (Phase 4, B4b): scenario specifications, hand-written labels, seeded deterministic signal generation and the dataset v1 format. Plain Node ESM, no third-party dependencies.",
+  "scripts": {
+    "test": "node --test",
+    "generate": "node src/cli/generate.mjs"
+  },
+  "dependencies": {
+    "@nexus/shared": "workspace:*"
+  }
+}

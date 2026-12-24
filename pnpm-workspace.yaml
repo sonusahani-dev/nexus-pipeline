@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+# spikes/ is deliberately NOT part of the workspace: it is preserved validation evidence with its own npm lockfile.
+
+# pnpm blocks dependency build scripts by default. Only these two, both required by the toolchain, are allowed:
+#   @swc/core (decorator metadata for NestJS under vitest), esbuild (tsx / vitest).
+allowBuilds:
+  "@swc/core": true
+  esbuild: true

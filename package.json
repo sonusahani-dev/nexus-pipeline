@@ -1,0 +1,30 @@
+{
+  "name": "nexus",
+  "private": true,
+  "version": "0.1.0",
+  "description": "NEXUS: AI production incident intelligence platform (monorepo root)",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=22.12.0",
+    "pnpm": ">=12.21.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r --workspace-concurrency=1 test",
+    "boundaries": "node tools/boundaries/gen-config.mjs && depcruise --config tools/boundaries/.dependency-cruiser.cjs --validate --output-type err apps/api/src",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter @nexus/database migrate",
+    "queue:install": "pnpm --filter @nexus/api queue:install",
+    "db:seed": "pnpm --filter @nexus/api seed",
+    "e2e": "node tools/e2e/run.mjs",
+    "dev:api": "pnpm --filter @nexus/api start",
+    "dev:worker": "pnpm --filter @nexus/api start:worker",
+    "dev:web": "pnpm --filter @nexus/web dev"
+  },
+  "devDependencies": {
+    "dependency-cruiser": "^18.7.2",
+    "typescript": "^5.9.0"
+  }
+}
