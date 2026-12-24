@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
+import { Button } from './ui';
 import { timeAgo } from '../lib/format';
 import { absoluteTime, type ListFilters } from '../app/orgs/[orgId]/incidents/logic';
 import type { IncidentListItem, IncidentPage } from '../app/orgs/[orgId]/incidents/api';
@@ -52,10 +53,10 @@ export function IncidentTable({ orgId, initial, filters, projectNames, envNames,
   }, [poll, router]);
   return (
     <>
-      <p>
-        <button type="button" onClick={() => router.refresh()}>Refresh</button>{' '}
-        <label><input type="checkbox" checked={poll} onChange={(e) => setPoll(e.target.checked)} /> Auto-refresh every 10 s</label>
-      </p>
+      <div className="nx-toolbar">
+        <Button type="button" variant="secondary" size="sm" onClick={() => router.refresh()}>Refresh</Button>
+        <label className="nx-checkbox-label"><input type="checkbox" checked={poll} onChange={(e) => setPoll(e.target.checked)} /> Auto-refresh every 10 s</label>
+      </div>
       <IncidentRows orgId={orgId} items={items} projectNames={projectNames} envNames={envNames} memberNames={memberNames} />
       {error && <div className="error" role="alert">{error}</div>}
       {cursor && (

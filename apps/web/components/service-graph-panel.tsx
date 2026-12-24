@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ActionForm } from './action-form';
 import type { DepEdge, GraphNode } from '../lib/dependencies-api';
+import { Input, Select } from './ui';
 import type { FormAction } from '../lib/form-state';
 import { timeAgo } from '../lib/format';
 import { can, type Role } from '../lib/rbac';
@@ -88,10 +89,10 @@ export function DependencyEditor({ orgId, projectId, nodes, role, action }: { or
       <h2>Declare a dependency</h2>
       <ActionForm action={action} submit="Declare">
         {hidden(orgId, projectId)}
-        <label>Service <select name="source" aria-label="Dependent service" defaultValue={nodes[0]!.service_id}>{options}</select></label>
+        <label>Service <Select name="source" aria-label="Dependent service" defaultValue={nodes[0]!.service_id}>{options}</Select></label>
         <span>depends on</span>
-        <label>Service <select name="target" aria-label="Depended-on service" defaultValue={nodes[1]!.service_id}>{options}</select></label>
-        <label>Note (optional) <input name="note" maxLength={500} /></label>
+        <label>Service <Select name="target" aria-label="Depended-on service" defaultValue={nodes[1]!.service_id}>{options}</Select></label>
+        <label>Note (optional) <Input name="note" maxLength={500} /></label>
       </ActionForm>
     </section>
   );

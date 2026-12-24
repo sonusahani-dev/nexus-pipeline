@@ -1,5 +1,6 @@
 'use client';
 import { useState, useTransition } from 'react';
+import { Button, Input, Select } from './ui';
 import { can, type Role } from '../lib/rbac';
 import { RESOLUTION_TYPES, SEVERITIES, SUPPRESSION_MAX_S, type IncidentStatus } from '../lib/incidents';
 import { needsDialog, offeredTransitions, suppressUntil, transitionLabel, validateTransition, type TransitionForm } from '../app/orgs/[orgId]/incidents/logic';
@@ -32,10 +33,10 @@ export function TransitionDialog({ to, onSubmit, onCancel, pending }: { to: Inci
       {to === 'resolved' && (
         <>
           <label>Resolution type{' '}
-            <select name="resolution_type" value={type} required onChange={(e) => setType(e.target.value)}>
+            <Select name="resolution_type" value={type} required onChange={(e) => setType(e.target.value)}>
               <option value="">choose...</option>
               {RESOLUTION_TYPES.map((r) => <option key={r} value={r}>{r}</option>)}
-            </select>
+            </Select>
           </label>
           <label>Resolution note <textarea name="resolution_note" value={note} maxLength={4000} required onChange={(e) => setNote(e.target.value)} /></label>
         </>
@@ -72,29 +73,29 @@ export function IncidentControls({ role, status, severity, version, assigneeId, 
       {dialog && <TransitionDialog to={dialog} pending={pending} onCancel={() => setDialog(null)} onSubmit={(f) => run(() => actions.transition(version, f))} />}
       <p>
         <label>Severity{' '}
-          <select value={severity} disabled={pending} onChange={(e) => run(() => actions.setSeverity(version, e.target.value))}>
+          <Select value={severity} disabled={pending} onChange={(e) => run(() => actions.setSeverity(version, e.target.value))}>
             {SEVERITIES.map((s) => <option key={s} value={s}>{s}</option>)}
-          </select>
+          </Select>
         </label>{' '}
         <label>Assignee{' '}
-          <select value={assigneeId ?? ''} disabled={pending} onChange={(e) => run(() => actions.assign(version, e.target.value || null))}>
+          <Select value={assigneeId ?? ''} disabled={pending} onChange={(e) => run(() => actions.assign(version, e.target.value || null))}>
             <option value="">unassigned</option>
             {members.map((m) => <option key={m.userId} value={m.userId}>{m.name || m.email}</option>)}
-          </select>
+          </Select>
         </label>
       </p>
       <div>
         {suppressed ? (
-          <button type="button" disabled={pending} onClick={() => run(() => actions.unsuppress(version))}>Remove suppression{suppressedUntil ? ` (until ${suppressedUntil})` : ''}</button>
+          <Button type="button" variant="secondary" disabled={pending} onClick={() => run(() => actions.unsuppress(version))}>Remove suppression{suppressedUntil ? ` (until ${suppressedUntil})` : ''}</Button>
         ) : (
           <form onSubmit={(e) => { e.preventDefault(); run(() => actions.suppress(version, suppressUntil(Number(hours)), reason)); }}>
             <label>Suppress notifications for{' '}
-              <select value={hours} onChange={(e) => setHours(e.target.value)}>
+              <Select value={hours} onChange={(e) => setHours(e.target.value)}>
                 {[1, 4, 12, SUPPRESSION_MAX_S / 3600].map((h) => <option key={h} value={String(h)}>{h} h</option>)}
-              </select>
+              </Select>
             </label>{' '}
-            <input name="reason" placeholder="reason" value={reason} maxLength={500} required onChange={(e) => setReason(e.target.value)} aria-label="Suppression reason" />{' '}
-            <button type="submit" disabled={pending}>Suppress</button>
+            <Input name="reason" placeholder="reason" value={reason} maxLength={500} required onChange={(e) => setReason(e.target.value)} aria-label="Suppression reason" />{' '}
+            <Button type="submit" disabled={pending}>Suppress</Button>
           </form>
         )}
       </div>

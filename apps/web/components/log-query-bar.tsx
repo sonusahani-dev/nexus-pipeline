@@ -1,5 +1,6 @@
 'use client';
 import type { ReactNode } from 'react';
+import { Button, Input, Select } from './ui';
 
 export const LEVELS = ['debug', 'info', 'warn', 'error', 'fatal'] as const;
 export const RANGES = [{ id: '15m', label: '15 min', ms: 15 * 60_000 }, { id: '1h', label: '1 hour', ms: 3_600_000 }, { id: '6h', label: '6 hours', ms: 6 * 3_600_000 }, { id: '24h', label: '24 hours', ms: 86_400_000 }] as const;
@@ -41,12 +42,12 @@ export function LogQueryBar(p: QueryBarProps) {
         })}
       </div>
       <label>Service
-        <select value={p.service} onChange={(e) => p.onService(e.target.value)} aria-label="Service">
+        <Select value={p.service} onChange={(e) => p.onService(e.target.value)} aria-label="Service">
           <option value="">All services</option>
           {p.services.map((s) => <option key={s} value={s}>{s}</option>)}
-        </select>
+        </Select>
       </label>
-      <div><button type="submit" disabled={p.disabled}>Search</button></div>
+      <div><Button type="submit" disabled={p.disabled}>Search</Button></div>
       {p.children}
     </form>
   );
