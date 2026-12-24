@@ -1,0 +1,164 @@
+{
+  "id": "fs-failures",
+  "family": "file-system",
+  "service": "file-storage",
+  "root_cause": "Real file-system errors from the file-storage service on a scratch directory it controls: ENOENT, EISDIR, a permission error on a read-only file, ENOTDIR.",
+  "labeling": "expected_group_key is assigned by hand from the known root cause of the demo code path (as in S-7); it is not derived from NEXUS output",
+  "groups": [
+    {
+      "expected_group_key": "fs.template-enoent",
+      "root_cause": "loadTemplate (async) reads a template file that does not exist (ENOENT, the file name varies)",
+      "event_ids": [
+        "fs-failures.template-welcome",
+        "fs-failures.template-invoice",
+        "fs-failures.template-reset-link",
+        "fs-failures.template-digest"
+      ]
+    },
+    {
+      "expected_group_key": "fs.template-enoent-sync",
+      "root_cause": "loadTemplateSync reads a missing template synchronously: a different function and call style",
+      "event_ids": [
+        "fs-failures.template-sync-welcome",
+        "fs-failures.template-sync-receipt"
+      ]
+    },
+    {
+      "expected_group_key": "fs.manifest-eisdir",
+      "root_cause": "readManifest reads a path that is a directory (EISDIR)",
+      "event_ids": [
+        "fs-failures.manifest-dir-0",
+        "fs-failures.manifest-dir-1",
+        "fs-failures.manifest-dir-2"
+      ]
+    },
+    {
+      "expected_group_key": "fs.report-readonly",
+      "root_cause": "saveReport writes to a read-only file (EPERM on Windows, EACCES on POSIX)",
+      "event_ids": [
+        "fs-failures.report-readonly-a",
+        "fs-failures.report-readonly-b",
+        "fs-failures.report-readonly-c"
+      ]
+    },
+    {
+      "expected_group_key": "fs.uploads-enotdir",
+      "root_cause": "listUploads lists a path that is a regular file (ENOTDIR)",
+      "event_ids": [
+        "fs-failures.uploads-notdir-0",
+        "fs-failures.uploads-notdir-1"
+      ]
+    },
+    {
+      "expected_group_key": "fs.tail-template-enoent",
+      "root_cause": "loadTemplateTail: missing template, but the promise is returned without await so the stack has no frame of the service (only node:fs internals and the caller)",
+      "event_ids": [
+        "fs-failures.tail-template-welcome",
+        "fs-failures.tail-template-digest"
+      ]
+    },
+    {
+      "expected_group_key": "fs.tail-manifest-eisdir",
+      "root_cause": "readManifestTail: reading a directory (EISDIR), same missing-frame pattern: a different root cause with the same stack shape",
+      "event_ids": [
+        "fs-failures.tail-manifest-0",
+        "fs-failures.tail-manifest-1"
+      ]
+    },
+    {
+      "expected_group_key": "fs.spool-enoent",
+      "root_cause": "scanSpool lists a missing directory synchronously (ENOENT)",
+      "event_ids": [
+        "fs-failures.spool-inbox",
+        "fs-failures.spool-outbox"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "case_id": "fs-failures.template-welcome",
+      "expected_group_key": "fs.template-enoent"
+    },
+    {
+      "case_id": "fs-failures.template-invoice",
+      "expected_group_key": "fs.template-enoent"
+    },
+    {
+      "case_id": "fs-failures.template-reset-link",
+      "expected_group_key": "fs.template-enoent"
+    },
+    {
+      "case_id": "fs-failures.template-digest",
+      "expected_group_key": "fs.template-enoent"
+    },
+    {
+      "case_id": "fs-failures.template-sync-welcome",
+      "expected_group_key": "fs.template-enoent-sync"
+    },
+    {
+      "case_id": "fs-failures.template-sync-receipt",
+      "expected_group_key": "fs.template-enoent-sync"
+    },
+    {
+      "case_id": "fs-failures.manifest-dir-0",
+      "expected_group_key": "fs.manifest-eisdir"
+    },
+    {
+      "case_id": "fs-failures.manifest-dir-1",
+      "expected_group_key": "fs.manifest-eisdir"
+    },
+    {
+      "case_id": "fs-failures.manifest-dir-2",
+      "expected_group_key": "fs.manifest-eisdir"
+    },
+    {
+      "case_id": "fs-failures.report-readonly-a",
+      "expected_group_key": "fs.report-readonly"
+    },
+    {
+      "case_id": "fs-failures.report-readonly-b",
+      "expected_group_key": "fs.report-readonly"
+    },
+    {
+      "case_id": "fs-failures.report-readonly-c",
+      "expected_group_key": "fs.report-readonly"
+    },
+    {
+      "case_id": "fs-failures.uploads-notdir-0",
+      "expected_group_key": "fs.uploads-enotdir"
+    },
+    {
+      "case_id": "fs-failures.uploads-notdir-1",
+      "expected_group_key": "fs.uploads-enotdir"
+    },
+    {
+      "case_id": "fs-failures.tail-template-welcome",
+      "expected_group_key": "fs.tail-template-enoent",
+      "known_limitation": true,
+      "limitation_kind": "over_merge"
+    },
+    {
+      "case_id": "fs-failures.tail-template-digest",
+      "expected_group_key": "fs.tail-template-enoent",
+      "known_limitation": true,
+      "limitation_kind": "over_merge"
+    },
+    {
+      "case_id": "fs-failures.tail-manifest-0",
+      "expected_group_key": "fs.tail-manifest-eisdir"
+    },
+    {
+      "case_id": "fs-failures.tail-manifest-1",
+      "expected_group_key": "fs.tail-manifest-eisdir"
+    },
+    {
+      "case_id": "fs-failures.spool-inbox",
+      "expected_group_key": "fs.spool-enoent"
+    },
+    {
+      "case_id": "fs-failures.spool-outbox",
+      "expected_group_key": "fs.spool-enoent"
+    }
+  ],
+  "notes": "The permission error code is OS dependent (EPERM on Windows); the root cause and the label are not. Fixtures were captured on Windows."
+}

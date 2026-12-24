@@ -1,0 +1,248 @@
+{
+  "id": "db-failures",
+  "family": "database",
+  "service": "orders-db",
+  "root_cause": "Faults in the orders repository against the real local PostgreSQL: statement timeouts, schema/SQL bugs, constraint violations, deadlocks, refused connections and pool exhaustion.",
+  "labeling": "expected_group_key is assigned by hand from the known root cause of the demo code path (as in S-7); it is not derived from NEXUS output",
+  "groups": [
+    {
+      "expected_group_key": "db.report-timeout",
+      "root_cause": "getRevenueReport runs a query longer than statement_timeout; PostgreSQL cancels it (57014); wrapped in RepositoryError",
+      "event_ids": [
+        "db-failures.report-timeout-20ms",
+        "db-failures.report-timeout-40ms",
+        "db-failures.report-timeout-60ms",
+        "db-failures.report-timeout-80ms"
+      ]
+    },
+    {
+      "expected_group_key": "db.undefined-column",
+      "root_cause": "listOrdersByRegion selects a column (region_code) that does not exist in the scratch table (42703); wrapped",
+      "event_ids": [
+        "db-failures.undefined-column-EU",
+        "db-failures.undefined-column-US-WEST",
+        "db-failures.undefined-column-APAC"
+      ]
+    },
+    {
+      "expected_group_key": "db.search-syntax",
+      "root_cause": "searchOrders concatenates the term unquoted into SQL; the PostgreSQL error depends on the term (42601 syntax error for 5x and it's, 42703 column does not exist for hello); wrapped",
+      "event_ids": [
+        "db-failures.search-syntax-0",
+        "db-failures.search-syntax-1",
+        "db-failures.search-syntax-2"
+      ]
+    },
+    {
+      "expected_group_key": "db.unique-order",
+      "root_cause": "insertOrder inserts an already existing primary key (23505); wrapped",
+      "event_ids": [
+        "db-failures.unique-order-0",
+        "db-failures.unique-order-1",
+        "db-failures.unique-order-2"
+      ]
+    },
+    {
+      "expected_group_key": "db.fk-order-item",
+      "root_cause": "addOrderItem references a missing order (23503); wrapped",
+      "event_ids": [
+        "db-failures.fk-order-item-999",
+        "db-failures.fk-order-item-1000",
+        "db-failures.fk-order-item-4242"
+      ]
+    },
+    {
+      "expected_group_key": "db.deadlock-transfer",
+      "root_cause": "two concurrent transferStock calls lock the same two rows in opposite order (40P01); wrapped",
+      "event_ids": [
+        "db-failures.deadlock-ab",
+        "db-failures.deadlock-cd"
+      ]
+    },
+    {
+      "expected_group_key": "db.connect-refused",
+      "root_cause": "openConnection targets a closed port (ECONNREFUSED); wrapped in DependencyError",
+      "event_ids": [
+        "db-failures.connect-refused-0",
+        "db-failures.connect-refused-1",
+        "db-failures.connect-refused-2"
+      ]
+    },
+    {
+      "expected_group_key": "db.pool-exhausted",
+      "root_cause": "runWithPool: the single pooled connection is held by a long query, the second caller times out; wrapped in PoolExhaustedError",
+      "event_ids": [
+        "db-failures.pool-exhausted-400-40",
+        "db-failures.pool-exhausted-600-60",
+        "db-failures.pool-exhausted-500-30"
+      ]
+    },
+    {
+      "expected_group_key": "db.raw-report-timeout",
+      "root_cause": "getRevenueReportRaw: statement timeout (57014) escapes UNWRAPPED, stack has only pg internals",
+      "event_ids": [
+        "db-failures.raw-report-timeout-20ms",
+        "db-failures.raw-report-timeout-50ms"
+      ]
+    },
+    {
+      "expected_group_key": "db.raw-undefined-column",
+      "root_cause": "listOrdersByRegionRaw: missing column (42703) escapes UNWRAPPED",
+      "event_ids": [
+        "db-failures.raw-undefined-column-EU",
+        "db-failures.raw-undefined-column-APAC"
+      ]
+    },
+    {
+      "expected_group_key": "db.raw-search-syntax",
+      "root_cause": "searchOrdersRaw: the same unquoted-term defect; the PostgreSQL error depends on the term (42601 syntax error for 7z, 42703 column does not exist for abc) and escapes UNWRAPPED",
+      "event_ids": [
+        "db-failures.raw-search-syntax-0",
+        "db-failures.raw-search-syntax-1"
+      ]
+    },
+    {
+      "expected_group_key": "db.raw-connect-refused",
+      "root_cause": "openConnectionRaw: ECONNREFUSED escapes UNWRAPPED",
+      "event_ids": [
+        "db-failures.raw-connect-refused-0",
+        "db-failures.raw-connect-refused-1"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "case_id": "db-failures.report-timeout-20ms",
+      "expected_group_key": "db.report-timeout"
+    },
+    {
+      "case_id": "db-failures.report-timeout-40ms",
+      "expected_group_key": "db.report-timeout"
+    },
+    {
+      "case_id": "db-failures.report-timeout-60ms",
+      "expected_group_key": "db.report-timeout"
+    },
+    {
+      "case_id": "db-failures.report-timeout-80ms",
+      "expected_group_key": "db.report-timeout"
+    },
+    {
+      "case_id": "db-failures.undefined-column-EU",
+      "expected_group_key": "db.undefined-column"
+    },
+    {
+      "case_id": "db-failures.undefined-column-US-WEST",
+      "expected_group_key": "db.undefined-column"
+    },
+    {
+      "case_id": "db-failures.undefined-column-APAC",
+      "expected_group_key": "db.undefined-column"
+    },
+    {
+      "case_id": "db-failures.search-syntax-0",
+      "expected_group_key": "db.search-syntax"
+    },
+    {
+      "case_id": "db-failures.search-syntax-1",
+      "expected_group_key": "db.search-syntax"
+    },
+    {
+      "case_id": "db-failures.search-syntax-2",
+      "expected_group_key": "db.search-syntax"
+    },
+    {
+      "case_id": "db-failures.unique-order-0",
+      "expected_group_key": "db.unique-order"
+    },
+    {
+      "case_id": "db-failures.unique-order-1",
+      "expected_group_key": "db.unique-order"
+    },
+    {
+      "case_id": "db-failures.unique-order-2",
+      "expected_group_key": "db.unique-order"
+    },
+    {
+      "case_id": "db-failures.fk-order-item-999",
+      "expected_group_key": "db.fk-order-item"
+    },
+    {
+      "case_id": "db-failures.fk-order-item-1000",
+      "expected_group_key": "db.fk-order-item"
+    },
+    {
+      "case_id": "db-failures.fk-order-item-4242",
+      "expected_group_key": "db.fk-order-item"
+    },
+    {
+      "case_id": "db-failures.deadlock-ab",
+      "expected_group_key": "db.deadlock-transfer"
+    },
+    {
+      "case_id": "db-failures.deadlock-cd",
+      "expected_group_key": "db.deadlock-transfer"
+    },
+    {
+      "case_id": "db-failures.connect-refused-0",
+      "expected_group_key": "db.connect-refused"
+    },
+    {
+      "case_id": "db-failures.connect-refused-1",
+      "expected_group_key": "db.connect-refused"
+    },
+    {
+      "case_id": "db-failures.connect-refused-2",
+      "expected_group_key": "db.connect-refused"
+    },
+    {
+      "case_id": "db-failures.pool-exhausted-400-40",
+      "expected_group_key": "db.pool-exhausted"
+    },
+    {
+      "case_id": "db-failures.pool-exhausted-600-60",
+      "expected_group_key": "db.pool-exhausted"
+    },
+    {
+      "case_id": "db-failures.pool-exhausted-500-30",
+      "expected_group_key": "db.pool-exhausted"
+    },
+    {
+      "case_id": "db-failures.raw-report-timeout-20ms",
+      "expected_group_key": "db.raw-report-timeout"
+    },
+    {
+      "case_id": "db-failures.raw-report-timeout-50ms",
+      "expected_group_key": "db.raw-report-timeout"
+    },
+    {
+      "case_id": "db-failures.raw-undefined-column-EU",
+      "expected_group_key": "db.raw-undefined-column"
+    },
+    {
+      "case_id": "db-failures.raw-undefined-column-APAC",
+      "expected_group_key": "db.raw-undefined-column"
+    },
+    {
+      "case_id": "db-failures.raw-search-syntax-0",
+      "expected_group_key": "db.raw-search-syntax",
+      "known_limitation": true,
+      "limitation_kind": "over_merge"
+    },
+    {
+      "case_id": "db-failures.raw-search-syntax-1",
+      "expected_group_key": "db.raw-search-syntax",
+      "known_limitation": true,
+      "limitation_kind": "over_merge"
+    },
+    {
+      "case_id": "db-failures.raw-connect-refused-0",
+      "expected_group_key": "db.raw-connect-refused"
+    },
+    {
+      "case_id": "db-failures.raw-connect-refused-1",
+      "expected_group_key": "db.raw-connect-refused"
+    }
+  ],
+  "notes": "All SQL runs as the dev owner role against schema cap_scratch (created and dropped by the capture script; nothing outside cap_* objects is touched). Raw (unwrapped) driver errors have no in-app frame: documented limitation L1 of S-7."
+}

@@ -1,0 +1,174 @@
+{
+  "id": "http-failures",
+  "family": "http",
+  "service": "http-gateway",
+  "root_cause": "Faults on the gateway HTTP client paths: 5xx from a local upstream, refused/reset connections, deadlines and cancellation, DNS failures on .invalid names.",
+  "labeling": "expected_group_key is assigned by hand from the known root cause of the demo code path (as in S-7); it is not derived from NEXUS output",
+  "groups": [
+    {
+      "expected_group_key": "http.inventory-5xx",
+      "root_cause": "fetchInventory: upstream answers 5xx, thrown as UpstreamError at the same line (status and sku vary)",
+      "event_ids": [
+        "http-failures.inventory-500-sku-101",
+        "http-failures.inventory-502-sku-202",
+        "http-failures.inventory-503-sku-303",
+        "http-failures.inventory-500-sku-404"
+      ]
+    },
+    {
+      "expected_group_key": "http.pricing-5xx",
+      "root_cause": "fetchPricing: upstream answers 5xx; same error class and message shape as inventory but a DIFFERENT function and root cause",
+      "event_ids": [
+        "http-failures.pricing-500-sku-9",
+        "http-failures.pricing-504-sku-10"
+      ]
+    },
+    {
+      "expected_group_key": "http.fetch-refused",
+      "root_cause": "fetchInventory: the upstream port is closed (fetch failed, cause ECONNREFUSED)",
+      "event_ids": [
+        "http-failures.fetch-refused-0",
+        "http-failures.fetch-refused-1",
+        "http-failures.fetch-refused-2"
+      ]
+    },
+    {
+      "expected_group_key": "http.fetch-dns",
+      "root_cause": "fetchInventory: upstream host name does not resolve (fetch failed, cause ENOTFOUND); different root cause from refused but the same throw site",
+      "event_ids": [
+        "http-failures.fetch-dns-0",
+        "http-failures.fetch-dns-1"
+      ]
+    },
+    {
+      "expected_group_key": "http.stream-reset",
+      "root_cause": "streamReport: the upstream destroys the socket before answering (ECONNRESET, socket hang up)",
+      "event_ids": [
+        "http-failures.stream-reset-0",
+        "http-failures.stream-reset-1",
+        "http-failures.stream-reset-2"
+      ]
+    },
+    {
+      "expected_group_key": "http.deadline",
+      "root_cause": "fetchWithDeadline: AbortSignal.timeout fires before the slow upstream answers (TimeoutError)",
+      "event_ids": [
+        "http-failures.deadline-30ms",
+        "http-failures.deadline-60ms",
+        "http-failures.deadline-90ms"
+      ]
+    },
+    {
+      "expected_group_key": "http.shutdown-abort",
+      "root_cause": "cancelOnShutdown: controller.abort() cancels the in-flight request (AbortError)",
+      "event_ids": [
+        "http-failures.shutdown-abort-20ms",
+        "http-failures.shutdown-abort-50ms"
+      ]
+    },
+    {
+      "expected_group_key": "http.dns-lookup",
+      "root_cause": "resolveHost: dns.lookup of an unresolvable .invalid name (ENOTFOUND)",
+      "event_ids": [
+        "http-failures.dns-lookup-0",
+        "http-failures.dns-lookup-1",
+        "http-failures.dns-lookup-2"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "case_id": "http-failures.inventory-500-sku-101",
+      "expected_group_key": "http.inventory-5xx"
+    },
+    {
+      "case_id": "http-failures.inventory-502-sku-202",
+      "expected_group_key": "http.inventory-5xx"
+    },
+    {
+      "case_id": "http-failures.inventory-503-sku-303",
+      "expected_group_key": "http.inventory-5xx"
+    },
+    {
+      "case_id": "http-failures.inventory-500-sku-404",
+      "expected_group_key": "http.inventory-5xx"
+    },
+    {
+      "case_id": "http-failures.pricing-500-sku-9",
+      "expected_group_key": "http.pricing-5xx"
+    },
+    {
+      "case_id": "http-failures.pricing-504-sku-10",
+      "expected_group_key": "http.pricing-5xx"
+    },
+    {
+      "case_id": "http-failures.fetch-refused-0",
+      "expected_group_key": "http.fetch-refused"
+    },
+    {
+      "case_id": "http-failures.fetch-refused-1",
+      "expected_group_key": "http.fetch-refused"
+    },
+    {
+      "case_id": "http-failures.fetch-refused-2",
+      "expected_group_key": "http.fetch-refused"
+    },
+    {
+      "case_id": "http-failures.fetch-dns-0",
+      "expected_group_key": "http.fetch-dns",
+      "known_limitation": true,
+      "limitation_kind": "over_merge"
+    },
+    {
+      "case_id": "http-failures.fetch-dns-1",
+      "expected_group_key": "http.fetch-dns",
+      "known_limitation": true,
+      "limitation_kind": "over_merge"
+    },
+    {
+      "case_id": "http-failures.stream-reset-0",
+      "expected_group_key": "http.stream-reset"
+    },
+    {
+      "case_id": "http-failures.stream-reset-1",
+      "expected_group_key": "http.stream-reset"
+    },
+    {
+      "case_id": "http-failures.stream-reset-2",
+      "expected_group_key": "http.stream-reset"
+    },
+    {
+      "case_id": "http-failures.deadline-30ms",
+      "expected_group_key": "http.deadline"
+    },
+    {
+      "case_id": "http-failures.deadline-60ms",
+      "expected_group_key": "http.deadline"
+    },
+    {
+      "case_id": "http-failures.deadline-90ms",
+      "expected_group_key": "http.deadline"
+    },
+    {
+      "case_id": "http-failures.shutdown-abort-20ms",
+      "expected_group_key": "http.shutdown-abort"
+    },
+    {
+      "case_id": "http-failures.shutdown-abort-50ms",
+      "expected_group_key": "http.shutdown-abort"
+    },
+    {
+      "case_id": "http-failures.dns-lookup-0",
+      "expected_group_key": "http.dns-lookup"
+    },
+    {
+      "case_id": "http-failures.dns-lookup-1",
+      "expected_group_key": "http.dns-lookup"
+    },
+    {
+      "case_id": "http-failures.dns-lookup-2",
+      "expected_group_key": "http.dns-lookup"
+    }
+  ],
+  "notes": "The upstream is an http server on 127.0.0.1 started by the script. All names under .invalid are unresolvable by RFC 6761."
+}

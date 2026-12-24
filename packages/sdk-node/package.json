@@ -1,0 +1,21 @@
+{
+  "name": "@nexus-monitor/node",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Thin Node.js SDK for NEXUS: error capture, batching, retry (zero runtime dependencies)",
+  "engines": { "node": ">=18" },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

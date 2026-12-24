@@ -1,0 +1,29 @@
+{
+  "retry_gaps_ms": [
+    1009,
+    1512
+  ],
+  "recovery_ms_before_commit": 6721,
+  "supervise_error_before_commit": null,
+  "recovery_ms_after_commit": 6714,
+  "supervise_error_after_commit": null,
+  "throughput_pgboss": {
+    "jobs": 3000,
+    "enqueue_jobs_per_s": 465.2,
+    "end_to_end_jobs_per_s": 78.8,
+    "p50_pickup_ms": 15988,
+    "p95_pickup_ms": 30153,
+    "p99_total_ms": 31555
+  },
+  "throughput_pgboss_burstWhenBatchFull": {
+    "jobs": 3000,
+    "enqueue_jobs_per_s": 265.7,
+    "end_to_end_jobs_per_s": 263.2
+  },
+  "latency_pgboss_at_20_jobs_per_s": {
+    "n": 300,
+    "p50_ms": 834,
+    "p95_ms": 1092,
+    "p99_ms": 1109
+  }
+}

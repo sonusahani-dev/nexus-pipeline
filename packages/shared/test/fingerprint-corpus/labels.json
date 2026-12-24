@@ -1,0 +1,1173 @@
+{
+  "schema": "nexus.fingerprint-corpus.labels/1",
+  "labeling": "Hand-assigned by the implementer from the known root cause of each demo code path (S-7 style). NOT derived from NEXUS output. The owner or lead must review the sample in review-checklist.md.",
+  "captured_with": "node tools/failure-lab-capture/capture.mjs",
+  "summary": {
+    "events": 156,
+    "families": 8,
+    "groups": 55,
+    "known_limitation_events": 12
+  },
+  "groups": {
+    "db.report-timeout": {
+      "family": "database",
+      "scenario": "db-failures",
+      "root_cause": "getRevenueReport runs a query longer than statement_timeout; PostgreSQL cancels it (57014); wrapped in RepositoryError",
+      "event_count": 4
+    },
+    "db.undefined-column": {
+      "family": "database",
+      "scenario": "db-failures",
+      "root_cause": "listOrdersByRegion selects a column (region_code) that does not exist in the scratch table (42703); wrapped",
+      "event_count": 3
+    },
+    "db.search-syntax": {
+      "family": "database",
+      "scenario": "db-failures",
+      "root_cause": "searchOrders concatenates the term unquoted into SQL; the PostgreSQL error depends on the term (42601 syntax error for 5x and it's, 42703 column does not exist for hello); wrapped",
+      "event_count": 3
+    },
+    "db.unique-order": {
+      "family": "database",
+      "scenario": "db-failures",
+      "root_cause": "insertOrder inserts an already existing primary key (23505); wrapped",
+      "event_count": 3
+    },
+    "db.fk-order-item": {
+      "family": "database",
+      "scenario": "db-failures",
+      "root_cause": "addOrderItem references a missing order (23503); wrapped",
+      "event_count": 3
+    },
+    "db.deadlock-transfer": {
+      "family": "database",
+      "scenario": "db-failures",
+      "root_cause": "two concurrent transferStock calls lock the same two rows in opposite order (40P01); wrapped",
+      "event_count": 2
+    },
+    "db.connect-refused": {
+      "family": "database",
+      "scenario": "db-failures",
+      "root_cause": "openConnection targets a closed port (ECONNREFUSED); wrapped in DependencyError",
+      "event_count": 3
+    },
+    "db.pool-exhausted": {
+      "family": "database",
+      "scenario": "db-failures",
+      "root_cause": "runWithPool: the single pooled connection is held by a long query, the second caller times out; wrapped in PoolExhaustedError",
+      "event_count": 3
+    },
+    "db.raw-report-timeout": {
+      "family": "database",
+      "scenario": "db-failures",
+      "root_cause": "getRevenueReportRaw: statement timeout (57014) escapes UNWRAPPED, stack has only pg internals",
+      "event_count": 2
+    },
+    "db.raw-undefined-column": {
+      "family": "database",
+      "scenario": "db-failures",
+      "root_cause": "listOrdersByRegionRaw: missing column (42703) escapes UNWRAPPED",
+      "event_count": 2
+    },
+    "db.raw-search-syntax": {
+      "family": "database",
+      "scenario": "db-failures",
+      "root_cause": "searchOrdersRaw: the same unquoted-term defect; the PostgreSQL error depends on the term (42601 syntax error for 7z, 42703 column does not exist for abc) and escapes UNWRAPPED",
+      "event_count": 2
+    },
+    "db.raw-connect-refused": {
+      "family": "database",
+      "scenario": "db-failures",
+      "root_cause": "openConnectionRaw: ECONNREFUSED escapes UNWRAPPED",
+      "event_count": 2
+    },
+    "http.inventory-5xx": {
+      "family": "http",
+      "scenario": "http-failures",
+      "root_cause": "fetchInventory: upstream answers 5xx, thrown as UpstreamError at the same line (status and sku vary)",
+      "event_count": 4
+    },
+    "http.pricing-5xx": {
+      "family": "http",
+      "scenario": "http-failures",
+      "root_cause": "fetchPricing: upstream answers 5xx; same error class and message shape as inventory but a DIFFERENT function and root cause",
+      "event_count": 2
+    },
+    "http.fetch-refused": {
+      "family": "http",
+      "scenario": "http-failures",
+      "root_cause": "fetchInventory: the upstream port is closed (fetch failed, cause ECONNREFUSED)",
+      "event_count": 3
+    },
+    "http.fetch-dns": {
+      "family": "http",
+      "scenario": "http-failures",
+      "root_cause": "fetchInventory: upstream host name does not resolve (fetch failed, cause ENOTFOUND); different root cause from refused but the same throw site",
+      "event_count": 2
+    },
+    "http.stream-reset": {
+      "family": "http",
+      "scenario": "http-failures",
+      "root_cause": "streamReport: the upstream destroys the socket before answering (ECONNRESET, socket hang up)",
+      "event_count": 3
+    },
+    "http.deadline": {
+      "family": "http",
+      "scenario": "http-failures",
+      "root_cause": "fetchWithDeadline: AbortSignal.timeout fires before the slow upstream answers (TimeoutError)",
+      "event_count": 3
+    },
+    "http.shutdown-abort": {
+      "family": "http",
+      "scenario": "http-failures",
+      "root_cause": "cancelOnShutdown: controller.abort() cancels the in-flight request (AbortError)",
+      "event_count": 2
+    },
+    "http.dns-lookup": {
+      "family": "http",
+      "scenario": "http-failures",
+      "root_cause": "resolveHost: dns.lookup of an unresolvable .invalid name (ENOTFOUND)",
+      "event_count": 3
+    },
+    "json.webhook-body": {
+      "family": "json-parse",
+      "scenario": "json-parse-failures",
+      "root_cause": "parseWebhookBody calls JSON.parse on an invalid webhook body (different bad inputs, different SyntaxError messages)",
+      "event_count": 6
+    },
+    "json.config-blob": {
+      "family": "json-parse",
+      "scenario": "json-parse-failures",
+      "root_cause": "parseConfigBlob calls JSON.parse on an invalid config blob: another function, another bug",
+      "event_count": 3
+    },
+    "json.response-body": {
+      "family": "json-parse",
+      "scenario": "json-parse-failures",
+      "root_cause": "readJsonResponse calls Response.json() on an HTML error page returned by the upstream",
+      "event_count": 2
+    },
+    "core.customer-profile": {
+      "family": "type-range",
+      "scenario": "type-range-failures",
+      "root_cause": "formatCustomer reads customer.profile.name while profile is undefined",
+      "event_count": 3
+    },
+    "core.badge-avatar": {
+      "family": "type-range",
+      "scenario": "type-range-failures",
+      "root_cause": "renderBadge (part avatar) reads user.profile.avatar.url while avatar is undefined",
+      "event_count": 3
+    },
+    "core.badge-theme": {
+      "family": "type-range",
+      "scenario": "type-range-failures",
+      "root_cause": "renderBadge (other parts) reads user.settings.theme.name while settings is undefined: a DIFFERENT bug on another line of the same function",
+      "event_count": 2
+    },
+    "core.hook-not-function": {
+      "family": "type-range",
+      "scenario": "type-range-failures",
+      "root_cause": "runHook calls plugin.onLoad() on plugins that define no onLoad",
+      "event_count": 3
+    },
+    "core.cart-null-items": {
+      "family": "type-range",
+      "scenario": "type-range-failures",
+      "root_cause": "totalCart calls reduce on cart.items = null",
+      "event_count": 3
+    },
+    "core.invalid-url": {
+      "family": "type-range",
+      "scenario": "type-range-failures",
+      "root_cause": "buildCallbackUrl passes a non-URL to new URL()",
+      "event_count": 3
+    },
+    "core.invalid-array-length": {
+      "family": "type-range",
+      "scenario": "type-range-failures",
+      "root_cause": "allocateSlots creates new Array(n) with a negative or fractional n",
+      "event_count": 3
+    },
+    "core.tree-recursion": {
+      "family": "type-range",
+      "scenario": "type-range-failures",
+      "root_cause": "flattenTree recurses forever on a cyclic parent chain (RangeError, call stack)",
+      "event_count": 3
+    },
+    "core.path-recursion": {
+      "family": "type-range",
+      "scenario": "type-range-failures",
+      "root_cause": "walkPath recurses forever (RangeError, call stack): another function",
+      "event_count": 2
+    },
+    "core.to-fixed-digits": {
+      "family": "type-range",
+      "scenario": "type-range-failures",
+      "root_cause": "formatMoney calls toFixed with digits outside 0..100",
+      "event_count": 3
+    },
+    "core.repeat-count": {
+      "family": "type-range",
+      "scenario": "type-range-failures",
+      "root_cause": "padLabel repeats a string a negative number of times",
+      "event_count": 2
+    },
+    "fs.template-enoent": {
+      "family": "file-system",
+      "scenario": "fs-failures",
+      "root_cause": "loadTemplate (async) reads a template file that does not exist (ENOENT, the file name varies)",
+      "event_count": 4
+    },
+    "fs.template-enoent-sync": {
+      "family": "file-system",
+      "scenario": "fs-failures",
+      "root_cause": "loadTemplateSync reads a missing template synchronously: a different function and call style",
+      "event_count": 2
+    },
+    "fs.manifest-eisdir": {
+      "family": "file-system",
+      "scenario": "fs-failures",
+      "root_cause": "readManifest reads a path that is a directory (EISDIR)",
+      "event_count": 3
+    },
+    "fs.report-readonly": {
+      "family": "file-system",
+      "scenario": "fs-failures",
+      "root_cause": "saveReport writes to a read-only file (EPERM on Windows, EACCES on POSIX)",
+      "event_count": 3
+    },
+    "fs.uploads-enotdir": {
+      "family": "file-system",
+      "scenario": "fs-failures",
+      "root_cause": "listUploads lists a path that is a regular file (ENOTDIR)",
+      "event_count": 2
+    },
+    "fs.tail-template-enoent": {
+      "family": "file-system",
+      "scenario": "fs-failures",
+      "root_cause": "loadTemplateTail: missing template, but the promise is returned without await so the stack has no frame of the service (only node:fs internals and the caller)",
+      "event_count": 2
+    },
+    "fs.tail-manifest-eisdir": {
+      "family": "file-system",
+      "scenario": "fs-failures",
+      "root_cause": "readManifestTail: reading a directory (EISDIR), same missing-frame pattern: a different root cause with the same stack shape",
+      "event_count": 2
+    },
+    "fs.spool-enoent": {
+      "family": "file-system",
+      "scenario": "fs-failures",
+      "root_cause": "scanSpool lists a missing directory synchronously (ENOENT)",
+      "event_count": 2
+    },
+    "domain.validate-quantity": {
+      "family": "domain-validation",
+      "scenario": "domain-failures",
+      "root_cause": "validateQuantity rejects a non-positive quantity (ValidationError, order id and value vary)",
+      "event_count": 4
+    },
+    "domain.validate-email": {
+      "family": "domain-validation",
+      "scenario": "domain-failures",
+      "root_cause": "validateEmail rejects an email without @: same class, different validator and root cause",
+      "event_count": 3
+    },
+    "domain.card-declined": {
+      "family": "domain-validation",
+      "scenario": "domain-failures",
+      "root_cause": "chargeCard: issuer declined the card (PaymentDeclinedError caused by GatewayError), reached through handleCheckout; the reorder events (handleReorder) share this label",
+      "event_count": 6
+    },
+    "domain.out-of-stock": {
+      "family": "domain-validation",
+      "scenario": "domain-failures",
+      "root_cause": "reserveStock: requested sku is out of stock (InventoryError)",
+      "event_count": 3
+    },
+    "domain.pricing-config": {
+      "family": "domain-validation",
+      "scenario": "domain-failures",
+      "root_cause": "loadPricingConfig: required key missing, nested ConfigError cause chain of depth 3",
+      "event_count": 2
+    },
+    "release.coupon-regression": {
+      "family": "bad-release",
+      "scenario": "bad-release",
+      "root_cause": "applyCoupon in release 2.1.0 dereferences order.coupon.percent on orders without a coupon (TypeError, order ids vary)",
+      "event_count": 6
+    },
+    "release.coupon-range": {
+      "family": "bad-release",
+      "scenario": "bad-release",
+      "root_cause": "applyCoupon in release 2.1.1 rejects coupon percent above 100 (ValidationError): a different problem after the hotfix",
+      "event_count": 2
+    },
+    "async.email-rejection": {
+      "family": "async",
+      "scenario": "async-failures",
+      "root_cause": "scheduleEmail rejects after an await and nobody handles the promise (unhandledRejection)",
+      "event_count": 3
+    },
+    "async.crm-rejection": {
+      "family": "async",
+      "scenario": "async-failures",
+      "root_cause": "syncCrm dereferences a null record after an await and nobody handles the promise: another function",
+      "event_count": 2
+    },
+    "async.retry-timer": {
+      "family": "async",
+      "scenario": "async-failures",
+      "root_cause": "startRetryTimer throws inside its setTimeout callback (uncaughtException)",
+      "event_count": 3
+    },
+    "async.heartbeat-timer": {
+      "family": "async",
+      "scenario": "async-failures",
+      "root_cause": "startHeartbeat throws inside ITS OWN setTimeout callback (another bug in the same file, the callback has the same inferred name)",
+      "event_count": 2
+    },
+    "async.queue-emitter": {
+      "family": "async",
+      "scenario": "async-failures",
+      "root_cause": "failQueueItem emits an error event on an EventEmitter that has no listener (uncaughtException)",
+      "event_count": 3
+    },
+    "async.mirrors-aggregate": {
+      "family": "async",
+      "scenario": "async-failures",
+      "root_cause": "fetchFromMirrors: Promise.any rejects with AggregateError because every mirror failed",
+      "event_count": 2
+    }
+  },
+  "events": {
+    "db-failures.report-timeout-20ms": {
+      "group": "db.report-timeout",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.report-timeout-40ms": {
+      "group": "db.report-timeout",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.report-timeout-60ms": {
+      "group": "db.report-timeout",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.report-timeout-80ms": {
+      "group": "db.report-timeout",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.undefined-column-EU": {
+      "group": "db.undefined-column",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.undefined-column-US-WEST": {
+      "group": "db.undefined-column",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.undefined-column-APAC": {
+      "group": "db.undefined-column",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.search-syntax-0": {
+      "group": "db.search-syntax",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.search-syntax-1": {
+      "group": "db.search-syntax",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.search-syntax-2": {
+      "group": "db.search-syntax",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.unique-order-0": {
+      "group": "db.unique-order",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.unique-order-1": {
+      "group": "db.unique-order",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.unique-order-2": {
+      "group": "db.unique-order",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.fk-order-item-999": {
+      "group": "db.fk-order-item",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.fk-order-item-1000": {
+      "group": "db.fk-order-item",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.fk-order-item-4242": {
+      "group": "db.fk-order-item",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.deadlock-ab": {
+      "group": "db.deadlock-transfer",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.deadlock-cd": {
+      "group": "db.deadlock-transfer",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.connect-refused-0": {
+      "group": "db.connect-refused",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.connect-refused-1": {
+      "group": "db.connect-refused",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.connect-refused-2": {
+      "group": "db.connect-refused",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.pool-exhausted-400-40": {
+      "group": "db.pool-exhausted",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.pool-exhausted-600-60": {
+      "group": "db.pool-exhausted",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.pool-exhausted-500-30": {
+      "group": "db.pool-exhausted",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.raw-report-timeout-20ms": {
+      "group": "db.raw-report-timeout",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.raw-report-timeout-50ms": {
+      "group": "db.raw-report-timeout",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.raw-undefined-column-EU": {
+      "group": "db.raw-undefined-column",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.raw-undefined-column-APAC": {
+      "group": "db.raw-undefined-column",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.raw-search-syntax-0": {
+      "group": "db.raw-search-syntax",
+      "family": "database",
+      "scenario": "db-failures",
+      "known_limitation": true,
+      "limitation_kind": "over_merge",
+      "limitation_with_group": "db.raw-undefined-column",
+      "limitation_note": "both raw functions return client.query(...) without await: the stack holds only pg internals (and harness callers), so two unrelated SQL errors share a fingerprint (S-7 L1 family)"
+    },
+    "db-failures.raw-search-syntax-1": {
+      "group": "db.raw-search-syntax",
+      "family": "database",
+      "scenario": "db-failures",
+      "known_limitation": true,
+      "limitation_kind": "over_merge",
+      "limitation_with_group": "db.raw-undefined-column",
+      "limitation_note": "both raw functions return client.query(...) without await: the stack holds only pg internals (and harness callers), so two unrelated SQL errors share a fingerprint (S-7 L1 family)"
+    },
+    "db-failures.raw-connect-refused-0": {
+      "group": "db.raw-connect-refused",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "db-failures.raw-connect-refused-1": {
+      "group": "db.raw-connect-refused",
+      "family": "database",
+      "scenario": "db-failures"
+    },
+    "http-failures.inventory-500-sku-101": {
+      "group": "http.inventory-5xx",
+      "family": "http",
+      "scenario": "http-failures"
+    },
+    "http-failures.inventory-502-sku-202": {
+      "group": "http.inventory-5xx",
+      "family": "http",
+      "scenario": "http-failures"
+    },
+    "http-failures.inventory-503-sku-303": {
+      "group": "http.inventory-5xx",
+      "family": "http",
+      "scenario": "http-failures"
+    },
+    "http-failures.inventory-500-sku-404": {
+      "group": "http.inventory-5xx",
+      "family": "http",
+      "scenario": "http-failures"
+    },
+    "http-failures.pricing-500-sku-9": {
+      "group": "http.pricing-5xx",
+      "family": "http",
+      "scenario": "http-failures"
+    },
+    "http-failures.pricing-504-sku-10": {
+      "group": "http.pricing-5xx",
+      "family": "http",
+      "scenario": "http-failures"
+    },
+    "http-failures.fetch-refused-0": {
+      "group": "http.fetch-refused",
+      "family": "http",
+      "scenario": "http-failures"
+    },
+    "http-failures.fetch-refused-1": {
+      "group": "http.fetch-refused",
+      "family": "http",
+      "scenario": "http-failures"
+    },
+    "http-failures.fetch-refused-2": {
+      "group": "http.fetch-refused",
+      "family": "http",
+      "scenario": "http-failures"
+    },
+    "http-failures.fetch-dns-0": {
+      "group": "http.fetch-dns",
+      "family": "http",
+      "scenario": "http-failures",
+      "known_limitation": true,
+      "limitation_kind": "over_merge",
+      "limitation_with_group": "http.fetch-refused",
+      "limitation_note": "the undici TypeError \"fetch failed\" carries NO stack frames, so v1 falls back to the message template, which is identical for refused and DNS failures; the real cause is only in error.cause (the SDK attribute cause_chain), which v1 does not read"
+    },
+    "http-failures.fetch-dns-1": {
+      "group": "http.fetch-dns",
+      "family": "http",
+      "scenario": "http-failures",
+      "known_limitation": true,
+      "limitation_kind": "over_merge",
+      "limitation_with_group": "http.fetch-refused",
+      "limitation_note": "the undici TypeError \"fetch failed\" carries NO stack frames, so v1 falls back to the message template, which is identical for refused and DNS failures; the real cause is only in error.cause (the SDK attribute cause_chain), which v1 does not read"
+    },
+    "http-failures.stream-reset-0": {
+      "group": "http.stream-reset",
+      "family": "http",
+      "scenario": "http-failures"
+    },
+    "http-failures.stream-reset-1": {
+      "group": "http.stream-reset",
+      "family": "http",
+      "scenario": "http-failures"
+    },
+    "http-failures.stream-reset-2": {
+      "group": "http.stream-reset",
+      "family": "http",
+      "scenario": "http-failures"
+    },
+    "http-failures.deadline-30ms": {
+      "group": "http.deadline",
+      "family": "http",
+      "scenario": "http-failures"
+    },
+    "http-failures.deadline-60ms": {
+      "group": "http.deadline",
+      "family": "http",
+      "scenario": "http-failures"
+    },
+    "http-failures.deadline-90ms": {
+      "group": "http.deadline",
+      "family": "http",
+      "scenario": "http-failures"
+    },
+    "http-failures.shutdown-abort-20ms": {
+      "group": "http.shutdown-abort",
+      "family": "http",
+      "scenario": "http-failures"
+    },
+    "http-failures.shutdown-abort-50ms": {
+      "group": "http.shutdown-abort",
+      "family": "http",
+      "scenario": "http-failures"
+    },
+    "http-failures.dns-lookup-0": {
+      "group": "http.dns-lookup",
+      "family": "http",
+      "scenario": "http-failures"
+    },
+    "http-failures.dns-lookup-1": {
+      "group": "http.dns-lookup",
+      "family": "http",
+      "scenario": "http-failures"
+    },
+    "http-failures.dns-lookup-2": {
+      "group": "http.dns-lookup",
+      "family": "http",
+      "scenario": "http-failures"
+    },
+    "json-parse-failures.webhook-0": {
+      "group": "json.webhook-body",
+      "family": "json-parse",
+      "scenario": "json-parse-failures"
+    },
+    "json-parse-failures.webhook-1": {
+      "group": "json.webhook-body",
+      "family": "json-parse",
+      "scenario": "json-parse-failures"
+    },
+    "json-parse-failures.webhook-2": {
+      "group": "json.webhook-body",
+      "family": "json-parse",
+      "scenario": "json-parse-failures"
+    },
+    "json-parse-failures.webhook-3": {
+      "group": "json.webhook-body",
+      "family": "json-parse",
+      "scenario": "json-parse-failures"
+    },
+    "json-parse-failures.webhook-4": {
+      "group": "json.webhook-body",
+      "family": "json-parse",
+      "scenario": "json-parse-failures"
+    },
+    "json-parse-failures.webhook-5": {
+      "group": "json.webhook-body",
+      "family": "json-parse",
+      "scenario": "json-parse-failures"
+    },
+    "json-parse-failures.config-0": {
+      "group": "json.config-blob",
+      "family": "json-parse",
+      "scenario": "json-parse-failures"
+    },
+    "json-parse-failures.config-1": {
+      "group": "json.config-blob",
+      "family": "json-parse",
+      "scenario": "json-parse-failures"
+    },
+    "json-parse-failures.config-2": {
+      "group": "json.config-blob",
+      "family": "json-parse",
+      "scenario": "json-parse-failures"
+    },
+    "json-parse-failures.response-0": {
+      "group": "json.response-body",
+      "family": "json-parse",
+      "scenario": "json-parse-failures"
+    },
+    "json-parse-failures.response-1": {
+      "group": "json.response-body",
+      "family": "json-parse",
+      "scenario": "json-parse-failures"
+    },
+    "type-range-failures.customer-profile-11": {
+      "group": "core.customer-profile",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.customer-profile-12": {
+      "group": "core.customer-profile",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.customer-profile-13": {
+      "group": "core.customer-profile",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.badge-avatar-21": {
+      "group": "core.badge-avatar",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.badge-avatar-22": {
+      "group": "core.badge-avatar",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.badge-avatar-23": {
+      "group": "core.badge-avatar",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.badge-theme-31": {
+      "group": "core.badge-theme",
+      "family": "type-range",
+      "scenario": "type-range-failures",
+      "known_limitation": true,
+      "limitation_kind": "over_merge",
+      "limitation_with_group": "core.badge-avatar",
+      "limitation_note": "two bugs in the same function on different lines share a fingerprint because v1 ignores line numbers (S-7 L2 family: same function, same type)"
+    },
+    "type-range-failures.badge-theme-32": {
+      "group": "core.badge-theme",
+      "family": "type-range",
+      "scenario": "type-range-failures",
+      "known_limitation": true,
+      "limitation_kind": "over_merge",
+      "limitation_with_group": "core.badge-avatar",
+      "limitation_note": "two bugs in the same function on different lines share a fingerprint because v1 ignores line numbers (S-7 L2 family: same function, same type)"
+    },
+    "type-range-failures.hook-audit": {
+      "group": "core.hook-not-function",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.hook-billing": {
+      "group": "core.hook-not-function",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.hook-search": {
+      "group": "core.hook-not-function",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.cart-null-c-1": {
+      "group": "core.cart-null-items",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.cart-null-c-2": {
+      "group": "core.cart-null-items",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.cart-null-c-3": {
+      "group": "core.cart-null-items",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.invalid-url-0": {
+      "group": "core.invalid-url",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.invalid-url-1": {
+      "group": "core.invalid-url",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.invalid-url-2": {
+      "group": "core.invalid-url",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.array-length-0": {
+      "group": "core.invalid-array-length",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.array-length-1": {
+      "group": "core.invalid-array-length",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.array-length-2": {
+      "group": "core.invalid-array-length",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.tree-recursion-1": {
+      "group": "core.tree-recursion",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.tree-recursion-2": {
+      "group": "core.tree-recursion",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.tree-recursion-3": {
+      "group": "core.tree-recursion",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.path-recursion-0": {
+      "group": "core.path-recursion",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.path-recursion-1": {
+      "group": "core.path-recursion",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.to-fixed-101": {
+      "group": "core.to-fixed-digits",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.to-fixed-150": {
+      "group": "core.to-fixed-digits",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.to-fixed-1000": {
+      "group": "core.to-fixed-digits",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.repeat-0": {
+      "group": "core.repeat-count",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "type-range-failures.repeat-1": {
+      "group": "core.repeat-count",
+      "family": "type-range",
+      "scenario": "type-range-failures"
+    },
+    "fs-failures.template-welcome": {
+      "group": "fs.template-enoent",
+      "family": "file-system",
+      "scenario": "fs-failures"
+    },
+    "fs-failures.template-invoice": {
+      "group": "fs.template-enoent",
+      "family": "file-system",
+      "scenario": "fs-failures"
+    },
+    "fs-failures.template-reset-link": {
+      "group": "fs.template-enoent",
+      "family": "file-system",
+      "scenario": "fs-failures"
+    },
+    "fs-failures.template-digest": {
+      "group": "fs.template-enoent",
+      "family": "file-system",
+      "scenario": "fs-failures"
+    },
+    "fs-failures.template-sync-welcome": {
+      "group": "fs.template-enoent-sync",
+      "family": "file-system",
+      "scenario": "fs-failures"
+    },
+    "fs-failures.template-sync-receipt": {
+      "group": "fs.template-enoent-sync",
+      "family": "file-system",
+      "scenario": "fs-failures"
+    },
+    "fs-failures.manifest-dir-0": {
+      "group": "fs.manifest-eisdir",
+      "family": "file-system",
+      "scenario": "fs-failures"
+    },
+    "fs-failures.manifest-dir-1": {
+      "group": "fs.manifest-eisdir",
+      "family": "file-system",
+      "scenario": "fs-failures"
+    },
+    "fs-failures.manifest-dir-2": {
+      "group": "fs.manifest-eisdir",
+      "family": "file-system",
+      "scenario": "fs-failures"
+    },
+    "fs-failures.report-readonly-a": {
+      "group": "fs.report-readonly",
+      "family": "file-system",
+      "scenario": "fs-failures"
+    },
+    "fs-failures.report-readonly-b": {
+      "group": "fs.report-readonly",
+      "family": "file-system",
+      "scenario": "fs-failures"
+    },
+    "fs-failures.report-readonly-c": {
+      "group": "fs.report-readonly",
+      "family": "file-system",
+      "scenario": "fs-failures"
+    },
+    "fs-failures.uploads-notdir-0": {
+      "group": "fs.uploads-enotdir",
+      "family": "file-system",
+      "scenario": "fs-failures"
+    },
+    "fs-failures.uploads-notdir-1": {
+      "group": "fs.uploads-enotdir",
+      "family": "file-system",
+      "scenario": "fs-failures"
+    },
+    "fs-failures.tail-template-welcome": {
+      "group": "fs.tail-template-enoent",
+      "family": "file-system",
+      "scenario": "fs-failures",
+      "known_limitation": true,
+      "limitation_kind": "over_merge",
+      "limitation_with_group": "fs.tail-manifest-eisdir",
+      "limitation_note": "return fsp.readFile(...) without await in an async function leaves no async frame of the service: the only in-app frames are the callers, shared by unrelated failures (S-7 L1 family; common real-world code pattern)"
+    },
+    "fs-failures.tail-template-digest": {
+      "group": "fs.tail-template-enoent",
+      "family": "file-system",
+      "scenario": "fs-failures",
+      "known_limitation": true,
+      "limitation_kind": "over_merge",
+      "limitation_with_group": "fs.tail-manifest-eisdir",
+      "limitation_note": "return fsp.readFile(...) without await in an async function leaves no async frame of the service: the only in-app frames are the callers, shared by unrelated failures (S-7 L1 family; common real-world code pattern)"
+    },
+    "fs-failures.tail-manifest-0": {
+      "group": "fs.tail-manifest-eisdir",
+      "family": "file-system",
+      "scenario": "fs-failures"
+    },
+    "fs-failures.tail-manifest-1": {
+      "group": "fs.tail-manifest-eisdir",
+      "family": "file-system",
+      "scenario": "fs-failures"
+    },
+    "fs-failures.spool-inbox": {
+      "group": "fs.spool-enoent",
+      "family": "file-system",
+      "scenario": "fs-failures"
+    },
+    "fs-failures.spool-outbox": {
+      "group": "fs.spool-enoent",
+      "family": "file-system",
+      "scenario": "fs-failures"
+    },
+    "domain-failures.quantity-o-1": {
+      "group": "domain.validate-quantity",
+      "family": "domain-validation",
+      "scenario": "domain-failures"
+    },
+    "domain-failures.quantity-o-2": {
+      "group": "domain.validate-quantity",
+      "family": "domain-validation",
+      "scenario": "domain-failures"
+    },
+    "domain-failures.quantity-o-3": {
+      "group": "domain.validate-quantity",
+      "family": "domain-validation",
+      "scenario": "domain-failures"
+    },
+    "domain-failures.quantity-o-4": {
+      "group": "domain.validate-quantity",
+      "family": "domain-validation",
+      "scenario": "domain-failures"
+    },
+    "domain-failures.email-0": {
+      "group": "domain.validate-email",
+      "family": "domain-validation",
+      "scenario": "domain-failures"
+    },
+    "domain-failures.email-1": {
+      "group": "domain.validate-email",
+      "family": "domain-validation",
+      "scenario": "domain-failures"
+    },
+    "domain-failures.email-2": {
+      "group": "domain.validate-email",
+      "family": "domain-validation",
+      "scenario": "domain-failures"
+    },
+    "domain-failures.card-declined-o-11": {
+      "group": "domain.card-declined",
+      "family": "domain-validation",
+      "scenario": "domain-failures"
+    },
+    "domain-failures.card-declined-o-12": {
+      "group": "domain.card-declined",
+      "family": "domain-validation",
+      "scenario": "domain-failures"
+    },
+    "domain-failures.card-declined-o-13": {
+      "group": "domain.card-declined",
+      "family": "domain-validation",
+      "scenario": "domain-failures"
+    },
+    "domain-failures.card-declined-o-14": {
+      "group": "domain.card-declined",
+      "family": "domain-validation",
+      "scenario": "domain-failures"
+    },
+    "domain-failures.card-declined-reorder-o-21": {
+      "group": "domain.card-declined",
+      "family": "domain-validation",
+      "scenario": "domain-failures",
+      "known_limitation": true,
+      "limitation_kind": "over_split",
+      "limitation_with_group": null,
+      "limitation_note": "same throw site (chargeCard) reached from handleReorder instead of handleCheckout: v1 uses up to 5 in-app frames including callers (S-7 J1)"
+    },
+    "domain-failures.card-declined-reorder-o-22": {
+      "group": "domain.card-declined",
+      "family": "domain-validation",
+      "scenario": "domain-failures",
+      "known_limitation": true,
+      "limitation_kind": "over_split",
+      "limitation_with_group": null,
+      "limitation_note": "same throw site (chargeCard) reached from handleReorder instead of handleCheckout: v1 uses up to 5 in-app frames including callers (S-7 J1)"
+    },
+    "domain-failures.stock-sku-1": {
+      "group": "domain.out-of-stock",
+      "family": "domain-validation",
+      "scenario": "domain-failures"
+    },
+    "domain-failures.stock-sku-2": {
+      "group": "domain.out-of-stock",
+      "family": "domain-validation",
+      "scenario": "domain-failures"
+    },
+    "domain-failures.stock-sku-3": {
+      "group": "domain.out-of-stock",
+      "family": "domain-validation",
+      "scenario": "domain-failures"
+    },
+    "domain-failures.pricing-config-0": {
+      "group": "domain.pricing-config",
+      "family": "domain-validation",
+      "scenario": "domain-failures"
+    },
+    "domain-failures.pricing-config-1": {
+      "group": "domain.pricing-config",
+      "family": "domain-validation",
+      "scenario": "domain-failures"
+    },
+    "bad-release.coupon-regression-o-101": {
+      "group": "release.coupon-regression",
+      "family": "bad-release",
+      "scenario": "bad-release"
+    },
+    "bad-release.coupon-regression-o-102": {
+      "group": "release.coupon-regression",
+      "family": "bad-release",
+      "scenario": "bad-release"
+    },
+    "bad-release.coupon-regression-o-103": {
+      "group": "release.coupon-regression",
+      "family": "bad-release",
+      "scenario": "bad-release"
+    },
+    "bad-release.coupon-regression-o-104": {
+      "group": "release.coupon-regression",
+      "family": "bad-release",
+      "scenario": "bad-release"
+    },
+    "bad-release.coupon-regression-o-105": {
+      "group": "release.coupon-regression",
+      "family": "bad-release",
+      "scenario": "bad-release"
+    },
+    "bad-release.coupon-regression-o-106": {
+      "group": "release.coupon-regression",
+      "family": "bad-release",
+      "scenario": "bad-release"
+    },
+    "bad-release.coupon-range-o-201": {
+      "group": "release.coupon-range",
+      "family": "bad-release",
+      "scenario": "bad-release"
+    },
+    "bad-release.coupon-range-o-202": {
+      "group": "release.coupon-range",
+      "family": "bad-release",
+      "scenario": "bad-release"
+    },
+    "async-failures.email-1": {
+      "group": "async.email-rejection",
+      "family": "async",
+      "scenario": "async-failures"
+    },
+    "async-failures.email-2": {
+      "group": "async.email-rejection",
+      "family": "async",
+      "scenario": "async-failures"
+    },
+    "async-failures.email-3": {
+      "group": "async.email-rejection",
+      "family": "async",
+      "scenario": "async-failures"
+    },
+    "async-failures.crm-1": {
+      "group": "async.crm-rejection",
+      "family": "async",
+      "scenario": "async-failures"
+    },
+    "async-failures.crm-2": {
+      "group": "async.crm-rejection",
+      "family": "async",
+      "scenario": "async-failures"
+    },
+    "async-failures.retry-1": {
+      "group": "async.retry-timer",
+      "family": "async",
+      "scenario": "async-failures"
+    },
+    "async-failures.retry-2": {
+      "group": "async.retry-timer",
+      "family": "async",
+      "scenario": "async-failures"
+    },
+    "async-failures.retry-3": {
+      "group": "async.retry-timer",
+      "family": "async",
+      "scenario": "async-failures"
+    },
+    "async-failures.heartbeat-1": {
+      "group": "async.heartbeat-timer",
+      "family": "async",
+      "scenario": "async-failures",
+      "known_limitation": true,
+      "limitation_kind": "over_merge",
+      "limitation_with_group": "async.retry-timer",
+      "limitation_note": "two different timer callbacks in the same file have the same inferred function name (Timeout._onTimeout), same file, same type: v1 cannot tell them apart (S-7 L2)"
+    },
+    "async-failures.heartbeat-2": {
+      "group": "async.heartbeat-timer",
+      "family": "async",
+      "scenario": "async-failures",
+      "known_limitation": true,
+      "limitation_kind": "over_merge",
+      "limitation_with_group": "async.retry-timer",
+      "limitation_note": "two different timer callbacks in the same file have the same inferred function name (Timeout._onTimeout), same file, same type: v1 cannot tell them apart (S-7 L2)"
+    },
+    "async-failures.emitter-1": {
+      "group": "async.queue-emitter",
+      "family": "async",
+      "scenario": "async-failures"
+    },
+    "async-failures.emitter-2": {
+      "group": "async.queue-emitter",
+      "family": "async",
+      "scenario": "async-failures"
+    },
+    "async-failures.emitter-3": {
+      "group": "async.queue-emitter",
+      "family": "async",
+      "scenario": "async-failures"
+    },
+    "async-failures.mirrors-0": {
+      "group": "async.mirrors-aggregate",
+      "family": "async",
+      "scenario": "async-failures"
+    },
+    "async-failures.mirrors-1": {
+      "group": "async.mirrors-aggregate",
+      "family": "async",
+      "scenario": "async-failures"
+    }
+  }
+}

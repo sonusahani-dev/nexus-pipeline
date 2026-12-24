@@ -1,0 +1,19 @@
+{
+  "retry_gaps_ms": [
+    1081,
+    2105
+  ],
+  "recovery_ms_before_commit": 5342,
+  "recovery_ms_after_commit": 5340,
+  "throughput_custom": {
+    "jobs": 3000,
+    "enqueue_jobs_per_s": 287.3,
+    "end_to_end_jobs_per_s": 240
+  },
+  "latency_custom_at_20_jobs_per_s": {
+    "n": 300,
+    "p50_ms": 259,
+    "p95_ms": 529,
+    "p99_ms": 531
+  }
+}

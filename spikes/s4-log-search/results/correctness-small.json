@@ -1,0 +1,322 @@
+{
+  "like_escaping": {
+    "100%": {
+      "naive_concat_ilike": [
+        "discount 100% off",
+        "discount 1000 off"
+      ],
+      "escaped_ilike": [
+        "discount 100% off"
+      ]
+    },
+    "_": {
+      "naive_concat_ilike": [
+        "discount 100% off",
+        "discount 1000 off",
+        "file_name.txt",
+        "fileXname.txt",
+        "path C:\\temp\\new",
+        "path C:/temp/new",
+        "a_b",
+        "axb",
+        "ERR_SSL_PROTOCOL",
+        "O'Brien; DROP TABLE x; --",
+        "plain text"
+      ],
+      "escaped_ilike": [
+        "file_name.txt",
+        "a_b",
+        "ERR_SSL_PROTOCOL"
+      ]
+    },
+    "file_name": {
+      "naive_concat_ilike": [
+        "file_name.txt",
+        "fileXname.txt"
+      ],
+      "escaped_ilike": [
+        "file_name.txt"
+      ]
+    },
+    "\\temp": {
+      "naive_concat_ilike": [
+        "path C:\\temp\\new",
+        "path C:/temp/new"
+      ],
+      "escaped_ilike": [
+        "path C:\\temp\\new"
+      ]
+    },
+    "'; DROP TABLE x": {
+      "naive_concat_ilike": [],
+      "escaped_ilike": []
+    },
+    "note_trailing_backslash_naive": [],
+    "table_still_exists_after_injection_string": true
+  },
+  "trigrams": {
+    "café": [
+      "0xef5960",
+      "  c",
+      " ca",
+      "0x544980",
+      "caf"
+    ],
+    "CAFÉ": [
+      "0xef5960",
+      "  c",
+      " ca",
+      "0x544980",
+      "caf"
+    ],
+    "日本語": [
+      "0x8194c0",
+      "0x836e53",
+      "0x1dc363",
+      "0x1e22e9"
+    ],
+    "🙂": [],
+    "ab": [
+      "  a",
+      " ab",
+      "ab "
+    ],
+    "a": [
+      "  a",
+      " a "
+    ],
+    "timeout": [
+      "  t",
+      " ti",
+      "eou",
+      "ime",
+      "meo",
+      "out",
+      "tim",
+      "ut "
+    ],
+    "ERR_SSL": [
+      "  e",
+      "  s",
+      " er",
+      " ss",
+      "err",
+      "rr ",
+      "sl ",
+      "ssl"
+    ],
+    "id=42": [
+      "  4",
+      "  i",
+      " 42",
+      " id",
+      "42 ",
+      "id "
+    ]
+  },
+  "unicode": {
+    "accent_lowercase_cafe": {
+      "term": "café",
+      "ilike_seqscan_rows": [
+        "café au lait",
+        "CAFÉ crème"
+      ],
+      "ilike_forced_index_rows": [
+        "café au lait",
+        "CAFÉ crème"
+      ],
+      "index_equals_seqscan": true,
+      "plan_with_index_allowed": "Bitmap Heap Scan on s4_uni  (cost=21.51..25.52 rows=1 width=44) |   Recheck Cond: (message ~~* '%café%'::text) |   ->  Bitmap Index Scan on s4_uni_trgm  (cost=0.00..21.51 rows=1 width=0) |         Index Cond: (message ~~",
+      "tsvector_simple_rows": [
+        "café au lait",
+        "CAFÉ crème"
+      ]
+    },
+    "accent_uppercase_CAFE": {
+      "term": "CAFÉ",
+      "ilike_seqscan_rows": [
+        "café au lait",
+        "CAFÉ crème"
+      ],
+      "ilike_forced_index_rows": [
+        "café au lait",
+        "CAFÉ crème"
+      ],
+      "index_equals_seqscan": true,
+      "plan_with_index_allowed": "Bitmap Heap Scan on s4_uni  (cost=21.51..25.52 rows=1 width=44) |   Recheck Cond: (message ~~* '%CAFÉ%'::text) |   ->  Bitmap Index Scan on s4_uni_trgm  (cost=0.00..21.51 rows=1 width=0) |         Index Cond: (message ~~",
+      "tsvector_simple_rows": [
+        "café au lait",
+        "CAFÉ crème"
+      ]
+    },
+    "cjk": {
+      "term": "日本語",
+      "ilike_seqscan_rows": [
+        "日本語のログ出力"
+      ],
+      "ilike_forced_index_rows": [
+        "日本語のログ出力"
+      ],
+      "index_equals_seqscan": true,
+      "plan_with_index_allowed": "Bitmap Heap Scan on s4_uni  (cost=12.82..16.83 rows=1 width=44) |   Recheck Cond: (message ~~* '%日本語%'::text) |   ->  Bitmap Index Scan on s4_uni_trgm  (cost=0.00..12.82 rows=1 width=0) |         Index Cond: (message ~~*",
+      "tsvector_simple_rows": []
+    },
+    "cjk_2char": {
+      "term": "日本",
+      "ilike_seqscan_rows": [
+        "日本語のログ出力"
+      ],
+      "ilike_forced_index_rows": [
+        "日本語のログ出力"
+      ],
+      "index_equals_seqscan": true,
+      "plan_with_index_allowed": "Bitmap Heap Scan on s4_uni  (cost=41222.63..41226.65 rows=1 width=44) |   Recheck Cond: (message ~~* '%日本%'::text) |   ->  Bitmap Index Scan on s4_uni_trgm  (cost=0.00..41222.63 rows=1 width=0) |         Index Cond: (mes",
+      "tsvector_simple_rows": []
+    },
+    "emoji": {
+      "term": "🙂",
+      "ilike_seqscan_rows": [
+        "🙂 deployed ok"
+      ],
+      "ilike_forced_index_rows": [
+        "🙂 deployed ok"
+      ],
+      "index_equals_seqscan": true,
+      "plan_with_index_allowed": "Bitmap Heap Scan on s4_uni  (cost=41222.63..41226.65 rows=1 width=44) |   Recheck Cond: (message ~~* '%🙂%'::text) |   ->  Bitmap Index Scan on s4_uni_trgm  (cost=0.00..41222.63 rows=1 width=0) |         Index Cond: (mes",
+      "tsvector_simple_rows": []
+    },
+    "umlaut": {
+      "term": "ünï",
+      "ilike_seqscan_rows": [
+        "Ünïcödé text"
+      ],
+      "ilike_forced_index_rows": [
+        "Ünïcödé text"
+      ],
+      "index_equals_seqscan": true,
+      "plan_with_index_allowed": "Bitmap Heap Scan on s4_uni  (cost=12.82..16.83 rows=1 width=44) |   Recheck Cond: (message ~~* '%ünï%'::text) |   ->  Bitmap Index Scan on s4_uni_trgm  (cost=0.00..12.82 rows=1 width=0) |         Index Cond: (message ~~*",
+      "tsvector_simple_rows": []
+    },
+    "turkish_dotted_I": {
+      "term": "istanbul",
+      "ilike_seqscan_rows": [
+        "İstanbul request"
+      ],
+      "ilike_forced_index_rows": [
+        "İstanbul request"
+      ],
+      "index_equals_seqscan": true,
+      "plan_with_index_allowed": "Bitmap Heap Scan on s4_uni  (cost=56.28..60.29 rows=1 width=44) |   Recheck Cond: (message ~~* '%istanbul%'::text) |   ->  Bitmap Index Scan on s4_uni_trgm  (cost=0.00..56.28 rows=1 width=0) |         Index Cond: (messag",
+      "tsvector_simple_rows": [
+        "İstanbul request"
+      ]
+    },
+    "eszett_vs_SS": {
+      "term": "STRASSE",
+      "ilike_seqscan_rows": [
+        "STRASSE open"
+      ],
+      "ilike_forced_index_rows": [
+        "STRASSE open"
+      ],
+      "index_equals_seqscan": true,
+      "plan_with_index_allowed": "Bitmap Heap Scan on s4_uni  (cost=47.59..51.60 rows=1 width=44) |   Recheck Cond: (message ~~* '%STRASSE%'::text) |   ->  Bitmap Index Scan on s4_uni_trgm  (cost=0.00..47.59 rows=1 width=0) |         Index Cond: (message",
+      "tsvector_simple_rows": [
+        "STRASSE open"
+      ]
+    }
+  },
+  "tsvector_simple_unicode": "'10.0.5.7':9 '42':8 'café':2 'card':10 'declined':11 'err':4 'id':7 'protocol':6 'ssl':5 'ünïcödé':3 '日本語のログ出力':1",
+  "tsvector_english_distortion": "'card':8 'connect':1 'declin':9 'econnreset':4 'fail':6 'payment':5 'retri':2 'run':7 'timeout':3",
+  "short_terms_small_table": {
+    "a": {
+      "chars": 1,
+      "count": 2629,
+      "plan_with_seqscan_off": "Aggregate   |   ->  Bitmap Heap Scan on s4_uni   |         Recheck Cond: (message ~~* '%a%'::text) |         ->  Bitmap Index Scan on s4_uni_trgm   |               Index Cond: (message ~~* '%a%'::text)"
+    },
+    "ok": {
+      "chars": 2,
+      "count": 2,
+      "plan_with_seqscan_off": "Aggregate   |   ->  Bitmap Heap Scan on s4_uni   |         Recheck Cond: (message ~~* '%ok%'::text) |         ->  Bitmap Index Scan on s4_uni_trgm   |               Index Cond: (message ~~* '%ok%'::text)"
+    },
+    "id": {
+      "chars": 2,
+      "count": 1,
+      "plan_with_seqscan_off": "Aggregate   |   ->  Bitmap Heap Scan on s4_uni   |         Recheck Cond: (message ~~* '%id%'::text) |         ->  Bitmap Index Scan on s4_uni_trgm   |               Index Cond: (message ~~* '%id%'::text)"
+    },
+    "ab": {
+      "chars": 2,
+      "count": 356,
+      "plan_with_seqscan_off": "Aggregate   |   ->  Bitmap Heap Scan on s4_uni   |         Recheck Cond: (message ~~* '%ab%'::text) |         ->  Bitmap Index Scan on s4_uni_trgm   |               Index Cond: (message ~~* '%ab%'::text)"
+    },
+    "id=": {
+      "chars": 3,
+      "count": 1,
+      "plan_with_seqscan_off": "Aggregate   |   ->  Bitmap Heap Scan on s4_uni   |         Recheck Cond: (message ~~* '%id=%'::text) |         ->  Bitmap Index Scan on s4_uni_trgm   |               Index Cond: (message ~~* '%id=%'::text)"
+    },
+    "filler": {
+      "chars": 6,
+      "count": 3000,
+      "plan_with_seqscan_off": "Aggregate   |   ->  Bitmap Heap Scan on s4_uni   |         Recheck Cond: (message ~~* '%filler%'::text) |         ->  Bitmap Index Scan on s4_uni_trgm   |               Index Cond: (message ~~* '%filler%'::text)"
+    },
+    "timeout": {
+      "chars": 7,
+      "count": 0,
+      "plan_with_seqscan_off": "Aggregate   |   ->  Bitmap Heap Scan on s4_uni   |         Recheck Cond: (message ~~* '%timeout%'::text) |         ->  Bitmap Index Scan on s4_uni_trgm   |               Index Cond: (message ~~* '%timeout%'::text)"
+    }
+  },
+  "timeout_cancellation": {
+    "rows": [
+      {
+        "sqlstate": "57014",
+        "cancelled_after_ms": 153,
+        "locks_held_after_error_before_rollback": 32,
+        "state": "idle",
+        "locks_after_rollback": 0,
+        "in_xact": false,
+        "parallel_or_other_active_queries": 0,
+        "connection_reusable": true
+      },
+      {
+        "sqlstate": "57014",
+        "cancelled_after_ms": 152,
+        "locks_held_after_error_before_rollback": 32,
+        "state": "idle",
+        "locks_after_rollback": 0,
+        "in_xact": false,
+        "parallel_or_other_active_queries": 0,
+        "connection_reusable": true
+      },
+      {
+        "sqlstate": "57014",
+        "cancelled_after_ms": 152,
+        "locks_held_after_error_before_rollback": 32,
+        "state": "idle",
+        "locks_after_rollback": 0,
+        "in_xact": false,
+        "parallel_or_other_active_queries": 0,
+        "connection_reusable": true
+      },
+      {
+        "sqlstate": "57014",
+        "cancelled_after_ms": 152,
+        "locks_held_after_error_before_rollback": 32,
+        "state": "idle",
+        "locks_after_rollback": 0,
+        "in_xact": false,
+        "parallel_or_other_active_queries": 0,
+        "connection_reusable": true
+      },
+      {
+        "sqlstate": "57014",
+        "cancelled_after_ms": 152,
+        "locks_held_after_error_before_rollback": 32,
+        "state": "idle",
+        "locks_after_rollback": 0,
+        "in_xact": false,
+        "parallel_or_other_active_queries": 0,
+        "connection_reusable": true
+      }
+    ]
+  }
+}

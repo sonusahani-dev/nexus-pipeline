@@ -1,0 +1,6 @@
+{
+  "live": {
+    "anthropic": "NOT EXECUTED: ANTHROPIC_API_KEY not set",
+    "openai": "NOT EXECUTED: OPENAI_API_KEY/OPENAI_MODEL not set"
+  }
+}

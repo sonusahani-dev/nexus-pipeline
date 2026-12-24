@@ -1,0 +1,85 @@
+{
+  "milestone": "2.2",
+  "database": "nexus_lab_3fc08105",
+  "database_created": true,
+  "status": "READY",
+  "failure_stage": null,
+  "started_at": "2026-12-24T18:22:26.530Z",
+  "completed_at": "2026-12-24T18:22:30.750Z",
+  "steps_completed": [
+    "generate_identity",
+    "blacklist_check",
+    "catalog_collision_check",
+    "create_database",
+    "grant_schema",
+    "verify_owner",
+    "verify_four_roles",
+    "apply_migrations",
+    "install_queues",
+    "verify_schema"
+  ],
+  "sanitized_urls": {
+    "OWNER": "postgres://***:***@127.0.0.1:55433/nexus_lab_3fc08105",
+    "APP": "postgres://***:***@127.0.0.1:55433/nexus_lab_3fc08105",
+    "WORKER": "postgres://***:***@127.0.0.1:55433/nexus_lab_3fc08105",
+    "MAINT": "postgres://***:***@127.0.0.1:55433/nexus_lab_3fc08105"
+  },
+  "role_verification": {
+    "OWNER": {
+      "user": "nexus_owner",
+      "database": "nexus_lab_3fc08105",
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "hasUsage": true,
+      "hasCreate": true,
+      "isOwner": true,
+      "isDefiner": true,
+      "isPartitioner": true
+    },
+    "APP": {
+      "user": "nexus_app",
+      "database": "nexus_lab_3fc08105",
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "hasUsage": true,
+      "hasCreate": false,
+      "isOwner": false,
+      "isDefiner": false,
+      "isPartitioner": false
+    },
+    "WORKER": {
+      "user": "nexus_worker",
+      "database": "nexus_lab_3fc08105",
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "hasUsage": true,
+      "hasCreate": false,
+      "isOwner": false,
+      "isDefiner": false,
+      "isPartitioner": false
+    },
+    "MAINT": {
+      "user": "nexus_maint",
+      "database": "nexus_lab_3fc08105",
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "hasUsage": true,
+      "hasCreate": true,
+      "isOwner": false,
+      "isDefiner": false,
+      "isPartitioner": true
+    }
+  },
+  "schema_verification": {
+    "migrationCount": 18,
+    "pgbossTableCount": 13,
+    "rlsVerifiedTables": [
+      "error_groups",
+      "incidents",
+      "rules",
+      "rule_firings",
+      "notification_deliveries"
+    ]
+  },
+  "error": null
+}

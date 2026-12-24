@@ -1,0 +1,101 @@
+{
+  "server_version": "16.16",
+  "partition_ddl_requires": "ownership of the parent table (owner role or member of it); BYPASSRLS is irrelevant",
+  "advisory_lock_concurrency": {
+    "run1": "skipped",
+    "run2": {
+      "created": 10,
+      "failed": 0
+    }
+  },
+  "unguarded_concurrency": {
+    "run1": {
+      "created": 0,
+      "failed": [
+        "42P07",
+        "42P07",
+        "42P07",
+        "42P07",
+        "42P07",
+        "42P07",
+        "42P07",
+        "42P07",
+        "42P07",
+        "42P07"
+      ]
+    },
+    "run2": {
+      "created": 10,
+      "failed": []
+    }
+  },
+  "retention_baseline_insert_ms": {
+    "n": 79,
+    "p50": 6.4,
+    "p99": 11.8,
+    "max": 11.8
+  },
+  "retention_uncontended_plain_drop": {
+    "drop_ms": 7.6,
+    "insert_errors": 0,
+    "max_insert_ms_during": 25.1
+  },
+  "retention_contended_plain_drop": {
+    "drop_error": "55P03",
+    "waited_ms": 2004,
+    "max_insert_ms_during_wait": 1984.2,
+    "p50_insert_ms_during_wait": 1984.2,
+    "insert_errors": 0
+  },
+  "retention_contended_detach_concurrently": {
+    "cancel_code": "57014",
+    "waited_ms": 2501,
+    "max_insert_ms_during_wait": 8.6,
+    "p50_insert_ms_during_wait": 5.6,
+    "insert_errors": 0,
+    "detach_pending_after_cancel": true
+  },
+  "retention_finalize_recovery": "FINALIZE then DROP succeeded",
+  "retention_uncontended_detach_concurrently": {
+    "total_ms": 13.5,
+    "max_insert_ms_during": 6.2,
+    "insert_errors": 0
+  },
+  "planning": {
+    "partitions_31": {
+      "bounded_24h_window": {
+        "planning_ms_median": 0.13,
+        "partitions_in_plan": 1
+      },
+      "unbounded_no_time_predicate": {
+        "planning_ms_median": 0.86,
+        "partitions_in_plan": 31
+      }
+    },
+    "partitions_90": {
+      "bounded_24h_window": {
+        "planning_ms_median": 0.13,
+        "partitions_in_plan": 1
+      },
+      "unbounded_no_time_predicate": {
+        "planning_ms_median": 2.49,
+        "partitions_in_plan": 90
+      }
+    },
+    "partitions_365": {
+      "bounded_24h_window": {
+        "planning_ms_median": 0.12,
+        "partitions_in_plan": 1
+      },
+      "unbounded_no_time_predicate": {
+        "planning_ms_median": 26.2,
+        "partitions_in_plan": 365
+      }
+    }
+  },
+  "bulk_insert_200k": {
+    "plain_ms": 1088,
+    "partitioned_31_ms": 1126,
+    "overhead_ratio": 1.03
+  }
+}

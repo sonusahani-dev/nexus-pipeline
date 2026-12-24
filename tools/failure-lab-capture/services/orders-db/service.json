@@ -1,0 +1,6 @@
+{
+  "name": "orders-db",
+  "version": "1.4.2",
+  "private": true,
+  "note": "demo service metadata for the NEXUS B4a corpus capture (not a package)"
+}

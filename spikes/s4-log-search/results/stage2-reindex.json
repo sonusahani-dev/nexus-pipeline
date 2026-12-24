@@ -1,0 +1,15 @@
+{
+  "before_reindex_mb": {
+    "log_records_env_time": 739.3,
+    "log_records_svc_time": 737,
+    "log_records_trace": 126.1
+  },
+  "after_reindex_mb": {
+    "log_records_env_time": 454.6,
+    "log_records_svc_time": 454.6,
+    "log_records_trace": 101
+  },
+  "reindex_ms": 34007,
+  "heap_mb": 1779.6,
+  "schema_mb": 2790.5
+}

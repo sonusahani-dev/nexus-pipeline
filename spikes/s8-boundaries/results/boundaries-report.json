@@ -1,0 +1,13 @@
+{
+  "generator": "wrote 14 rules for 12 modules (docs/adr/ADR-001-architecture-style.md s...)",
+  "good_project": {
+    "imports_checked": 32,
+    "exit_code": 0
+  },
+  "exit_codes": {
+    "err_reporter_bad": 1,
+    "json_reporter_bad": 0,
+    "err_reporter_good": 0
+  },
+  "rule_count": 14
+}

@@ -1,0 +1,64 @@
+{
+  "id": "bad-release",
+  "family": "bad-release",
+  "service": "checkout",
+  "root_cause": "SIMULATED bad release: checkout 2.1.0 removed the missing-coupon guard in applyCoupon, so every order without a coupon throws a TypeError right after the deploy; the hotfix 2.1.1 guards it but adds a coupon range check that rejects percent > 100.",
+  "labeling": "expected_group_key is assigned by hand from the known root cause of the demo code path (as in S-7); it is not derived from NEXUS output",
+  "groups": [
+    {
+      "expected_group_key": "release.coupon-regression",
+      "root_cause": "applyCoupon in release 2.1.0 dereferences order.coupon.percent on orders without a coupon (TypeError, order ids vary)",
+      "event_ids": [
+        "bad-release.coupon-regression-o-101",
+        "bad-release.coupon-regression-o-102",
+        "bad-release.coupon-regression-o-103",
+        "bad-release.coupon-regression-o-104",
+        "bad-release.coupon-regression-o-105",
+        "bad-release.coupon-regression-o-106"
+      ]
+    },
+    {
+      "expected_group_key": "release.coupon-range",
+      "root_cause": "applyCoupon in release 2.1.1 rejects coupon percent above 100 (ValidationError): a different problem after the hotfix",
+      "event_ids": [
+        "bad-release.coupon-range-o-201",
+        "bad-release.coupon-range-o-202"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "case_id": "bad-release.coupon-regression-o-101",
+      "expected_group_key": "release.coupon-regression"
+    },
+    {
+      "case_id": "bad-release.coupon-regression-o-102",
+      "expected_group_key": "release.coupon-regression"
+    },
+    {
+      "case_id": "bad-release.coupon-regression-o-103",
+      "expected_group_key": "release.coupon-regression"
+    },
+    {
+      "case_id": "bad-release.coupon-regression-o-104",
+      "expected_group_key": "release.coupon-regression"
+    },
+    {
+      "case_id": "bad-release.coupon-regression-o-105",
+      "expected_group_key": "release.coupon-regression"
+    },
+    {
+      "case_id": "bad-release.coupon-regression-o-106",
+      "expected_group_key": "release.coupon-regression"
+    },
+    {
+      "case_id": "bad-release.coupon-range-o-201",
+      "expected_group_key": "release.coupon-range"
+    },
+    {
+      "case_id": "bad-release.coupon-range-o-202",
+      "expected_group_key": "release.coupon-range"
+    }
+  ],
+  "notes": "The code paths and errors are real; only the deployment records are synthetic and labeled synthetic:true (the deployment API arrives with task 3.12). Release strings come from the version passed to the service, 2.1.0 and 2.1.1."
+}

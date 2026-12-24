@@ -1,0 +1,43 @@
+{
+  "name": "nexus-spikes",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Isolated technical-validation spikes for NEXUS. NOT production code.",
+  "scripts": {
+    "test:s3": "node --test --test-concurrency=1 --test-force-exit s3-rls/*.test.mjs",
+    "test:s1": "node --test --test-concurrency=1 --test-force-exit s1-queue/*.test.mjs",
+    "test:s5": "node --test --test-concurrency=1 --test-force-exit s5-partitions/*.test.mjs",
+    "test:s2": "node --test --test-concurrency=1 --test-force-exit s2-otlp/*.test.mjs",
+    "test:s7": "node --test --test-concurrency=1 --test-force-exit s7-fingerprint/*.test.mjs",
+    "test:s8": "node --test --test-concurrency=1 --test-force-exit s8-boundaries/*.test.mjs",
+    "gen:s7": "node s7-fingerprint/generate-corpus.mjs",
+    "test:s6": "node --test --test-concurrency=1 --test-force-exit s6-llm/*.test.mjs",
+    "test": "node --test --test-concurrency=1 --test-force-exit s3-rls/*.test.mjs s1-queue/*.test.mjs s5-partitions/*.test.mjs s2-otlp/*.test.mjs s7-fingerprint/*.test.mjs s6-llm/*.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.9.0",
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/api-logs": "^0.223.0",
+    "@opentelemetry/exporter-logs-otlp-http": "^0.301.2",
+    "@opentelemetry/exporter-logs-otlp-proto": "^0.301.2",
+    "@opentelemetry/exporter-metrics-otlp-http": "^0.301.2",
+    "@opentelemetry/exporter-metrics-otlp-proto": "^0.301.2",
+    "@opentelemetry/otlp-transformer": "^0.301.2",
+    "@opentelemetry/resources": "^3.1.1",
+    "@opentelemetry/sdk-logs": "^3.1.1",
+    "@opentelemetry/sdk-metrics": "^3.1.1",
+    "drizzle-orm": "^0.45.4",
+    "js-tiktoken": "^1.0.21",
+    "openai": "^7.57.0",
+    "pg": "^8.23.1",
+    "pg-boss": "^12.38.2",
+    "protobufjs": "^7.6.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "dependency-cruiser": "^18.7.2",
+    "drizzle-kit": "^0.31.11"
+  }
+}
+

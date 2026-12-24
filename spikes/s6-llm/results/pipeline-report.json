@@ -1,0 +1,99 @@
+{
+  "cost_vs_cap": {
+    "cap_usd": 0.25,
+    "prices_source": "claude-api skill cached model table 2026-10-06 (documentation, not verified live)",
+    "per_model": {
+      "claude-fable-5-1": {
+        "one_call_at_max_budget_usd": 0.44,
+        "two_calls_usd": 0.88,
+        "within_cap_one_call": false,
+        "within_cap_two_calls": false,
+        "run_status": "failed",
+        "run_reason": "budget_exceeded_precall",
+        "calls_made": 0
+      },
+      "claude-opus-5-5": {
+        "one_call_at_max_budget_usd": 0.176,
+        "two_calls_usd": 0.352,
+        "within_cap_one_call": true,
+        "within_cap_two_calls": false,
+        "run_status": "failed_validation",
+        "run_reason": "no_finding_survived_validation",
+        "calls_made": 1
+      },
+      "claude-sonnet-5-5": {
+        "one_call_at_max_budget_usd": 0.088,
+        "two_calls_usd": 0.176,
+        "within_cap_one_call": true,
+        "within_cap_two_calls": true,
+        "run_status": "failed_validation",
+        "run_reason": "no_finding_survived_validation",
+        "calls_made": 1
+      },
+      "claude-haiku-5-5": {
+        "one_call_at_max_budget_usd": 0.0044,
+        "two_calls_usd": 0.0088,
+        "within_cap_one_call": true,
+        "within_cap_two_calls": true,
+        "run_status": "failed_validation",
+        "run_reason": "no_finding_survived_validation",
+        "calls_made": 1
+      }
+    }
+  },
+  "token_estimation_o200k": {
+    "tokenizer": "js-tiktoken o200k_base (OpenAI family)",
+    "claude_tokenizer": "NOT measurable offline: use count_tokens (the Claude API skill states OpenAI tokenizers undercount Claude by ~15-20%; not verified here)",
+    "samples": {
+      "json_evidence_items": {
+        "chars": 1124,
+        "tokens": 331,
+        "chars_per_token": 3.4,
+        "est_chars_div_4_error_pct": -15.1,
+        "est_chars_div_3_5_error_pct": -2.7,
+        "est_chars_div_3_error_pct": 13.2
+      },
+      "v8_stack_traces": {
+        "chars": 28245,
+        "tokens": 9081,
+        "chars_per_token": 3.11,
+        "est_chars_div_4_error_pct": -22.2,
+        "est_chars_div_3_5_error_pct": -11.1,
+        "est_chars_div_3_error_pct": 3.7
+      },
+      "log_lines": {
+        "chars": 31999,
+        "tokens": 11799,
+        "chars_per_token": 2.71,
+        "est_chars_div_4_error_pct": -32.2,
+        "est_chars_div_3_5_error_pct": -22.5,
+        "est_chars_div_3_error_pct": -9.6
+      },
+      "english_prose": {
+        "chars": 3940,
+        "tokens": 721,
+        "chars_per_token": 5.46,
+        "est_chars_div_4_error_pct": 36.6,
+        "est_chars_div_3_5_error_pct": 56.2,
+        "est_chars_div_3_error_pct": 82.2
+      },
+      "uuids_and_hex": {
+        "chars": 5549,
+        "tokens": 3803,
+        "chars_per_token": 1.46,
+        "est_chars_div_4_error_pct": -63.5,
+        "est_chars_div_3_5_error_pct": -58.3,
+        "est_chars_div_3_error_pct": -51.4
+      },
+      "non_latin_text": {
+        "chars": 4320,
+        "tokens": 4770,
+        "chars_per_token": 0.91,
+        "est_chars_div_4_error_pct": -77.4,
+        "est_chars_div_3_5_error_pct": -74.1,
+        "est_chars_div_3_error_pct": -69.8
+      }
+    },
+    "chars_div_3_5_undershoots": "5/6 content types"
+  }
+}

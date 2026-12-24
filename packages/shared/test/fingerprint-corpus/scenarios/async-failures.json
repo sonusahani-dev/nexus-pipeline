@@ -1,0 +1,127 @@
+{
+  "id": "async-failures",
+  "family": "async",
+  "service": "jobs-runner",
+  "root_cause": "Asynchronous failures with no surrounding catch in the jobs-runner: unhandled promise rejections, errors thrown inside timer callbacks and unhandled emitter error events.",
+  "labeling": "expected_group_key is assigned by hand from the known root cause of the demo code path (as in S-7); it is not derived from NEXUS output",
+  "groups": [
+    {
+      "expected_group_key": "async.email-rejection",
+      "root_cause": "scheduleEmail rejects after an await and nobody handles the promise (unhandledRejection)",
+      "event_ids": [
+        "async-failures.email-1",
+        "async-failures.email-2",
+        "async-failures.email-3"
+      ]
+    },
+    {
+      "expected_group_key": "async.crm-rejection",
+      "root_cause": "syncCrm dereferences a null record after an await and nobody handles the promise: another function",
+      "event_ids": [
+        "async-failures.crm-1",
+        "async-failures.crm-2"
+      ]
+    },
+    {
+      "expected_group_key": "async.retry-timer",
+      "root_cause": "startRetryTimer throws inside its setTimeout callback (uncaughtException)",
+      "event_ids": [
+        "async-failures.retry-1",
+        "async-failures.retry-2",
+        "async-failures.retry-3"
+      ]
+    },
+    {
+      "expected_group_key": "async.heartbeat-timer",
+      "root_cause": "startHeartbeat throws inside ITS OWN setTimeout callback (another bug in the same file, the callback has the same inferred name)",
+      "event_ids": [
+        "async-failures.heartbeat-1",
+        "async-failures.heartbeat-2"
+      ]
+    },
+    {
+      "expected_group_key": "async.queue-emitter",
+      "root_cause": "failQueueItem emits an error event on an EventEmitter that has no listener (uncaughtException)",
+      "event_ids": [
+        "async-failures.emitter-1",
+        "async-failures.emitter-2",
+        "async-failures.emitter-3"
+      ]
+    },
+    {
+      "expected_group_key": "async.mirrors-aggregate",
+      "root_cause": "fetchFromMirrors: Promise.any rejects with AggregateError because every mirror failed",
+      "event_ids": [
+        "async-failures.mirrors-0",
+        "async-failures.mirrors-1"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "case_id": "async-failures.email-1",
+      "expected_group_key": "async.email-rejection"
+    },
+    {
+      "case_id": "async-failures.email-2",
+      "expected_group_key": "async.email-rejection"
+    },
+    {
+      "case_id": "async-failures.email-3",
+      "expected_group_key": "async.email-rejection"
+    },
+    {
+      "case_id": "async-failures.crm-1",
+      "expected_group_key": "async.crm-rejection"
+    },
+    {
+      "case_id": "async-failures.crm-2",
+      "expected_group_key": "async.crm-rejection"
+    },
+    {
+      "case_id": "async-failures.retry-1",
+      "expected_group_key": "async.retry-timer"
+    },
+    {
+      "case_id": "async-failures.retry-2",
+      "expected_group_key": "async.retry-timer"
+    },
+    {
+      "case_id": "async-failures.retry-3",
+      "expected_group_key": "async.retry-timer"
+    },
+    {
+      "case_id": "async-failures.heartbeat-1",
+      "expected_group_key": "async.heartbeat-timer",
+      "known_limitation": true,
+      "limitation_kind": "over_merge"
+    },
+    {
+      "case_id": "async-failures.heartbeat-2",
+      "expected_group_key": "async.heartbeat-timer",
+      "known_limitation": true,
+      "limitation_kind": "over_merge"
+    },
+    {
+      "case_id": "async-failures.emitter-1",
+      "expected_group_key": "async.queue-emitter"
+    },
+    {
+      "case_id": "async-failures.emitter-2",
+      "expected_group_key": "async.queue-emitter"
+    },
+    {
+      "case_id": "async-failures.emitter-3",
+      "expected_group_key": "async.queue-emitter"
+    },
+    {
+      "case_id": "async-failures.mirrors-0",
+      "expected_group_key": "async.mirrors-aggregate"
+    },
+    {
+      "case_id": "async-failures.mirrors-1",
+      "expected_group_key": "async.mirrors-aggregate"
+    }
+  ],
+  "notes": "Captured with handled=false and severity fatal, as the SDK reports uncaughtException / unhandledRejection. The harness replaces the process handlers only while a case runs."
+}

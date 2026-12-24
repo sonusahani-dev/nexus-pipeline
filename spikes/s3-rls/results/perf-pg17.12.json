@@ -1,0 +1,59 @@
+{
+  "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+  "rows": 100000,
+  "orgs": 10,
+  "iterations": 1500,
+  "warmup": 200,
+  "norls_autocommit": {
+    "n": 1500,
+    "mean_ms": 1.128,
+    "p50_ms": 1.007,
+    "p95_ms": 1.678,
+    "p99_ms": 2.64
+  },
+  "norls_tx": {
+    "n": 1500,
+    "mean_ms": 2.201,
+    "p50_ms": 1.905,
+    "p95_ms": 3.631,
+    "p99_ms": 5.213
+  },
+  "rls_withTenant_tx": {
+    "n": 1500,
+    "mean_ms": 2.735,
+    "p50_ms": 2.476,
+    "p95_ms": 4.009,
+    "p99_ms": 5.229
+  },
+  "rls_withTenant_tx_no_explicit_org_filter": {
+    "n": 1500,
+    "mean_ms": 2.866,
+    "p50_ms": 2.554,
+    "p95_ms": 4.683,
+    "p99_ms": 5.884
+  },
+  "set_config_only_tx": {
+    "n": 1500,
+    "mean_ms": 1.752,
+    "p50_ms": 1.552,
+    "p95_ms": 2.624,
+    "p99_ms": 3.806
+  },
+  "empty_tx": {
+    "n": 1500,
+    "mean_ms": 1.081,
+    "p50_ms": 0.928,
+    "p95_ms": 1.607,
+    "p99_ms": 2.474
+  },
+  "derived": {
+    "set_config_overhead_ms_mean": 0.671,
+    "rls_vs_norls_in_tx_ms_mean": 0.534
+  },
+  "plan_uses_org_index": true,
+  "plan_has_initplan_wrapper": true,
+  "scan_median_exec_ms": {
+    "wrapper_policy_error_events": 0.87,
+    "bare_policy_error_events_bare": 0.82
+  }
+}

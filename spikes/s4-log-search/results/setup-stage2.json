@@ -1,0 +1,10 @@
+{
+  "rows_added": 4000000,
+  "load_ms_with_btree_indexes": 225367,
+  "sizes_mb": {
+    "heap": 1779.6,
+    "indexes": 1602.5,
+    "total": 3382.8
+  },
+  "schema_mb": 3871.8
+}

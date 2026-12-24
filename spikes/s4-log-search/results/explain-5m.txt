@@ -1,0 +1,804 @@
+
+######## 5m T0 s01_service_level_24h
+Limit  (cost=1.12..3281.33 rows=101 width=77) (actual time=0.071..1.804 rows=101 loops=1)
+  Buffers: shared hit=11 read=404
+  InitPlan 1
+    ->  Result  (cost=0.00..0.02 rows=1 width=16) (actual time=0.006..0.006 rows=1 loops=1)
+  ->  Append  (cost=1.10..179600.53 rows=5530 width=77) (actual time=0.070..1.789 rows=101 loops=1)
+        Buffers: shared hit=11 read=404
+        ->  Result  (cost=0.55..114049.65 rows=4274 width=77) (actual time=0.069..1.772 rows=101 loops=1)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              Buffers: shared hit=11 read=404
+              ->  Index Scan using log_records_p20261118_organization_id_project_id_service_id_idx on log_records_p20261118 log_records_2  (cost=0.55..114038.97 rows=4274 width=110) (actual time=0.059..1.651 rows=101 loops=1)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (service_id = '1639af93-9a27-c806-cd15-d6001d233520'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                    Filter: ((environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (severity = 'error'::text))
+                    Rows Removed by Filter: 1569
+                    Buffers: shared hit=11 read=404
+        ->  Result  (cost=0.55..65523.23 rows=1256 width=77) (never executed)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              ->  Index Scan using log_records_p20261117_organization_id_project_id_service_id_idx on log_records_p20261117 log_records_1  (cost=0.55..65520.09 rows=1256 width=110) (never executed)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (service_id = '1639af93-9a27-c806-cd15-d6001d233520'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                    Filter: ((environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (severity = 'error'::text))
+Settings: search_path = 's4_logsearch, public'
+Planning Time: 0.426 ms
+Execution Time: 1.882 ms
+
+######## 5m T0 s02_text_common_24h
+Limit  (cost=84520.72..84523.76 rows=26 width=77) (actual time=497.171..503.507 rows=101 loops=1)
+  Buffers: shared hit=13645 read=33526
+  InitPlan 1
+    ->  Result  (cost=0.00..0.02 rows=1 width=16) (actual time=0.005..0.006 rows=1 loops=1)
+  ->  Gather Merge  (cost=84520.70..84523.74 rows=26 width=77) (actual time=497.169..503.494 rows=101 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=13645 read=33526
+        ->  Sort  (cost=83520.68..83520.71 rows=13 width=77) (actual time=479.562..479.573 rows=79 loops=3)
+              Sort Key: log_records.occurred_at DESC, log_records.id DESC
+              Sort Method: top-N heapsort  Memory: 77kB
+              Buffers: shared hit=13645 read=33526
+              Worker 0:  Sort Method: top-N heapsort  Memory: 77kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 77kB
+              ->  Parallel Append  (cost=0.00..83520.44 rows=13 width=77) (actual time=7.453..472.762 rows=11960 loops=3)
+                    Buffers: shared hit=13615 read=33524
+                    ->  Result  (cost=5112.49..40880.42 rows=3 width=77) (actual time=21.958..347.714 rows=8484 loops=1)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared hit=12434
+                          ->  Parallel Bitmap Heap Scan on log_records_p20261117 log_records_1  (cost=5112.49..40880.41 rows=3 width=110) (actual time=21.954..337.496 rows=8484 loops=1)
+                                Recheck Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                                Filter: (message ~~* '%timeout%'::text)
+                                Rows Removed by Filter: 128749
+                                Buffers: shared hit=12434
+                                ->  Bitmap Index Scan on log_records_p20261117_organization_id_project_id_environmen_idx  (cost=0.00..5112.49 rows=79768 width=0) (actual time=19.318..19.319 rows=137233 loops=1)
+                                      Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                                      Buffers: shared hit=1582
+                    ->  Result  (cost=0.00..42639.95 rows=10 width=77) (actual time=0.168..355.110 rows=9132 loops=3)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared hit=1181 read=33524
+                          ->  Parallel Seq Scan on log_records_p20261118 log_records_2  (cost=0.00..42639.93 rows=10 width=110) (actual time=0.164..344.694 rows=9132 loops=3)
+                                Filter: ((occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone) AND (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (message ~~* '%timeout%'::text))
+                                Rows Removed by Filter: 244804
+                                Buffers: shared hit=1181 read=33524
+Settings: search_path = 's4_logsearch, public'
+Planning Time: 0.345 ms
+Execution Time: 503.565 ms
+
+######## 5m T0 s03_text_rare_24h
+Limit  (cost=84520.72..84523.76 rows=26 width=77) (actual time=497.610..505.389 rows=1 loops=1)
+  Buffers: shared hit=13743 read=33428
+  InitPlan 1
+    ->  Result  (cost=0.00..0.02 rows=1 width=16) (actual time=0.006..0.006 rows=1 loops=1)
+  ->  Gather Merge  (cost=84520.70..84523.74 rows=26 width=77) (actual time=497.608..505.385 rows=1 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=13743 read=33428
+        ->  Sort  (cost=83520.68..83520.71 rows=13 width=77) (actual time=478.389..478.393 rows=0 loops=3)
+              Sort Key: log_records.occurred_at DESC, log_records.id DESC
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=13743 read=33428
+              Worker 0:  Sort Method: quicksort  Memory: 25kB
+              Worker 1:  Sort Method: quicksort  Memory: 25kB
+              ->  Parallel Append  (cost=0.00..83520.44 rows=13 width=77) (actual time=402.190..478.346 rows=0 loops=3)
+                    Buffers: shared hit=13711 read=33428
+                    ->  Result  (cost=5112.49..40880.42 rows=3 width=77) (actual time=388.985..388.987 rows=0 loops=1)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared hit=12434
+                          ->  Parallel Bitmap Heap Scan on log_records_p20261117 log_records_1  (cost=5112.49..40880.41 rows=3 width=110) (actual time=388.982..388.983 rows=0 loops=1)
+                                Recheck Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                                Filter: (message ~~* '%00040c0b6178%'::text)
+                                Rows Removed by Filter: 137233
+                                Buffers: shared hit=12434
+                                ->  Bitmap Index Scan on log_records_p20261117_organization_id_project_id_environmen_idx  (cost=0.00..5112.49 rows=79768 width=0) (actual time=25.106..25.106 rows=137233 loops=1)
+                                      Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                                      Buffers: shared hit=1582
+                    ->  Result  (cost=0.00..42639.95 rows=10 width=77) (actual time=272.527..348.679 rows=0 loops=3)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared hit=1277 read=33428
+                          ->  Parallel Seq Scan on log_records_p20261118 log_records_2  (cost=0.00..42639.93 rows=10 width=110) (actual time=272.523..348.675 rows=0 loops=3)
+                                Filter: ((occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone) AND (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (message ~~* '%00040c0b6178%'::text))
+                                Rows Removed by Filter: 253935
+                                Buffers: shared hit=1277 read=33428
+Settings: search_path = 's4_logsearch, public'
+Planning Time: 0.383 ms
+Execution Time: 505.442 ms
+
+######## 5m T0 s04b_text_rare_7d
+Limit  (cost=280877.69..280889.48 rows=101 width=77) (actual time=2403.402..2410.914 rows=1 loops=1)
+  Buffers: shared hit=12317 read=215566
+  InitPlan 1
+    ->  Result  (cost=0.00..0.02 rows=1 width=16) (actual time=0.022..0.023 rows=1 loops=1)
+  ->  Gather Merge  (cost=280877.67..280894.24 rows=142 width=77) (actual time=2370.257..2377.766 rows=1 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=12317 read=215566
+        ->  Sort  (cost=279877.65..279877.83 rows=71 width=77) (actual time=2345.336..2345.342 rows=0 loops=3)
+              Sort Key: log_records.occurred_at DESC, log_records.id DESC
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=12317 read=215566
+              Worker 0:  Sort Method: quicksort  Memory: 25kB
+              Worker 1:  Sort Method: quicksort  Memory: 25kB
+              ->  Parallel Append  (cost=0.00..279875.47 rows=71 width=77) (actual time=1781.599..2345.216 rows=0 loops=3)
+                    Buffers: shared hit=12225 read=215566
+                    ->  Result  (cost=0.00..42927.75 rows=11 width=77) (actual time=1133.321..1133.322 rows=0 loops=1)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared hit=10852 read=24085
+                          ->  Parallel Seq Scan on log_records_p20261117 log_records_6  (cost=0.00..42927.72 rows=11 width=110) (actual time=1098.672..1098.673 rows=0 loops=1)
+                                Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone) AND (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (message ~~* '%00040c0b6178%'::text))
+                                Rows Removed by Filter: 767060
+                                Buffers: shared hit=10852 read=24085
+                    ->  Result  (cost=0.00..42639.95 rows=10 width=77) (actual time=642.033..1256.145 rows=1 loops=1)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared hit=1373 read=33332
+                          ->  Parallel Seq Scan on log_records_p20261118 log_records_7  (cost=0.00..42639.93 rows=10 width=110) (actual time=597.582..1211.692 rows=1 loops=1)
+                                Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone) AND (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (message ~~* '%00040c0b6178%'::text))
+                                Rows Removed by Filter: 761806
+                                Buffers: shared hit=1373 read=33332
+                    ->  Result  (cost=0.00..38872.57 rows=10 width=77) (actual time=872.901..872.902 rows=0 loops=1)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared read=31641
+                          ->  Parallel Seq Scan on log_records_p20261115 log_records_4  (cost=0.00..38872.54 rows=10 width=111) (actual time=872.812..872.812 rows=0 loops=1)
+                                Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone) AND (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (message ~~* '%00040c0b6178%'::text))
+                                Rows Removed by Filter: 694227
+                                Buffers: shared read=31641
+                    ->  Result  (cost=0.00..38866.47 rows=10 width=77) (actual time=892.258..892.259 rows=0 loops=1)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared read=31634
+                          ->  Parallel Seq Scan on log_records_p20261114 log_records_3  (cost=0.00..38866.44 rows=10 width=110) (actual time=892.176..892.177 rows=0 loops=1)
+                                Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone) AND (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (message ~~* '%00040c0b6178%'::text))
+                                Rows Removed by Filter: 694226
+                                Buffers: shared read=31634
+                    ->  Result  (cost=0.00..38864.20 rows=10 width=77) (actual time=273.719..273.720 rows=0 loops=3)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared read=31632
+                          ->  Parallel Seq Scan on log_records_p20261113 log_records_2  (cost=0.00..38864.18 rows=10 width=111) (actual time=273.668..273.669 rows=0 loops=3)
+                                Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone) AND (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (message ~~* '%00040c0b6178%'::text))
+                                Rows Removed by Filter: 231409
+                                Buffers: shared read=31632
+                    ->  Result  (cost=0.00..38857.29 rows=10 width=77) (actual time=974.148..974.148 rows=0 loops=1)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared read=31626
+                          ->  Parallel Seq Scan on log_records_p20261116 log_records_5  (cost=0.00..38857.26 rows=10 width=110) (actual time=974.107..974.107 rows=0 loops=1)
+                                Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone) AND (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (message ~~* '%00040c0b6178%'::text))
+                                Rows Removed by Filter: 694227
+                                Buffers: shared read=31626
+                    ->  Result  (cost=0.00..38846.88 rows=10 width=77) (actual time=1085.678..1085.679 rows=0 loops=1)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared read=31616
+                          ->  Parallel Seq Scan on log_records_p20261112 log_records_1  (cost=0.00..38846.86 rows=10 width=110) (actual time=1085.649..1085.649 rows=0 loops=1)
+                                Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone) AND (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (message ~~* '%00040c0b6178%'::text))
+                                Rows Removed by Filter: 694226
+                                Buffers: shared read=31616
+Settings: search_path = 's4_logsearch, public'
+Planning Time: 0.809 ms
+JIT:
+  Functions: 130
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 12.137 ms (Deform 4.514 ms), Inlining 0.000 ms, Optimization 5.747 ms, Emission 106.887 ms, Total 124.771 ms
+Execution Time: 2414.149 ms
+
+######## 5m T0 s05_trace_id_7d
+Limit  (cost=123.81..123.88 rows=28 width=61) (actual time=0.287..0.292 rows=2 loops=1)
+  Buffers: shared read=22
+  InitPlan 1
+    ->  Result  (cost=0.00..0.02 rows=1 width=16) (actual time=0.006..0.006 rows=1 loops=1)
+  ->  Sort  (cost=123.79..123.86 rows=28 width=61) (actual time=0.285..0.289 rows=2 loops=1)
+        Sort Key: log_records.occurred_at DESC, log_records.id DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared read=22
+        ->  Append  (cost=0.42..123.11 rows=28 width=61) (actual time=0.273..0.281 rows=2 loops=1)
+              Buffers: shared read=22
+              ->  Result  (cost=0.42..17.57 rows=4 width=61) (actual time=0.053..0.053 rows=0 loops=1)
+                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                    Buffers: shared read=3
+                    ->  Index Scan using log_records_p20261112_organization_id_trace_id_idx on log_records_p20261112 log_records_1  (cost=0.42..17.56 rows=4 width=94) (actual time=0.045..0.045 rows=0 loops=1)
+                          Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (trace_id = 'trace_000836ac15f2f993'::text))
+                          Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                          Buffers: shared read=3
+              ->  Result  (cost=0.42..17.66 rows=4 width=61) (actual time=0.021..0.021 rows=0 loops=1)
+                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                    Buffers: shared read=3
+                    ->  Index Scan using log_records_p20261113_organization_id_trace_id_idx on log_records_p20261113 log_records_2  (cost=0.42..17.65 rows=4 width=95) (actual time=0.020..0.020 rows=0 loops=1)
+                          Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (trace_id = 'trace_000836ac15f2f993'::text))
+                          Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                          Buffers: shared read=3
+              ->  Result  (cost=0.42..17.58 rows=4 width=61) (actual time=0.028..0.028 rows=0 loops=1)
+                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                    Buffers: shared read=3
+                    ->  Index Scan using log_records_p20261114_organization_id_trace_id_idx on log_records_p20261114 log_records_3  (cost=0.42..17.57 rows=4 width=94) (actual time=0.027..0.028 rows=0 loops=1)
+                          Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (trace_id = 'trace_000836ac15f2f993'::text))
+                          Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                          Buffers: shared read=3
+              ->  Result  (cost=0.42..17.48 rows=4 width=61) (actual time=0.019..0.020 rows=0 loops=1)
+                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                    Buffers: shared read=3
+                    ->  Index Scan using log_records_p20261115_organization_id_trace_id_idx on log_records_p20261115 log_records_4  (cost=0.42..17.47 rows=4 width=95) (actual time=0.019..0.019 rows=0 loops=1)
+                          Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (trace_id = 'trace_000836ac15f2f993'::text))
+                          Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                          Buffers: shared read=3
+              ->  Result  (cost=0.42..17.50 rows=4 width=61) (actual time=0.023..0.023 rows=0 loops=1)
+                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                    Buffers: shared read=3
+                    ->  Index Scan using log_records_p20261116_organization_id_trace_id_idx on log_records_p20261116 log_records_5  (cost=0.42..17.49 rows=4 width=94) (actual time=0.022..0.022 rows=0 loops=1)
+                          Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (trace_id = 'trace_000836ac15f2f993'::text))
+                          Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                          Buffers: shared read=3
+              ->  Result  (cost=0.42..17.55 rows=4 width=61) (actual time=0.019..0.019 rows=0 loops=1)
+                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                    Buffers: shared read=3
+                    ->  Index Scan using log_records_p20261117_organization_id_trace_id_idx on log_records_p20261117 log_records_6  (cost=0.42..17.54 rows=4 width=94) (actual time=0.019..0.019 rows=0 loops=1)
+                          Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (trace_id = 'trace_000836ac15f2f993'::text))
+                          Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                          Buffers: shared read=3
+              ->  Result  (cost=0.42..17.63 rows=4 width=61) (actual time=0.108..0.112 rows=2 loops=1)
+                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                    Buffers: shared read=4
+                    ->  Index Scan using log_records_p20261118_organization_id_trace_id_idx on log_records_p20261118 log_records_7  (cost=0.42..17.62 rows=4 width=94) (actual time=0.104..0.107 rows=2 loops=1)
+                          Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (trace_id = 'trace_000836ac15f2f993'::text))
+                          Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                          Buffers: shared read=4
+Settings: search_path = 's4_logsearch, public'
+Planning Time: 0.692 ms
+Execution Time: 0.361 ms
+
+######## 5m T0 s09_latest_100_24h
+Limit  (cost=1.12..73.39 rows=100 width=77) (actual time=0.063..0.187 rows=100 loops=1)
+  Buffers: shared hit=8 read=6
+  InitPlan 1
+    ->  Result  (cost=0.00..0.02 rows=1 width=16) (actual time=0.006..0.007 rows=1 loops=1)
+  ->  Append  (cost=1.10..241036.74 rows=333521 width=77) (actual time=0.061..0.177 rows=100 loops=1)
+        Buffers: shared hit=8 read=6
+        ->  Result  (cost=0.55..127415.83 rows=253753 width=77) (actual time=0.061..0.167 rows=100 loops=1)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              Buffers: shared hit=8 read=6
+              ->  Index Scan using log_records_p20261118_organization_id_project_id_environmen_idx on log_records_p20261118 log_records_2  (cost=0.55..126781.45 rows=253753 width=110) (actual time=0.050..0.091 rows=100 loops=1)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                    Buffers: shared hit=8 read=6
+        ->  Result  (cost=0.55..111953.30 rows=79768 width=77) (never executed)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              ->  Index Scan using log_records_p20261117_organization_id_project_id_environmen_idx on log_records_p20261117 log_records_1  (cost=0.55..111753.88 rows=79768 width=110) (never executed)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+Settings: search_path = 's4_logsearch, public'
+Planning Time: 0.339 ms
+Execution Time: 0.227 ms
+
+######## 5m T1 s01_service_level_24h
+Limit  (cost=1.12..3402.58 rows=101 width=77) (actual time=0.065..1.896 rows=101 loops=1)
+  Buffers: shared hit=11 read=404
+  InitPlan 1
+    ->  Result  (cost=0.00..0.02 rows=1 width=16) (actual time=0.005..0.005 rows=1 loops=1)
+  ->  Append  (cost=1.10..179066.06 rows=5317 width=77) (actual time=0.064..1.880 rows=101 loops=1)
+        Buffers: shared hit=11 read=404
+        ->  Result  (cost=0.55..114037.86 rows=4061 width=77) (actual time=0.062..1.863 rows=101 loops=1)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              Buffers: shared hit=11 read=404
+              ->  Index Scan using log_records_p20261118_organization_id_project_id_service_id_idx on log_records_p20261118 log_records_2  (cost=0.55..114027.70 rows=4061 width=110) (actual time=0.053..1.744 rows=101 loops=1)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (service_id = '1639af93-9a27-c806-cd15-d6001d233520'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                    Filter: ((environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (severity = 'error'::text))
+                    Rows Removed by Filter: 1569
+                    Buffers: shared hit=11 read=404
+        ->  Result  (cost=0.55..65001.62 rows=1256 width=77) (never executed)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              ->  Index Scan using log_records_p20261117_organization_id_project_id_service_id_idx on log_records_p20261117 log_records_1  (cost=0.55..64998.48 rows=1256 width=111) (never executed)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (service_id = '1639af93-9a27-c806-cd15-d6001d233520'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                    Filter: ((environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (severity = 'error'::text))
+Settings: search_path = 's4_logsearch, public'
+Planning Time: 0.393 ms
+Execution Time: 1.944 ms
+
+######## 5m T1 s02_text_common_24h
+Limit  (cost=84399.40..84402.43 rows=26 width=77) (actual time=528.016..538.880 rows=101 loops=1)
+  Buffers: shared hit=13740 read=33431
+  InitPlan 1
+    ->  Result  (cost=0.00..0.02 rows=1 width=16) (actual time=0.006..0.006 rows=1 loops=1)
+  ->  Gather Merge  (cost=84399.38..84402.41 rows=26 width=77) (actual time=528.014..538.817 rows=101 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=13740 read=33431
+        ->  Sort  (cost=83399.35..83399.38 rows=13 width=77) (actual time=510.307..510.325 rows=81 loops=3)
+              Sort Key: log_records.occurred_at DESC, log_records.id DESC
+              Sort Method: top-N heapsort  Memory: 77kB
+              Buffers: shared hit=13740 read=33431
+              Worker 0:  Sort Method: top-N heapsort  Memory: 77kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 77kB
+              ->  Parallel Append  (cost=0.00..83399.11 rows=13 width=77) (actual time=7.616..502.093 rows=11960 loops=3)
+                    Buffers: shared hit=13711 read=33428
+                    ->  Result  (cost=5007.58..40758.30 rows=3 width=77) (actual time=22.604..336.758 rows=8484 loops=1)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared hit=12434
+                          ->  Parallel Bitmap Heap Scan on log_records_p20261117 log_records_1  (cost=5007.58..40758.29 rows=3 width=111) (actual time=22.599..327.218 rows=8484 loops=1)
+                                Recheck Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                                Filter: (message ~~* '%timeout%'::text)
+                                Rows Removed by Filter: 128749
+                                Buffers: shared hit=12434
+                                ->  Bitmap Index Scan on log_records_p20261117_organization_id_project_id_environmen_idx  (cost=0.00..5007.58 rows=78116 width=0) (actual time=20.363..20.364 rows=137233 loops=1)
+                                      Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                                      Buffers: shared hit=1582
+                    ->  Result  (cost=0.00..42640.75 rows=10 width=77) (actual time=0.123..387.901 rows=9132 loops=3)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared hit=1277 read=33428
+                          ->  Parallel Seq Scan on log_records_p20261118 log_records_2  (cost=0.00..42640.72 rows=10 width=110) (actual time=0.119..376.607 rows=9132 loops=3)
+                                Filter: ((occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone) AND (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (message ~~* '%timeout%'::text))
+                                Rows Removed by Filter: 244804
+                                Buffers: shared hit=1277 read=33428
+Settings: search_path = 's4_logsearch, public'
+Planning Time: 0.381 ms
+Execution Time: 538.946 ms
+
+######## 5m T1 s03_text_rare_24h
+Limit  (cost=84399.40..84402.43 rows=26 width=77) (actual time=523.441..529.776 rows=1 loops=1)
+  Buffers: shared hit=13839 read=33332
+  InitPlan 1
+    ->  Result  (cost=0.00..0.02 rows=1 width=16) (actual time=0.008..0.009 rows=1 loops=1)
+  ->  Gather Merge  (cost=84399.38..84402.41 rows=26 width=77) (actual time=523.439..529.771 rows=1 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=13839 read=33332
+        ->  Sort  (cost=83399.35..83399.38 rows=13 width=77) (actual time=499.322..499.330 rows=0 loops=3)
+              Sort Key: log_records.occurred_at DESC, log_records.id DESC
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=13839 read=33332
+              Worker 0:  Sort Method: quicksort  Memory: 25kB
+              Worker 1:  Sort Method: quicksort  Memory: 25kB
+              ->  Parallel Append  (cost=0.00..83399.11 rows=13 width=77) (actual time=431.226..499.260 rows=0 loops=3)
+                    Buffers: shared hit=13807 read=33332
+                    ->  Result  (cost=5007.58..40758.30 rows=3 width=77) (actual time=367.656..367.672 rows=0 loops=1)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared hit=12434
+                          ->  Parallel Bitmap Heap Scan on log_records_p20261117 log_records_1  (cost=5007.58..40758.29 rows=3 width=111) (actual time=367.653..367.654 rows=0 loops=1)
+                                Recheck Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                                Filter: (message ~~* '%00040c0b6178%'::text)
+                                Rows Removed by Filter: 137233
+                                Buffers: shared hit=12434
+                                ->  Bitmap Index Scan on log_records_p20261117_organization_id_project_id_environmen_idx  (cost=0.00..5007.58 rows=78116 width=0) (actual time=28.747..28.747 rows=137233 loops=1)
+                                      Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                                      Buffers: shared hit=1582
+                    ->  Result  (cost=0.00..42640.75 rows=10 width=77) (actual time=308.671..376.698 rows=0 loops=3)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared hit=1373 read=33332
+                          ->  Parallel Seq Scan on log_records_p20261118 log_records_2  (cost=0.00..42640.72 rows=10 width=110) (actual time=308.667..376.693 rows=0 loops=3)
+                                Filter: ((occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone) AND (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (message ~~* '%00040c0b6178%'::text))
+                                Rows Removed by Filter: 253935
+                                Buffers: shared hit=1373 read=33332
+Settings: search_path = 's4_logsearch, public'
+Planning Time: 0.511 ms
+Execution Time: 529.847 ms
+
+######## 5m T1 s04b_text_rare_7d
+Limit  (cost=280876.65..280888.43 rows=101 width=77) (actual time=2587.616..2595.077 rows=1 loops=1)
+  Buffers: shared hit=12413 read=215470
+  InitPlan 1
+    ->  Result  (cost=0.00..0.02 rows=1 width=16) (actual time=0.024..0.025 rows=1 loops=1)
+  ->  Gather Merge  (cost=280876.63..280892.96 rows=140 width=77) (actual time=2556.407..2563.866 rows=1 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=12413 read=215470
+        ->  Sort  (cost=279876.60..279876.78 rows=70 width=77) (actual time=2536.315..2536.321 rows=0 loops=3)
+              Sort Key: log_records.occurred_at DESC, log_records.id DESC
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=12413 read=215470
+              Worker 0:  Sort Method: quicksort  Memory: 25kB
+              Worker 1:  Sort Method: quicksort  Memory: 25kB
+              ->  Parallel Append  (cost=0.00..279874.46 rows=70 width=77) (actual time=1862.016..2536.232 rows=0 loops=3)
+                    Buffers: shared hit=12321 read=215470
+                    ->  Result  (cost=0.00..42926.76 rows=10 width=77) (actual time=1052.538..1052.539 rows=0 loops=1)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared hit=10852 read=24085
+                          ->  Parallel Seq Scan on log_records_p20261117 log_records_6  (cost=0.00..42926.73 rows=10 width=111) (actual time=1021.255..1021.255 rows=0 loops=1)
+                                Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone) AND (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (message ~~* '%00040c0b6178%'::text))
+                                Rows Removed by Filter: 767060
+                                Buffers: shared hit=10852 read=24085
+                    ->  Result  (cost=0.00..42640.75 rows=10 width=77) (actual time=503.882..950.286 rows=1 loops=1)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared hit=1469 read=33236
+                          ->  Parallel Seq Scan on log_records_p20261118 log_records_7  (cost=0.00..42640.72 rows=10 width=110) (actual time=467.238..913.640 rows=1 loops=1)
+                                Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone) AND (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (message ~~* '%00040c0b6178%'::text))
+                                Rows Removed by Filter: 761806
+                                Buffers: shared hit=1469 read=33236
+                    ->  Result  (cost=0.00..38872.55 rows=10 width=77) (actual time=1211.884..1211.884 rows=0 loops=1)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared read=31641
+                          ->  Parallel Seq Scan on log_records_p20261115 log_records_4  (cost=0.00..38872.52 rows=10 width=110) (actual time=1211.852..1211.852 rows=0 loops=1)
+                                Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone) AND (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (message ~~* '%00040c0b6178%'::text))
+                                Rows Removed by Filter: 694227
+                                Buffers: shared read=31641
+                    ->  Result  (cost=0.00..38865.37 rows=10 width=77) (actual time=1227.049..1227.049 rows=0 loops=1)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared read=31634
+                          ->  Parallel Seq Scan on log_records_p20261114 log_records_3  (cost=0.00..38865.35 rows=10 width=111) (actual time=1227.018..1227.018 rows=0 loops=1)
+                                Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone) AND (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (message ~~* '%00040c0b6178%'::text))
+                                Rows Removed by Filter: 694226
+                                Buffers: shared read=31634
+                    ->  Result  (cost=0.00..38863.53 rows=10 width=77) (actual time=348.625..348.625 rows=0 loops=3)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared read=31632
+                          ->  Parallel Seq Scan on log_records_p20261113 log_records_2  (cost=0.00..38863.50 rows=10 width=110) (actual time=348.587..348.587 rows=0 loops=3)
+                                Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone) AND (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (message ~~* '%00040c0b6178%'::text))
+                                Rows Removed by Filter: 231409
+                                Buffers: shared read=31632
+                    ->  Result  (cost=0.00..38857.47 rows=10 width=77) (actual time=1189.980..1189.980 rows=0 loops=1)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared read=31626
+                          ->  Parallel Seq Scan on log_records_p20261116 log_records_5  (cost=0.00..38857.44 rows=10 width=110) (actual time=1189.948..1189.948 rows=0 loops=1)
+                                Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone) AND (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (message ~~* '%00040c0b6178%'::text))
+                                Rows Removed by Filter: 694227
+                                Buffers: shared read=31626
+                    ->  Result  (cost=0.00..38847.69 rows=10 width=77) (actual time=931.049..931.050 rows=0 loops=1)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared read=31616
+                          ->  Parallel Seq Scan on log_records_p20261112 log_records_1  (cost=0.00..38847.67 rows=10 width=110) (actual time=931.027..931.027 rows=0 loops=1)
+                                Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone) AND (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (message ~~* '%00040c0b6178%'::text))
+                                Rows Removed by Filter: 694226
+                                Buffers: shared read=31616
+Settings: search_path = 's4_logsearch, public'
+Planning Time: 0.924 ms
+JIT:
+  Functions: 130
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 9.412 ms (Deform 3.379 ms), Inlining 0.000 ms, Optimization 4.738 ms, Emission 94.718 ms, Total 108.868 ms
+Execution Time: 2598.145 ms
+
+######## 5m T1 s05_trace_id_7d
+Limit  (cost=124.02..124.09 rows=28 width=61) (actual time=0.200..0.205 rows=2 loops=1)
+  Buffers: shared read=22
+  InitPlan 1
+    ->  Result  (cost=0.00..0.02 rows=1 width=16) (actual time=0.006..0.007 rows=1 loops=1)
+  ->  Sort  (cost=124.00..124.07 rows=28 width=61) (actual time=0.199..0.203 rows=2 loops=1)
+        Sort Key: log_records.occurred_at DESC, log_records.id DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared read=22
+        ->  Append  (cost=0.42..123.32 rows=28 width=61) (actual time=0.190..0.195 rows=2 loops=1)
+              Buffers: shared read=22
+              ->  Result  (cost=0.42..17.57 rows=4 width=61) (actual time=0.050..0.050 rows=0 loops=1)
+                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                    Buffers: shared read=3
+                    ->  Index Scan using log_records_p20261112_organization_id_trace_id_idx on log_records_p20261112 log_records_1  (cost=0.42..17.56 rows=4 width=94) (actual time=0.041..0.041 rows=0 loops=1)
+                          Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (trace_id = 'trace_000836ac15f2f993'::text))
+                          Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                          Buffers: shared read=3
+              ->  Result  (cost=0.42..17.57 rows=4 width=61) (actual time=0.023..0.023 rows=0 loops=1)
+                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                    Buffers: shared read=3
+                    ->  Index Scan using log_records_p20261113_organization_id_trace_id_idx on log_records_p20261113 log_records_2  (cost=0.42..17.56 rows=4 width=94) (actual time=0.023..0.023 rows=0 loops=1)
+                          Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (trace_id = 'trace_000836ac15f2f993'::text))
+                          Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                          Buffers: shared read=3
+              ->  Result  (cost=0.42..17.62 rows=4 width=61) (actual time=0.022..0.023 rows=0 loops=1)
+                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                    Buffers: shared read=3
+                    ->  Index Scan using log_records_p20261114_organization_id_trace_id_idx on log_records_p20261114 log_records_3  (cost=0.42..17.61 rows=4 width=95) (actual time=0.021..0.021 rows=0 loops=1)
+                          Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (trace_id = 'trace_000836ac15f2f993'::text))
+                          Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                          Buffers: shared read=3
+              ->  Result  (cost=0.42..17.60 rows=4 width=61) (actual time=0.021..0.021 rows=0 loops=1)
+                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                    Buffers: shared read=3
+                    ->  Index Scan using log_records_p20261115_organization_id_trace_id_idx on log_records_p20261115 log_records_4  (cost=0.42..17.59 rows=4 width=94) (actual time=0.021..0.021 rows=0 loops=1)
+                          Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (trace_id = 'trace_000836ac15f2f993'::text))
+                          Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                          Buffers: shared read=3
+              ->  Result  (cost=0.42..17.62 rows=4 width=61) (actual time=0.020..0.020 rows=0 loops=1)
+                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                    Buffers: shared read=3
+                    ->  Index Scan using log_records_p20261116_organization_id_trace_id_idx on log_records_p20261116 log_records_5  (cost=0.42..17.61 rows=4 width=94) (actual time=0.019..0.020 rows=0 loops=1)
+                          Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (trace_id = 'trace_000836ac15f2f993'::text))
+                          Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                          Buffers: shared read=3
+              ->  Result  (cost=0.42..17.56 rows=4 width=61) (actual time=0.020..0.020 rows=0 loops=1)
+                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                    Buffers: shared read=3
+                    ->  Index Scan using log_records_p20261117_organization_id_trace_id_idx on log_records_p20261117 log_records_6  (cost=0.42..17.55 rows=4 width=95) (actual time=0.020..0.020 rows=0 loops=1)
+                          Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (trace_id = 'trace_000836ac15f2f993'::text))
+                          Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                          Buffers: shared read=3
+              ->  Result  (cost=0.42..17.63 rows=4 width=61) (actual time=0.033..0.035 rows=2 loops=1)
+                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                    Buffers: shared read=4
+                    ->  Index Scan using log_records_p20261118_organization_id_trace_id_idx on log_records_p20261118 log_records_7  (cost=0.42..17.62 rows=4 width=94) (actual time=0.030..0.031 rows=2 loops=1)
+                          Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (trace_id = 'trace_000836ac15f2f993'::text))
+                          Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                          Buffers: shared read=4
+Settings: search_path = 's4_logsearch, public'
+Planning Time: 0.703 ms
+Execution Time: 0.270 ms
+
+######## 5m T1 s09_latest_100_24h
+Limit  (cost=1.12..74.50 rows=100 width=77) (actual time=0.061..0.185 rows=100 loops=1)
+  Buffers: shared hit=8 read=6
+  InitPlan 1
+    ->  Result  (cost=0.00..0.02 rows=1 width=16) (actual time=0.006..0.007 rows=1 loops=1)
+  ->  Append  (cost=1.10..240826.96 rows=328204 width=77) (actual time=0.059..0.175 rows=100 loops=1)
+        Buffers: shared hit=8 read=6
+        ->  Result  (cost=0.55..127160.54 rows=250088 width=77) (actual time=0.059..0.166 rows=100 loops=1)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              Buffers: shared hit=8 read=6
+              ->  Index Scan using log_records_p20261118_organization_id_project_id_environmen_idx on log_records_p20261118 log_records_2  (cost=0.55..126535.32 rows=250088 width=110) (actual time=0.048..0.089 rows=100 loops=1)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                    Buffers: shared hit=8 read=6
+        ->  Result  (cost=0.55..112025.40 rows=78116 width=77) (never executed)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              ->  Index Scan using log_records_p20261117_organization_id_project_id_environmen_idx on log_records_p20261117 log_records_1  (cost=0.55..111830.11 rows=78116 width=111) (never executed)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+Settings: search_path = 's4_logsearch, public'
+Planning Time: 0.380 ms
+Execution Time: 0.226 ms
+
+######## 5m T2 s01_service_level_24h
+Limit  (cost=1.12..3286.58 rows=101 width=77) (actual time=0.099..1.867 rows=101 loops=1)
+  Buffers: shared hit=392 read=23
+  InitPlan 1
+    ->  Result  (cost=0.00..0.02 rows=1 width=16) (actual time=0.007..0.007 rows=1 loops=1)
+  ->  Append  (cost=1.10..179498.06 rows=5518 width=77) (actual time=0.097..1.814 rows=101 loops=1)
+        Buffers: shared hit=392 read=23
+        ->  Result  (cost=0.55..113454.15 rows=4219 width=77) (actual time=0.096..1.794 rows=101 loops=1)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              Buffers: shared hit=392 read=23
+              ->  Index Scan using log_records_p20261118_organization_id_project_id_service_id_idx on log_records_p20261118 log_records_2  (cost=0.55..113443.60 rows=4219 width=110) (actual time=0.082..1.589 rows=101 loops=1)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (service_id = '1639af93-9a27-c806-cd15-d6001d233520'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                    Filter: ((environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (severity = 'error'::text))
+                    Rows Removed by Filter: 1569
+                    Buffers: shared hit=392 read=23
+        ->  Result  (cost=0.55..66016.32 rows=1299 width=77) (never executed)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              ->  Index Scan using log_records_p20261117_organization_id_project_id_service_id_idx on log_records_p20261117 log_records_1  (cost=0.55..66013.07 rows=1299 width=110) (never executed)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (service_id = '1639af93-9a27-c806-cd15-d6001d233520'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                    Filter: ((environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (severity = 'error'::text))
+Settings: search_path = 's4_logsearch, public'
+Planning Time: 0.719 ms
+Execution Time: 1.944 ms
+
+######## 5m T2 s02_text_common_24h
+Limit  (cost=1.12..1592.98 rows=101 width=77) (actual time=0.195..16.514 rows=101 loops=1)
+  Buffers: shared hit=146 read=23
+  InitPlan 1
+    ->  Result  (cost=0.00..0.02 rows=1 width=16) (actual time=0.007..0.007 rows=1 loops=1)
+  ->  Append  (cost=1.10..321320.23 rows=20387 width=77) (actual time=0.194..16.490 rows=101 loops=1)
+        Buffers: shared hit=146 read=23
+        ->  Result  (cost=0.55..190383.41 rows=15498 width=77) (actual time=0.193..16.468 rows=101 loops=1)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              Buffers: shared hit=146 read=23
+              ->  Index Scan using log_records_p20261118_organization_id_project_id_environmen_idx on log_records_p20261118 log_records_2  (cost=0.55..190344.67 rows=15498 width=110) (actual time=0.181..16.347 rows=101 loops=1)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                    Filter: (to_tsvector('simple'::regconfig, message) @@ '''timeout'''::tsquery)
+                    Rows Removed by Filter: 1546
+                    Buffers: shared hit=146 read=23
+        ->  Result  (cost=0.55..130834.88 rows=4889 width=77) (never executed)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              ->  Index Scan using log_records_p20261117_organization_id_project_id_environmen_idx on log_records_p20261117 log_records_1  (cost=0.55..130822.66 rows=4889 width=110) (never executed)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                    Filter: (to_tsvector('simple'::regconfig, message) @@ '''timeout'''::tsquery)
+Settings: search_path = 's4_logsearch, public'
+Planning Time: 0.584 ms
+Execution Time: 16.577 ms
+
+######## 5m T2 s03_text_rare_24h
+Limit  (cost=130041.18..130050.29 rows=78 width=77) (actual time=2727.944..2735.885 rows=1 loops=1)
+  Buffers: shared hit=271 read=52181
+  InitPlan 1
+    ->  Result  (cost=0.00..0.02 rows=1 width=16) (actual time=0.031..0.032 rows=1 loops=1)
+  ->  Gather Merge  (cost=130041.16..130050.27 rows=78 width=77) (actual time=2714.315..2722.254 rows=1 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=271 read=52181
+        ->  Sort  (cost=129041.14..129041.24 rows=39 width=77) (actual time=2689.355..2689.359 rows=0 loops=3)
+              Sort Key: log_records.occurred_at DESC, log_records.id DESC
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=271 read=52181
+              Worker 0:  Sort Method: quicksort  Memory: 25kB
+              Worker 1:  Sort Method: quicksort  Memory: 25kB
+              ->  Parallel Append  (cost=5024.45..129040.11 rows=39 width=77) (actual time=2533.477..2689.272 rows=0 loops=3)
+                    Buffers: shared hit=240 read=52180
+                    ->  Result  (cost=16278.76..80095.79 rows=30 width=77) (actual time=1890.609..2046.400 rows=0 loops=3)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared hit=140 read=39730
+                          ->  Parallel Bitmap Heap Scan on log_records_p20261118 log_records_2  (cost=16278.76..80095.72 rows=30 width=110) (actual time=1883.989..2039.780 rows=0 loops=3)
+                                Recheck Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                                Filter: (to_tsvector('simple'::regconfig, message) @@ '''00040c0b6178'''::tsquery)
+                                Rows Removed by Filter: 146249
+                                Heap Blocks: exact=10179
+                                Buffers: shared hit=140 read=39730
+                                ->  Bitmap Index Scan on log_records_p20261118_organization_id_project_id_environmen_idx  (cost=0.00..16278.74 rows=254068 width=0) (actual time=96.275..96.275 rows=438747 loops=1)
+                                      Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                                      Buffers: shared hit=23 read=5025
+                    ->  Result  (cost=5024.45..48944.12 rows=9 width=77) (actual time=964.295..964.297 rows=0 loops=2)
+                          One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                          Buffers: shared hit=100 read=12450
+                          ->  Parallel Bitmap Heap Scan on log_records_p20261117 log_records_1  (cost=5024.45..48944.10 rows=9 width=110) (actual time=956.345..956.346 rows=0 loops=2)
+                                Recheck Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                                Filter: (to_tsvector('simple'::regconfig, message) @@ '''00040c0b6178'''::tsquery)
+                                Rows Removed by Filter: 68616
+                                Heap Blocks: exact=5388
+                                Buffers: shared hit=100 read=12450
+                                ->  Bitmap Index Scan on log_records_p20261117_organization_id_project_id_environmen_idx  (cost=0.00..5024.45 rows=78394 width=0) (actual time=24.025..24.025 rows=137233 loops=1)
+                                      Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                                      Buffers: shared read=1581
+Settings: search_path = 's4_logsearch, public'
+Planning Time: 0.430 ms
+JIT:
+  Functions: 52
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 5.380 ms (Deform 1.991 ms), Inlining 0.000 ms, Optimization 2.324 ms, Emission 47.210 ms, Total 54.914 ms
+Execution Time: 2737.442 ms
+
+######## 5m T2 s04b_text_rare_7d
+ERROR 57014: canceling statement due to statement timeout
+
+######## 5m T2 s05_trace_id_7d
+Limit  (cost=123.77..123.84 rows=28 width=61) (actual time=0.496..0.503 rows=2 loops=1)
+  Buffers: shared read=22
+  InitPlan 1
+    ->  Result  (cost=0.00..0.02 rows=1 width=16) (actual time=0.009..0.009 rows=1 loops=1)
+  ->  Sort  (cost=123.75..123.82 rows=28 width=61) (actual time=0.495..0.499 rows=2 loops=1)
+        Sort Key: log_records.occurred_at DESC, log_records.id DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared read=22
+        ->  Append  (cost=0.42..123.07 rows=28 width=61) (actual time=0.480..0.488 rows=2 loops=1)
+              Buffers: shared read=22
+              ->  Result  (cost=0.42..17.63 rows=4 width=61) (actual time=0.220..0.221 rows=0 loops=1)
+                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                    Buffers: shared read=3
+                    ->  Index Scan using log_records_p20261112_organization_id_trace_id_idx on log_records_p20261112 log_records_1  (cost=0.42..17.62 rows=4 width=94) (actual time=0.208..0.209 rows=0 loops=1)
+                          Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (trace_id = 'trace_000836ac15f2f993'::text))
+                          Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                          Buffers: shared read=3
+              ->  Result  (cost=0.42..17.53 rows=4 width=61) (actual time=0.039..0.039 rows=0 loops=1)
+                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                    Buffers: shared read=3
+                    ->  Index Scan using log_records_p20261113_organization_id_trace_id_idx on log_records_p20261113 log_records_2  (cost=0.42..17.52 rows=4 width=94) (actual time=0.037..0.037 rows=0 loops=1)
+                          Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (trace_id = 'trace_000836ac15f2f993'::text))
+                          Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                          Buffers: shared read=3
+              ->  Result  (cost=0.42..17.65 rows=4 width=61) (actual time=0.065..0.065 rows=0 loops=1)
+                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                    Buffers: shared read=3
+                    ->  Index Scan using log_records_p20261114_organization_id_trace_id_idx on log_records_p20261114 log_records_3  (cost=0.42..17.64 rows=4 width=94) (actual time=0.064..0.064 rows=0 loops=1)
+                          Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (trace_id = 'trace_000836ac15f2f993'::text))
+                          Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                          Buffers: shared read=3
+              ->  Result  (cost=0.42..17.52 rows=4 width=61) (actual time=0.040..0.040 rows=0 loops=1)
+                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                    Buffers: shared read=3
+                    ->  Index Scan using log_records_p20261115_organization_id_trace_id_idx on log_records_p20261115 log_records_4  (cost=0.42..17.51 rows=4 width=94) (actual time=0.039..0.039 rows=0 loops=1)
+                          Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (trace_id = 'trace_000836ac15f2f993'::text))
+                          Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                          Buffers: shared read=3
+              ->  Result  (cost=0.42..17.53 rows=4 width=61) (actual time=0.034..0.034 rows=0 loops=1)
+                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                    Buffers: shared read=3
+                    ->  Index Scan using log_records_p20261116_organization_id_trace_id_idx on log_records_p20261116 log_records_5  (cost=0.42..17.52 rows=4 width=94) (actual time=0.033..0.033 rows=0 loops=1)
+                          Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (trace_id = 'trace_000836ac15f2f993'::text))
+                          Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                          Buffers: shared read=3
+              ->  Result  (cost=0.42..17.49 rows=4 width=61) (actual time=0.031..0.032 rows=0 loops=1)
+                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                    Buffers: shared read=3
+                    ->  Index Scan using log_records_p20261117_organization_id_trace_id_idx on log_records_p20261117 log_records_6  (cost=0.42..17.48 rows=4 width=94) (actual time=0.030..0.030 rows=0 loops=1)
+                          Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (trace_id = 'trace_000836ac15f2f993'::text))
+                          Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                          Buffers: shared read=3
+              ->  Result  (cost=0.42..17.57 rows=4 width=61) (actual time=0.048..0.051 rows=2 loops=1)
+                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+                    Buffers: shared read=4
+                    ->  Index Scan using log_records_p20261118_organization_id_trace_id_idx on log_records_p20261118 log_records_7  (cost=0.42..17.56 rows=4 width=94) (actual time=0.044..0.046 rows=2 loops=1)
+                          Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (trace_id = 'trace_000836ac15f2f993'::text))
+                          Filter: ((occurred_at >= '2026-11-11 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                          Buffers: shared read=4
+Settings: search_path = 's4_logsearch, public'
+Planning Time: 1.026 ms
+Execution Time: 0.671 ms
+
+######## 5m T2 s09_latest_100_24h
+Limit  (cost=1.12..73.22 rows=100 width=77) (actual time=0.090..0.287 rows=100 loops=1)
+  Buffers: shared read=14
+  InitPlan 1
+    ->  Result  (cost=0.00..0.02 rows=1 width=16) (actual time=0.009..0.010 rows=1 loops=1)
+  ->  Append  (cost=1.10..239714.14 rows=332462 width=77) (actual time=0.088..0.275 rows=100 loops=1)
+        Buffers: shared read=14
+        ->  Result  (cost=0.55..126827.67 rows=254068 width=77) (actual time=0.088..0.262 rows=100 loops=1)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              Buffers: shared read=14
+              ->  Index Scan using log_records_p20261118_organization_id_project_id_environmen_idx on log_records_p20261118 log_records_2  (cost=0.55..126192.50 rows=254068 width=110) (actual time=0.073..0.155 rows=100 loops=1)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                    Buffers: shared read=14
+        ->  Result  (cost=0.55..111224.16 rows=78394 width=77) (never executed)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              ->  Index Scan using log_records_p20261117_organization_id_project_id_environmen_idx on log_records_p20261117 log_records_1  (cost=0.55..111028.18 rows=78394 width=110) (never executed)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+Settings: search_path = 's4_logsearch, public'
+Planning Time: 0.476 ms
+Execution Time: 0.351 ms
+
+######## 5m pruning: bounded 24h
+Limit  (cost=1.12..3286.58 rows=101 width=77) (actual time=0.094..2.348 rows=101 loops=1)
+  Buffers: shared hit=19 read=396
+  InitPlan 1
+    ->  Result  (cost=0.00..0.02 rows=1 width=16) (actual time=0.007..0.007 rows=1 loops=1)
+  ->  Append  (cost=1.10..179498.06 rows=5518 width=77) (actual time=0.093..2.328 rows=101 loops=1)
+        Buffers: shared hit=19 read=396
+        ->  Result  (cost=0.55..113454.15 rows=4219 width=77) (actual time=0.092..2.309 rows=101 loops=1)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              Buffers: shared hit=19 read=396
+              ->  Index Scan using log_records_p20261118_organization_id_project_id_service_id_idx on log_records_p20261118 log_records_2  (cost=0.55..113443.60 rows=4219 width=110) (actual time=0.079..2.149 rows=101 loops=1)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (service_id = '1639af93-9a27-c806-cd15-d6001d233520'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                    Filter: ((environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (severity = 'error'::text))
+                    Rows Removed by Filter: 1569
+                    Buffers: shared hit=19 read=396
+        ->  Result  (cost=0.55..66016.32 rows=1299 width=77) (never executed)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              ->  Index Scan using log_records_p20261117_organization_id_project_id_service_id_idx on log_records_p20261117 log_records_1  (cost=0.55..66013.07 rows=1299 width=110) (never executed)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (service_id = '1639af93-9a27-c806-cd15-d6001d233520'::uuid) AND (occurred_at >= '2026-11-17 18:17:00+00'::timestamp with time zone) AND (occurred_at < '2026-11-18 18:17:00+00'::timestamp with time zone))
+                    Filter: ((environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (severity = 'error'::text))
+Settings: search_path = 's4_logsearch, public'
+Planning Time: 0.560 ms
+Execution Time: 2.419 ms
+
+######## 5m pruning: NO time predicate
+Limit  (cost=3.87..2787.20 rows=101 width=24) (actual time=0.041..0.912 rows=101 loops=1)
+  Buffers: shared hit=415
+  InitPlan 1
+    ->  Result  (cost=0.00..0.02 rows=1 width=16) (actual time=0.006..0.007 rows=1 loops=1)
+  ->  Append  (cost=3.85..739874.11 rows=26848 width=24) (actual time=0.040..0.899 rows=101 loops=1)
+        Buffers: shared hit=415
+        ->  Result  (cost=0.55..112950.05 rows=4220 width=24) (actual time=0.040..0.884 rows=101 loops=1)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              Buffers: shared hit=415
+              ->  Index Scan using log_records_p20261118_organization_id_project_id_service_id_idx on log_records_p20261118 log_records_7  (cost=0.55..112950.05 rows=4220 width=24) (actual time=0.032..0.864 rows=101 loops=1)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (service_id = '1639af93-9a27-c806-cd15-d6001d233520'::uuid))
+                    Filter: ((environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (severity = 'error'::text))
+                    Rows Removed by Filter: 1569
+                    Buffers: shared hit=415
+        ->  Result  (cost=0.55..112683.74 rows=4175 width=24) (never executed)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              ->  Index Scan using log_records_p20261117_organization_id_project_id_service_id_idx on log_records_p20261117 log_records_6  (cost=0.55..112683.74 rows=4175 width=24) (never executed)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (service_id = '1639af93-9a27-c806-cd15-d6001d233520'::uuid))
+                    Filter: ((environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (severity = 'error'::text))
+        ->  Result  (cost=0.55..102453.65 rows=3679 width=24) (never executed)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              ->  Index Scan using log_records_p20261116_organization_id_project_id_service_id_idx on log_records_p20261116 log_records_5  (cost=0.55..102453.65 rows=3679 width=24) (never executed)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (service_id = '1639af93-9a27-c806-cd15-d6001d233520'::uuid))
+                    Filter: ((environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (severity = 'error'::text))
+        ->  Result  (cost=0.55..102260.98 rows=3651 width=24) (never executed)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              ->  Index Scan using log_records_p20261115_organization_id_project_id_service_id_idx on log_records_p20261115 log_records_4  (cost=0.55..102260.98 rows=3651 width=24) (never executed)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (service_id = '1639af93-9a27-c806-cd15-d6001d233520'::uuid))
+                    Filter: ((environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (severity = 'error'::text))
+        ->  Result  (cost=0.55..103388.73 rows=3568 width=24) (never executed)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              ->  Index Scan using log_records_p20261114_organization_id_project_id_service_id_idx on log_records_p20261114 log_records_3  (cost=0.55..103388.73 rows=3568 width=24) (never executed)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (service_id = '1639af93-9a27-c806-cd15-d6001d233520'::uuid))
+                    Filter: ((environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (severity = 'error'::text))
+        ->  Result  (cost=0.55..102584.77 rows=3798 width=24) (never executed)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              ->  Index Scan using log_records_p20261113_organization_id_project_id_service_id_idx on log_records_p20261113 log_records_2  (cost=0.55..102584.77 rows=3798 width=24) (never executed)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (service_id = '1639af93-9a27-c806-cd15-d6001d233520'::uuid))
+                    Filter: ((environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (severity = 'error'::text))
+        ->  Result  (cost=0.55..103417.96 rows=3757 width=24) (never executed)
+              One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)
+              ->  Index Scan using log_records_p20261112_organization_id_project_id_service_id_idx on log_records_p20261112 log_records_1  (cost=0.55..103417.96 rows=3757 width=24) (never executed)
+                    Index Cond: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (project_id = 'fbc82138-c770-f100-bd47-867b7f812fa4'::uuid) AND (service_id = '1639af93-9a27-c806-cd15-d6001d233520'::uuid))
+                    Filter: ((environment_id = '7bef3202-803d-118b-4394-637a727e86c1'::uuid) AND (severity = 'error'::text))
+Settings: search_path = 's4_logsearch, public'
+Planning Time: 0.954 ms
+Execution Time: 1.000 ms
+
+######## 5m pruning: generic plan (run-time pruning)
+Limit (actual time=0.068..1.498 rows=101 loops=1)
+  Buffers: shared hit=415
+  InitPlan 1
+    ->  Result (actual time=0.008..0.009 rows=1 loops=1)
+  ->  Append (actual time=0.067..1.479 rows=101 loops=1)
+        Buffers: shared hit=415
+        Subplans Removed: 5
+        ->  Result (actual time=0.066..1.462 rows=101 loops=1)
+              One-Time Filter: ((InitPlan 1).col1 = $1)
+              Buffers: shared hit=415
+              ->  Index Scan using log_records_p20261118_organization_id_project_id_service_id_idx on log_records_p20261118 log_records_2 (actual time=0.052..1.275 rows=101 loops=1)
+                    Index Cond: ((organization_id = $1) AND (project_id = $2) AND (service_id = $6) AND (occurred_at >= $4) AND (occurred_at < $5))
+                    Filter: ((environment_id = $3) AND (severity = $7))
+                    Rows Removed by Filter: 1569
+                    Buffers: shared hit=415
+        ->  Result (never executed)
+              One-Time Filter: ((InitPlan 1).col1 = $1)
+              ->  Index Scan using log_records_p20261117_organization_id_project_id_service_id_idx on log_records_p20261117 log_records_1 (never executed)
+                    Index Cond: ((organization_id = $1) AND (project_id = $2) AND (service_id = $6) AND (occurred_at >= $4) AND (occurred_at < $5))
+                    Filter: ((environment_id = $3) AND (severity = $7))
+Planning Time: 1.419 ms
+Execution Time: 1.598 ms

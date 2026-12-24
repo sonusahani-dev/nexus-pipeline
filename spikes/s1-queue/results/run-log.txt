@@ -1,0 +1,62 @@
+﻿=== PG17 pg-boss ===
+  ✔ runtime roles: producer/worker are non-owner non-superuser and start pg-boss with NO DDL (migrate/createSchema off) (17.6408ms)
+  ✔ atomic commit: business row and job commit together via a Drizzle transaction (db adapter) (35.4466ms)
+  ✔ rollback: when the Drizzle transaction rolls back, BOTH the business row and the job vanish (18.2688ms)
+  ✔ control: WITHOUT the db option the dual write leaves an orphan job after rollback (why transactional enqueue matters) (14.9136ms)
+  ✔ visibility: a job enqueued in an uncommitted transaction is not delivered until COMMIT (2108.5634ms)
+  ✔ worker processing under RLS as s1_worker: idempotent handler inserts typed rows once and marks processed (186.5744ms)
+  ✔ retry + dead-letter: always-failing handler is attempted 1 + retryLimit times, then lands in the DLQ with its payload (2750.9727ms)
+  ✔ poison: perJobResults "deadletter" routes straight to the DLQ with NO retries (tenant-mismatch pattern) (267.2199ms)
+  ✔ duplicate delivery: handler commits then fails before ack -> redelivery is a no-op; exactly one set of rows (1178.6378ms)
+  ✔ transactional worker: writes via the handler db commit WITH job completion; throw rolls both back and retries (1174.6329ms)
+  ✔ transactional worker + Drizzle: pg-proxy over the handler db lets Drizzle queries run inside the job transaction (186.6123ms)
+  ✔ crash recovery (kill -9, before_commit): job is recovered after expiry by a surviving worker; rows exist exactly once (8039.3289ms)
+  ✔ crash recovery (kill -9, after_commit): job is recovered after expiry by a surviving worker; rows exist exactly once (7952.5677ms)
+  ✔ queue created AFTER initial grants is usable by runtime roles without re-granting (parent-table privileges suffice) (35.9077ms)
+  ✔ measure: end-to-end throughput, 3000 batch jobs, 8 concurrent producers (Drizzle tx + enqueue), 2 workers x batchSize 10 (38239.4524ms)
+  ✔ measure: same throughput shape with burstWhenBatchFull enabled (default is off => poll-interval-bound) (11518.6454ms)
+  ✔ measure: pickup latency at the ADR target rate (20 batch jobs/s for 15 s), polling 0.5 s (15424.674ms)
+✔ S-1 pg-boss + Drizzle (89770.1027ms)
+ℹ tests 17
+ℹ pass 17
+ℹ fail 0
+=== PG16 pg-boss ===
+  ✔ runtime roles: producer/worker are non-owner non-superuser and start pg-boss with NO DDL (migrate/createSchema off) (17.6934ms)
+  ✔ atomic commit: business row and job commit together via a Drizzle transaction (db adapter) (32.7267ms)
+  ✔ rollback: when the Drizzle transaction rolls back, BOTH the business row and the job vanish (12.7992ms)
+  ✔ control: WITHOUT the db option the dual write leaves an orphan job after rollback (why transactional enqueue matters) (13.8264ms)
+  ✔ visibility: a job enqueued in an uncommitted transaction is not delivered until COMMIT (2211.4493ms)
+  ✔ worker processing under RLS as s1_worker: idempotent handler inserts typed rows once and marks processed (219.5307ms)
+  ✔ retry + dead-letter: always-failing handler is attempted 1 + retryLimit times, then lands in the DLQ with its payload (2165.6498ms)
+  ✔ poison: perJobResults "deadletter" routes straight to the DLQ with NO retries (tenant-mismatch pattern) (188.0191ms)
+  ✔ duplicate delivery: handler commits then fails before ack -> redelivery is a no-op; exactly one set of rows (1173.6669ms)
+  ✔ transactional worker: writes via the handler db commit WITH job completion; throw rolls both back and retries (1658.7325ms)
+  ✔ transactional worker + Drizzle: pg-proxy over the handler db lets Drizzle queries run inside the job transaction (170.3692ms)
+  ✔ crash recovery (kill -9, before_commit): job is recovered after expiry by a surviving worker; rows exist exactly once (7824.3682ms)
+  ✔ crash recovery (kill -9, after_commit): job is recovered after expiry by a surviving worker; rows exist exactly once (7870.0129ms)
+  ✔ queue created AFTER initial grants is usable by runtime roles without re-granting (parent-table privileges suffice) (30.1613ms)
+  ✔ measure: end-to-end throughput, 3000 batch jobs, 8 concurrent producers (Drizzle tx + enqueue), 2 workers x batchSize 10 (38233.3664ms)
+  ✔ measure: same throughput shape with burstWhenBatchFull enabled (default is off => poll-interval-bound) (12787.7854ms)
+  ✔ measure: pickup latency at the ADR target rate (20 batch jobs/s for 15 s), polling 0.5 s (15333.4255ms)
+✔ S-1 pg-boss + Drizzle (90787.3916ms)
+ℹ tests 17
+ℹ pass 17
+ℹ fail 0
+=== PG16 custom ===
+  ✔ atomic commit + rollback: row and queue entry commit/rollback together (single transaction, no adapter) (43.1279ms)
+  ✔ visibility: uncommitted enqueue not claimable until COMMIT (1480.1212ms)
+  ✔ worker processing under RLS as s1_worker + retry with backoff then dead (DLQ = status dead) (3408.795ms)
+  ✔ happy path under RLS as s1_worker: idempotent handler inserts typed rows once, job done (254.4669ms)
+  ✔ poison: immediate dead on first failure, no retries (foreign request id invisible under job tenant) (229.5096ms)
+  ✔ duplicate delivery: commit then failure before completion -> retried -> no-op; exactly one set of rows (1364.3207ms)
+  ✔ concurrency: 4 competing workers x2 claim disjoint jobs (SKIP LOCKED): each of 200 jobs handled exactly once (1888.6867ms)
+  ✔ crash recovery (kill -9, before_commit): lease expiry returns job to a survivor; rows exist exactly once (6507.4066ms)
+  ✔ crash recovery (kill -9, after_commit): lease expiry returns job to a survivor; rows exist exactly once (6538.0754ms)
+  ✔ transactional completion variant: completion in the SAME tx as business writes (no after-commit duplicate window) (231.4302ms)
+  ✔ measure: end-to-end throughput, 3000 jobs, 8 producers, 2 workers x concurrency 2 x batch 10, poll 0.5 s (same shape as pg-boss run) (12760.1753ms)
+  ✔ measure: pickup latency at the ADR target rate (20 jobs/s for 15 s), poll 0.5 s (15307.2465ms)
+✔ S-1 custom inbox poller (fallback) (50729.1694ms)
+ℹ tests 12
+ℹ pass 12
+ℹ fail 0
+DONE

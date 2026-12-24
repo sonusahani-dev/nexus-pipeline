@@ -1,0 +1,232 @@
+{
+  "id": "type-range-failures",
+  "family": "type-range",
+  "service": "catalog-core",
+  "root_cause": "Programming errors in catalog-core: TypeError (null/undefined dereference, not a function, invalid URL) and RangeError (invalid array length, call stack overflow, bad digits/count).",
+  "labeling": "expected_group_key is assigned by hand from the known root cause of the demo code path (as in S-7); it is not derived from NEXUS output",
+  "groups": [
+    {
+      "expected_group_key": "core.customer-profile",
+      "root_cause": "formatCustomer reads customer.profile.name while profile is undefined",
+      "event_ids": [
+        "type-range-failures.customer-profile-11",
+        "type-range-failures.customer-profile-12",
+        "type-range-failures.customer-profile-13"
+      ]
+    },
+    {
+      "expected_group_key": "core.badge-avatar",
+      "root_cause": "renderBadge (part avatar) reads user.profile.avatar.url while avatar is undefined",
+      "event_ids": [
+        "type-range-failures.badge-avatar-21",
+        "type-range-failures.badge-avatar-22",
+        "type-range-failures.badge-avatar-23"
+      ]
+    },
+    {
+      "expected_group_key": "core.badge-theme",
+      "root_cause": "renderBadge (other parts) reads user.settings.theme.name while settings is undefined: a DIFFERENT bug on another line of the same function",
+      "event_ids": [
+        "type-range-failures.badge-theme-31",
+        "type-range-failures.badge-theme-32"
+      ]
+    },
+    {
+      "expected_group_key": "core.hook-not-function",
+      "root_cause": "runHook calls plugin.onLoad() on plugins that define no onLoad",
+      "event_ids": [
+        "type-range-failures.hook-audit",
+        "type-range-failures.hook-billing",
+        "type-range-failures.hook-search"
+      ]
+    },
+    {
+      "expected_group_key": "core.cart-null-items",
+      "root_cause": "totalCart calls reduce on cart.items = null",
+      "event_ids": [
+        "type-range-failures.cart-null-c-1",
+        "type-range-failures.cart-null-c-2",
+        "type-range-failures.cart-null-c-3"
+      ]
+    },
+    {
+      "expected_group_key": "core.invalid-url",
+      "root_cause": "buildCallbackUrl passes a non-URL to new URL()",
+      "event_ids": [
+        "type-range-failures.invalid-url-0",
+        "type-range-failures.invalid-url-1",
+        "type-range-failures.invalid-url-2"
+      ]
+    },
+    {
+      "expected_group_key": "core.invalid-array-length",
+      "root_cause": "allocateSlots creates new Array(n) with a negative or fractional n",
+      "event_ids": [
+        "type-range-failures.array-length-0",
+        "type-range-failures.array-length-1",
+        "type-range-failures.array-length-2"
+      ]
+    },
+    {
+      "expected_group_key": "core.tree-recursion",
+      "root_cause": "flattenTree recurses forever on a cyclic parent chain (RangeError, call stack)",
+      "event_ids": [
+        "type-range-failures.tree-recursion-1",
+        "type-range-failures.tree-recursion-2",
+        "type-range-failures.tree-recursion-3"
+      ]
+    },
+    {
+      "expected_group_key": "core.path-recursion",
+      "root_cause": "walkPath recurses forever (RangeError, call stack): another function",
+      "event_ids": [
+        "type-range-failures.path-recursion-0",
+        "type-range-failures.path-recursion-1"
+      ]
+    },
+    {
+      "expected_group_key": "core.to-fixed-digits",
+      "root_cause": "formatMoney calls toFixed with digits outside 0..100",
+      "event_ids": [
+        "type-range-failures.to-fixed-101",
+        "type-range-failures.to-fixed-150",
+        "type-range-failures.to-fixed-1000"
+      ]
+    },
+    {
+      "expected_group_key": "core.repeat-count",
+      "root_cause": "padLabel repeats a string a negative number of times",
+      "event_ids": [
+        "type-range-failures.repeat-0",
+        "type-range-failures.repeat-1"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "case_id": "type-range-failures.customer-profile-11",
+      "expected_group_key": "core.customer-profile"
+    },
+    {
+      "case_id": "type-range-failures.customer-profile-12",
+      "expected_group_key": "core.customer-profile"
+    },
+    {
+      "case_id": "type-range-failures.customer-profile-13",
+      "expected_group_key": "core.customer-profile"
+    },
+    {
+      "case_id": "type-range-failures.badge-avatar-21",
+      "expected_group_key": "core.badge-avatar"
+    },
+    {
+      "case_id": "type-range-failures.badge-avatar-22",
+      "expected_group_key": "core.badge-avatar"
+    },
+    {
+      "case_id": "type-range-failures.badge-avatar-23",
+      "expected_group_key": "core.badge-avatar"
+    },
+    {
+      "case_id": "type-range-failures.badge-theme-31",
+      "expected_group_key": "core.badge-theme",
+      "known_limitation": true,
+      "limitation_kind": "over_merge"
+    },
+    {
+      "case_id": "type-range-failures.badge-theme-32",
+      "expected_group_key": "core.badge-theme",
+      "known_limitation": true,
+      "limitation_kind": "over_merge"
+    },
+    {
+      "case_id": "type-range-failures.hook-audit",
+      "expected_group_key": "core.hook-not-function"
+    },
+    {
+      "case_id": "type-range-failures.hook-billing",
+      "expected_group_key": "core.hook-not-function"
+    },
+    {
+      "case_id": "type-range-failures.hook-search",
+      "expected_group_key": "core.hook-not-function"
+    },
+    {
+      "case_id": "type-range-failures.cart-null-c-1",
+      "expected_group_key": "core.cart-null-items"
+    },
+    {
+      "case_id": "type-range-failures.cart-null-c-2",
+      "expected_group_key": "core.cart-null-items"
+    },
+    {
+      "case_id": "type-range-failures.cart-null-c-3",
+      "expected_group_key": "core.cart-null-items"
+    },
+    {
+      "case_id": "type-range-failures.invalid-url-0",
+      "expected_group_key": "core.invalid-url"
+    },
+    {
+      "case_id": "type-range-failures.invalid-url-1",
+      "expected_group_key": "core.invalid-url"
+    },
+    {
+      "case_id": "type-range-failures.invalid-url-2",
+      "expected_group_key": "core.invalid-url"
+    },
+    {
+      "case_id": "type-range-failures.array-length-0",
+      "expected_group_key": "core.invalid-array-length"
+    },
+    {
+      "case_id": "type-range-failures.array-length-1",
+      "expected_group_key": "core.invalid-array-length"
+    },
+    {
+      "case_id": "type-range-failures.array-length-2",
+      "expected_group_key": "core.invalid-array-length"
+    },
+    {
+      "case_id": "type-range-failures.tree-recursion-1",
+      "expected_group_key": "core.tree-recursion"
+    },
+    {
+      "case_id": "type-range-failures.tree-recursion-2",
+      "expected_group_key": "core.tree-recursion"
+    },
+    {
+      "case_id": "type-range-failures.tree-recursion-3",
+      "expected_group_key": "core.tree-recursion"
+    },
+    {
+      "case_id": "type-range-failures.path-recursion-0",
+      "expected_group_key": "core.path-recursion"
+    },
+    {
+      "case_id": "type-range-failures.path-recursion-1",
+      "expected_group_key": "core.path-recursion"
+    },
+    {
+      "case_id": "type-range-failures.to-fixed-101",
+      "expected_group_key": "core.to-fixed-digits"
+    },
+    {
+      "case_id": "type-range-failures.to-fixed-150",
+      "expected_group_key": "core.to-fixed-digits"
+    },
+    {
+      "case_id": "type-range-failures.to-fixed-1000",
+      "expected_group_key": "core.to-fixed-digits"
+    },
+    {
+      "case_id": "type-range-failures.repeat-0",
+      "expected_group_key": "core.repeat-count"
+    },
+    {
+      "case_id": "type-range-failures.repeat-1",
+      "expected_group_key": "core.repeat-count"
+    }
+  ],
+  "notes": "Line numbers differ between the two renderBadge bugs; the v1 fingerprint ignores line numbers by design."
+}

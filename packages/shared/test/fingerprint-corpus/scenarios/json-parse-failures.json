@@ -1,0 +1,85 @@
+{
+  "id": "json-parse-failures",
+  "family": "json-parse",
+  "service": "ingest-parser",
+  "root_cause": "Malformed bodies reaching JSON.parse / Response.json in the ingest-parser service without a guard; the SyntaxError message differs with every bad input.",
+  "labeling": "expected_group_key is assigned by hand from the known root cause of the demo code path (as in S-7); it is not derived from NEXUS output",
+  "groups": [
+    {
+      "expected_group_key": "json.webhook-body",
+      "root_cause": "parseWebhookBody calls JSON.parse on an invalid webhook body (different bad inputs, different SyntaxError messages)",
+      "event_ids": [
+        "json-parse-failures.webhook-0",
+        "json-parse-failures.webhook-1",
+        "json-parse-failures.webhook-2",
+        "json-parse-failures.webhook-3",
+        "json-parse-failures.webhook-4",
+        "json-parse-failures.webhook-5"
+      ]
+    },
+    {
+      "expected_group_key": "json.config-blob",
+      "root_cause": "parseConfigBlob calls JSON.parse on an invalid config blob: another function, another bug",
+      "event_ids": [
+        "json-parse-failures.config-0",
+        "json-parse-failures.config-1",
+        "json-parse-failures.config-2"
+      ]
+    },
+    {
+      "expected_group_key": "json.response-body",
+      "root_cause": "readJsonResponse calls Response.json() on an HTML error page returned by the upstream",
+      "event_ids": [
+        "json-parse-failures.response-0",
+        "json-parse-failures.response-1"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "case_id": "json-parse-failures.webhook-0",
+      "expected_group_key": "json.webhook-body"
+    },
+    {
+      "case_id": "json-parse-failures.webhook-1",
+      "expected_group_key": "json.webhook-body"
+    },
+    {
+      "case_id": "json-parse-failures.webhook-2",
+      "expected_group_key": "json.webhook-body"
+    },
+    {
+      "case_id": "json-parse-failures.webhook-3",
+      "expected_group_key": "json.webhook-body"
+    },
+    {
+      "case_id": "json-parse-failures.webhook-4",
+      "expected_group_key": "json.webhook-body"
+    },
+    {
+      "case_id": "json-parse-failures.webhook-5",
+      "expected_group_key": "json.webhook-body"
+    },
+    {
+      "case_id": "json-parse-failures.config-0",
+      "expected_group_key": "json.config-blob"
+    },
+    {
+      "case_id": "json-parse-failures.config-1",
+      "expected_group_key": "json.config-blob"
+    },
+    {
+      "case_id": "json-parse-failures.config-2",
+      "expected_group_key": "json.config-blob"
+    },
+    {
+      "case_id": "json-parse-failures.response-0",
+      "expected_group_key": "json.response-body"
+    },
+    {
+      "case_id": "json-parse-failures.response-1",
+      "expected_group_key": "json.response-body"
+    }
+  ],
+  "notes": "The V8 SyntaxError text depends on the input and the Node version; the labels do not."
+}

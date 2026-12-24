@@ -1,0 +1,112 @@
+{
+  "leakproof": {
+    "int4eq": true,
+    "texteq": true,
+    "textlike": false,
+    "timestamptz_ge": true,
+    "texticregexeq": false,
+    "texticlike": false,
+    "uuid_eq": true,
+    "ts_match_vq": false,
+    "jsonb_contains": false,
+    "similarity_op": false
+  },
+  "variants": {
+    "rls_off": {
+      "ilike_trgm": {
+        "uses_message_gin_index": true,
+        "plan": "Limit\n  ->  Sort\n        Sort Key: occurred_at DESC\n        ->  Bitmap Heap Scan on s4_rls_t\n              Recheck Cond: (message ~~* '%a18ce853f419%'::text)\n              Filter: (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)\n              ->  Bitmap Index Scan on s4_rls_trgm\n                    Index Cond: (message ~~* '%a18ce853f419%'::text)",
+        "n": 6,
+        "p50": 3.35,
+        "p95": 3.91,
+        "p99": 3.91,
+        "min": 3.26,
+        "max": 3.91,
+        "mean": 3.52
+      },
+      "tsvector_simple": {
+        "uses_message_gin_index": true,
+        "plan": "Limit\n  ->  Sort\n        Sort Key: occurred_at DESC\n        ->  Bitmap Heap Scan on s4_rls_t\n              Recheck Cond: (to_tsvector('simple'::regconfig, message) @@ '''a18ce853f419'''::tsquery)\n              Filter: (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)\n              ->  Bitmap Index Scan on s4_rls_tsv\n                    Index Cond: (to_tsvector('simple'::regconfig, message) @@ '''a18ce853f419'''::tsquery)",
+        "n": 6,
+        "p50": 2.24,
+        "p95": 2.37,
+        "p99": 2.37,
+        "min": 2.04,
+        "max": 2.37,
+        "mean": 2.24
+      }
+    },
+    "rls_forced_tenant_policy_as_planned": {
+      "ilike_trgm": {
+        "uses_message_gin_index": false,
+        "plan": "Limit\n  InitPlan 1\n    ->  Result\n  ->  Gather Merge\n        Workers Planned: 2\n        ->  Sort\n              Sort Key: s4_rls_t.occurred_at DESC\n              ->  Result\n                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)\n                    ->  Parallel Seq Scan on s4_rls_t\n                          Filter: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (message ~~* '%a18ce853f419%'::text))",
+        "n": 6,
+        "p50": 504.68,
+        "p95": 713.47,
+        "p99": 713.47,
+        "min": 489.78,
+        "max": 713.47,
+        "mean": 538.29
+      },
+      "tsvector_simple": {
+        "uses_message_gin_index": false,
+        "plan": "Limit\n  InitPlan 1\n    ->  Result\n  ->  Gather Merge\n        Workers Planned: 2\n        ->  Sort\n              Sort Key: s4_rls_t.occurred_at DESC\n              ->  Result\n                    One-Time Filter: ((InitPlan 1).col1 = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)\n                    ->  Parallel Seq Scan on s4_rls_t\n                          Filter: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (to_tsvector('simple'::regconfig, message) @@ '''a18ce853f419'''::tsquery))",
+        "n": 6,
+        "p50": 3334.69,
+        "p95": 4546.95,
+        "p99": 4546.95,
+        "min": 2907.4,
+        "max": 4546.95,
+        "mean": 3509.72
+      }
+    },
+    "rls_forced_policy_direct_setting_cast": {
+      "ilike_trgm": {
+        "uses_message_gin_index": false,
+        "plan": "Limit\n  ->  Gather Merge\n        Workers Planned: 2\n        ->  Sort\n              Sort Key: occurred_at DESC\n              ->  Result\n                    One-Time Filter: ((NULLIF(current_setting('app.org_id'::text, true), ''::text))::uuid = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)\n                    ->  Parallel Seq Scan on s4_rls_t\n                          Filter: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (message ~~* '%a18ce853f419%'::text))",
+        "n": 6,
+        "p50": 554.35,
+        "p95": 809.46,
+        "p99": 809.46,
+        "min": 441.67,
+        "max": 809.46,
+        "mean": 636.81
+      },
+      "tsvector_simple": {
+        "uses_message_gin_index": false,
+        "plan": "Limit\n  ->  Gather Merge\n        Workers Planned: 2\n        ->  Sort\n              Sort Key: occurred_at DESC\n              ->  Result\n                    One-Time Filter: ((NULLIF(current_setting('app.org_id'::text, true), ''::text))::uuid = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)\n                    ->  Parallel Seq Scan on s4_rls_t\n                          Filter: ((organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid) AND (to_tsvector('simple'::regconfig, message) @@ '''a18ce853f419'''::tsquery))",
+        "n": 6,
+        "p50": 3708.05,
+        "p95": 4805.13,
+        "p99": 4805.13,
+        "min": 3159.04,
+        "max": 4805.13,
+        "mean": 4087.72
+      }
+    },
+    "rls_forced_policy_using_true": {
+      "ilike_trgm": {
+        "uses_message_gin_index": true,
+        "plan": "Limit\n  ->  Sort\n        Sort Key: occurred_at DESC\n        ->  Bitmap Heap Scan on s4_rls_t\n              Recheck Cond: (message ~~* '%a18ce853f419%'::text)\n              Filter: (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)\n              ->  Bitmap Index Scan on s4_rls_trgm\n                    Index Cond: (message ~~* '%a18ce853f419%'::text)",
+        "n": 6,
+        "p50": 2.98,
+        "p95": 7.51,
+        "p99": 7.51,
+        "min": 2.72,
+        "max": 7.51,
+        "mean": 4.1
+      },
+      "tsvector_simple": {
+        "uses_message_gin_index": true,
+        "plan": "Limit\n  ->  Sort\n        Sort Key: occurred_at DESC\n        ->  Bitmap Heap Scan on s4_rls_t\n              Recheck Cond: (to_tsvector('simple'::regconfig, message) @@ '''a18ce853f419'''::tsquery)\n              Filter: (organization_id = '71f82408-0503-1caf-aec6-98e6445b893a'::uuid)\n              ->  Bitmap Index Scan on s4_rls_tsv\n                    Index Cond: (to_tsvector('simple'::regconfig, message) @@ '''a18ce853f419'''::tsquery)",
+        "n": 6,
+        "p50": 2.46,
+        "p95": 2.69,
+        "p99": 2.69,
+        "min": 2.34,
+        "max": 2.69,
+        "mean": 2.5
+      }
+    }
+  }
+}

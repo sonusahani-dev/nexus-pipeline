@@ -1,0 +1,180 @@
+{
+  "machine": {
+    "host_os": "Windows_NT 10.0.26200",
+    "cpu_model": "Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz",
+    "logical_cpus": 8,
+    "ram_gb": 15.8,
+    "node": "v24.16.0"
+  },
+  "rows_per_partition": 150000,
+  "variants": {
+    "T0": {
+      "reps": [
+        {
+          "partition_total_mb": 125.9,
+          "detach_concurrently_ms": 6,
+          "drop_ms": 42
+        },
+        {
+          "partition_total_mb": 125.7,
+          "detach_concurrently_ms": 6,
+          "drop_ms": 41
+        },
+        {
+          "partition_total_mb": 125.9,
+          "detach_concurrently_ms": 7,
+          "drop_ms": 43
+        },
+        {
+          "partition_total_mb": 125.6,
+          "detach_concurrently_ms": 5,
+          "drop_ms": 31
+        },
+        {
+          "partition_total_mb": 125.7,
+          "detach_concurrently_ms": 5,
+          "drop_ms": 35
+        }
+      ],
+      "detach_ms": {
+        "n": 5,
+        "p50": 6,
+        "p95": 7,
+        "p99": 7,
+        "min": 5,
+        "max": 7,
+        "mean": 5.8
+      },
+      "drop_ms": {
+        "n": 5,
+        "p50": 41,
+        "p95": 43,
+        "p99": 43,
+        "min": 31,
+        "max": 43,
+        "mean": 38.4
+      },
+      "total_ms": {
+        "n": 5,
+        "p50": 47,
+        "p95": 50,
+        "p99": 50,
+        "min": 36,
+        "max": 50,
+        "mean": 44.2
+      }
+    },
+    "T1": {
+      "reps": [
+        {
+          "partition_total_mb": 153.3,
+          "detach_concurrently_ms": 7,
+          "drop_ms": 41
+        },
+        {
+          "partition_total_mb": 153.2,
+          "detach_concurrently_ms": 8,
+          "drop_ms": 56
+        },
+        {
+          "partition_total_mb": 153,
+          "detach_concurrently_ms": 6,
+          "drop_ms": 35
+        },
+        {
+          "partition_total_mb": 153.3,
+          "detach_concurrently_ms": 6,
+          "drop_ms": 38
+        },
+        {
+          "partition_total_mb": 153.2,
+          "detach_concurrently_ms": 7,
+          "drop_ms": 54
+        }
+      ],
+      "detach_ms": {
+        "n": 5,
+        "p50": 7,
+        "p95": 8,
+        "p99": 8,
+        "min": 6,
+        "max": 8,
+        "mean": 6.8
+      },
+      "drop_ms": {
+        "n": 5,
+        "p50": 41,
+        "p95": 56,
+        "p99": 56,
+        "min": 35,
+        "max": 56,
+        "mean": 44.8
+      },
+      "total_ms": {
+        "n": 5,
+        "p50": 48,
+        "p95": 64,
+        "p99": 64,
+        "min": 41,
+        "max": 64,
+        "mean": 51.6
+      }
+    },
+    "T2": {
+      "reps": [
+        {
+          "partition_total_mb": 140.4,
+          "detach_concurrently_ms": 6,
+          "drop_ms": 40
+        },
+        {
+          "partition_total_mb": 140.5,
+          "detach_concurrently_ms": 8,
+          "drop_ms": 43
+        },
+        {
+          "partition_total_mb": 140.5,
+          "detach_concurrently_ms": 5,
+          "drop_ms": 33
+        },
+        {
+          "partition_total_mb": 140.7,
+          "detach_concurrently_ms": 8,
+          "drop_ms": 28
+        },
+        {
+          "partition_total_mb": 140.5,
+          "detach_concurrently_ms": 5,
+          "drop_ms": 32
+        }
+      ],
+      "detach_ms": {
+        "n": 5,
+        "p50": 6,
+        "p95": 8,
+        "p99": 8,
+        "min": 5,
+        "max": 8,
+        "mean": 6.4
+      },
+      "drop_ms": {
+        "n": 5,
+        "p50": 33,
+        "p95": 43,
+        "p99": 43,
+        "min": 28,
+        "max": 43,
+        "mean": 35.2
+      },
+      "total_ms": {
+        "n": 5,
+        "p50": 38,
+        "p95": 51,
+        "p99": 51,
+        "min": 36,
+        "max": 51,
+        "mean": 41.6
+      }
+    }
+  }
+}

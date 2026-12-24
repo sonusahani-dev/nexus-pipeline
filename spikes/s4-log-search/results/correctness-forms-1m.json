@@ -1,0 +1,473 @@
+{
+  "scale": "1m",
+  "T2_vs_ILIKE": {
+    "timeout": {
+      "ilike_substring_matches": 35879,
+      "tsvector_simple_matches": 35879,
+      "matched_by_both": 35879,
+      "recall_of_tsvector_vs_substring": 1,
+      "precision_of_tsvector_vs_substring": 1
+    },
+    "card_declined": {
+      "ilike_substring_matches": 7166,
+      "tsvector_simple_matches": 7166,
+      "matched_by_both": 7166,
+      "recall_of_tsvector_vs_substring": 1,
+      "precision_of_tsvector_vs_substring": 1
+    },
+    "ECONNRESET": {
+      "ilike_substring_matches": 7262,
+      "tsvector_simple_matches": 7262,
+      "matched_by_both": 7262,
+      "recall_of_tsvector_vs_substring": 1,
+      "precision_of_tsvector_vs_substring": 1
+    },
+    "ETIMEDOUT": {
+      "ilike_substring_matches": 7210,
+      "tsvector_simple_matches": 7210,
+      "matched_by_both": 7210,
+      "recall_of_tsvector_vs_substring": 1,
+      "precision_of_tsvector_vs_substring": 1
+    },
+    "orders_pkey": {
+      "ilike_substring_matches": 7316,
+      "tsvector_simple_matches": null,
+      "matched_by_both": 7316,
+      "recall_of_tsvector_vs_substring": 1,
+      "precision_of_tsvector_vs_substring": null
+    },
+    "connection timeout": {
+      "ilike_substring_matches": 28656,
+      "tsvector_simple_matches": null,
+      "matched_by_both": 28656,
+      "recall_of_tsvector_vs_substring": 1,
+      "precision_of_tsvector_vs_substring": null
+    },
+    "declin": {
+      "ilike_substring_matches": 7166,
+      "tsvector_simple_matches": null,
+      "matched_by_both": 0,
+      "recall_of_tsvector_vs_substring": 0,
+      "precision_of_tsvector_vs_substring": null
+    },
+    "conn": {
+      "ilike_substring_matches": 71641,
+      "tsvector_simple_matches": null,
+      "matched_by_both": 28513,
+      "recall_of_tsvector_vs_substring": 0.398,
+      "precision_of_tsvector_vs_substring": null
+    },
+    "payments.internal": {
+      "ilike_substring_matches": 7223,
+      "tsvector_simple_matches": null,
+      "matched_by_both": 7223,
+      "recall_of_tsvector_vs_substring": 1,
+      "precision_of_tsvector_vs_substring": null
+    },
+    "10.0.5": {
+      "ilike_substring_matches": 306,
+      "tsvector_simple_matches": null,
+      "matched_by_both": 0,
+      "recall_of_tsvector_vs_substring": 0,
+      "precision_of_tsvector_vs_substring": null
+    },
+    "request_id=0000c2d6485b": {
+      "ilike_substring_matches": 1,
+      "tsvector_simple_matches": 1,
+      "matched_by_both": 1,
+      "recall_of_tsvector_vs_substring": 1,
+      "precision_of_tsvector_vs_substring": 1
+    },
+    "0000c2d6485b": {
+      "ilike_substring_matches": 1,
+      "tsvector_simple_matches": 1,
+      "matched_by_both": 1,
+      "recall_of_tsvector_vs_substring": 1,
+      "precision_of_tsvector_vs_substring": 1
+    },
+    "0000c2d6": {
+      "ilike_substring_matches": 1,
+      "tsvector_simple_matches": 0,
+      "matched_by_both": 0,
+      "recall_of_tsvector_vs_substring": 0,
+      "precision_of_tsvector_vs_substring": null
+    },
+    "duration_ms=7": {
+      "ilike_substring_matches": 10745,
+      "tsvector_simple_matches": 103,
+      "matched_by_both": 103,
+      "recall_of_tsvector_vs_substring": 0.01,
+      "precision_of_tsvector_vs_substring": 1
+    },
+    "u_": {
+      "ilike_substring_matches": 88676,
+      "tsvector_simple_matches": 88676,
+      "matched_by_both": 88676,
+      "recall_of_tsvector_vs_substring": 1,
+      "precision_of_tsvector_vs_substring": 1
+    },
+    "status=200": {
+      "ilike_substring_matches": 59689,
+      "tsvector_simple_matches": 59747,
+      "matched_by_both": 59689,
+      "recall_of_tsvector_vs_substring": 1,
+      "precision_of_tsvector_vs_substring": 0.999
+    }
+  },
+  "planner_sensitivity_T0": {
+    "common_24h_timeout": {
+      "default": {
+        "plan_kind": "seq scan",
+        "n": 7,
+        "p50": 674.23,
+        "p95": 903.71,
+        "p99": 903.71,
+        "min": 605.72,
+        "max": 903.71,
+        "mean": 707.19,
+        "timeouts": "0/7"
+      },
+      "enable_seqscan_off_ordered_index": {
+        "plan_kind": "ordered btree index scan",
+        "n": 7,
+        "p50": 785.25,
+        "p95": 1068.13,
+        "p99": 1068.13,
+        "min": 610.93,
+        "max": 1068.13,
+        "mean": 802.19,
+        "timeouts": "0/7"
+      },
+      "max_parallel_workers_per_gather_0": {
+        "plan_kind": "seq scan",
+        "n": 7,
+        "p50": 1290.82,
+        "p95": 1399.33,
+        "p99": 1399.33,
+        "min": 1127.55,
+        "max": 1399.33,
+        "mean": 1270.51,
+        "timeouts": "0/7"
+      }
+    },
+    "rare_24h_request_id": {
+      "default": {
+        "plan_kind": "seq scan",
+        "n": 7,
+        "p50": 565.96,
+        "p95": 657.14,
+        "p99": 657.14,
+        "min": 538.82,
+        "max": 657.14,
+        "mean": 589.01,
+        "timeouts": "0/7"
+      },
+      "enable_seqscan_off_ordered_index": {
+        "plan_kind": "ordered btree index scan",
+        "n": 7,
+        "p50": 785.31,
+        "p95": 894.09,
+        "p99": 894.09,
+        "min": 693.17,
+        "max": 894.09,
+        "mean": 789.62,
+        "timeouts": "0/7"
+      },
+      "max_parallel_workers_per_gather_0": {
+        "plan_kind": "seq scan",
+        "n": 7,
+        "p50": 1243.65,
+        "p95": 1395.56,
+        "p99": 1395.56,
+        "min": 1140.84,
+        "max": 1395.56,
+        "mean": 1259.21,
+        "timeouts": "0/7"
+      }
+    },
+    "rare_7d_request_id": {
+      "default": {
+        "n": 5,
+        "p50": 604.16,
+        "p95": 662.29,
+        "p99": 662.29,
+        "min": 569.82,
+        "max": 662.29,
+        "mean": 608.72,
+        "timeouts": "0/5"
+      },
+      "enable_seqscan_off_ordered_index": {
+        "n": 5,
+        "p50": 816.24,
+        "p95": 882.12,
+        "p99": 882.12,
+        "min": 765.65,
+        "max": 882.12,
+        "mean": 822.43,
+        "timeouts": "0/5"
+      },
+      "max_parallel_workers_per_gather_0": {
+        "n": 5,
+        "p50": 1134.18,
+        "p95": 1232.5,
+        "p99": 1232.5,
+        "min": 1113.7,
+        "max": 1232.5,
+        "mean": 1155.99,
+        "timeouts": "0/5"
+      }
+    }
+  },
+  "forms_T1": {
+    "rare_request_id_24h": {
+      "f1_ilike_escaped_bind_pattern": {
+        "plan_kind": "seq scan",
+        "n": 7,
+        "p50": 695.22,
+        "p95": 911.23,
+        "p99": 911.23,
+        "min": 615.42,
+        "max": 911.23,
+        "mean": 716.48,
+        "timeouts": "0/7"
+      },
+      "f2_ilike_concat_bind_term_unescaped": {
+        "plan_kind": "seq scan",
+        "n": 7,
+        "p50": 657.73,
+        "p95": 716.65,
+        "p99": 716.65,
+        "min": 565.53,
+        "max": 716.65,
+        "mean": 649.08,
+        "timeouts": "0/7"
+      },
+      "f3_like_case_sensitive": {
+        "plan_kind": "seq scan",
+        "n": 7,
+        "p50": 208.87,
+        "p95": 300.28,
+        "p99": 300.28,
+        "min": 186.12,
+        "max": 300.28,
+        "mean": 224.61,
+        "timeouts": "0/7"
+      },
+      "f4_lower_like_lower": {
+        "plan_kind": "seq scan",
+        "n": 7,
+        "p50": 553.6,
+        "p95": 584.52,
+        "p99": 584.52,
+        "min": 476.25,
+        "max": 584.52,
+        "mean": 540.06,
+        "timeouts": "0/7"
+      },
+      "f5_strpos_lower": {
+        "plan_kind": "ordered btree index scan",
+        "n": 7,
+        "p50": 1230.83,
+        "p95": 1588.31,
+        "p99": 1588.31,
+        "min": 1186.04,
+        "max": 1588.31,
+        "mean": 1291.94,
+        "timeouts": "0/7"
+      },
+      "f6_regex_case_insensitive": {
+        "plan_kind": "seq scan",
+        "n": 7,
+        "p50": 636.74,
+        "p95": 897.67,
+        "p99": 897.67,
+        "min": 603.39,
+        "max": 897.67,
+        "mean": 695.98,
+        "timeouts": "0/7"
+      },
+      "f1_generic_plan": {
+        "plan_kind": "other",
+        "n": 7,
+        "p50": 1383.08,
+        "p95": 1486.54,
+        "p99": 1486.54,
+        "min": 1242.06,
+        "max": 1486.54,
+        "mean": 1382.08
+      }
+    },
+    "common_timeout_24h": {
+      "f1_ilike_escaped_bind_pattern": {
+        "plan_kind": "seq scan",
+        "n": 7,
+        "p50": 624.65,
+        "p95": 736.26,
+        "p99": 736.26,
+        "min": 591.04,
+        "max": 736.26,
+        "mean": 639.11,
+        "timeouts": "0/7"
+      },
+      "f2_ilike_concat_bind_term_unescaped": {
+        "plan_kind": "seq scan",
+        "n": 7,
+        "p50": 554.41,
+        "p95": 605.02,
+        "p99": 605.02,
+        "min": 519.76,
+        "max": 605.02,
+        "mean": 563.62,
+        "timeouts": "0/7"
+      },
+      "f3_like_case_sensitive": {
+        "plan_kind": "seq scan",
+        "n": 7,
+        "p50": 219.74,
+        "p95": 238.88,
+        "p99": 238.88,
+        "min": 197.63,
+        "max": 238.88,
+        "mean": 220.35,
+        "timeouts": "0/7"
+      },
+      "f4_lower_like_lower": {
+        "plan_kind": "seq scan",
+        "n": 7,
+        "p50": 501.82,
+        "p95": 586.25,
+        "p99": 586.25,
+        "min": 457.08,
+        "max": 586.25,
+        "mean": 512.32,
+        "timeouts": "0/7"
+      },
+      "f5_strpos_lower": {
+        "plan_kind": "ordered btree index scan",
+        "n": 7,
+        "p50": 4.9,
+        "p95": 7.74,
+        "p99": 7.74,
+        "min": 4.66,
+        "max": 7.74,
+        "mean": 5.52,
+        "timeouts": "0/7"
+      },
+      "f6_regex_case_insensitive": {
+        "plan_kind": "seq scan",
+        "n": 7,
+        "p50": 501.25,
+        "p95": 538.85,
+        "p99": 538.85,
+        "min": 465.7,
+        "max": 538.85,
+        "mean": 501.61,
+        "timeouts": "0/7"
+      },
+      "f1_generic_plan": {
+        "plan_kind": "other",
+        "n": 7,
+        "p50": 1737.63,
+        "p95": 2048.96,
+        "p99": 2048.96,
+        "min": 1592.58,
+        "max": 2048.96,
+        "mean": 1789.23
+      }
+    }
+  },
+  "short_terms_T1": {
+    "k": {
+      "chars": 1,
+      "matching_rows_24h": 183150,
+      "plan_kind": "ordered btree index scan",
+      "n": 5,
+      "p50": 5.14,
+      "p95": 8.36,
+      "p99": 8.36,
+      "min": 4.32,
+      "max": 8.36,
+      "mean": 5.63,
+      "timeouts": "0/5"
+    },
+    "ok": {
+      "chars": 2,
+      "matching_rows_24h": 59362,
+      "plan_kind": "ordered btree index scan",
+      "n": 5,
+      "p50": 4.29,
+      "p95": 5.19,
+      "p99": 5.19,
+      "min": 3.95,
+      "max": 5.19,
+      "mean": 4.4,
+      "timeouts": "0/5"
+    },
+    "id": {
+      "chars": 2,
+      "matching_rows_24h": 244976,
+      "plan_kind": "ordered btree index scan",
+      "n": 5,
+      "p50": 3.69,
+      "p95": 4.37,
+      "p99": 4.37,
+      "min": 3.54,
+      "max": 4.37,
+      "mean": 3.79,
+      "timeouts": "0/5"
+    },
+    "tim": {
+      "chars": 3,
+      "matching_rows_24h": 43089,
+      "plan_kind": "ordered btree index scan",
+      "n": 5,
+      "p50": 8.81,
+      "p95": 10.84,
+      "p99": 10.84,
+      "min": 7.8,
+      "max": 10.84,
+      "mean": 8.94,
+      "timeouts": "0/5"
+    },
+    "time": {
+      "chars": 4,
+      "matching_rows_24h": 43089,
+      "plan_kind": "ordered btree index scan",
+      "n": 5,
+      "p50": 9.56,
+      "p95": 10.92,
+      "p99": 10.92,
+      "min": 7.36,
+      "max": 10.92,
+      "mean": 9.38,
+      "timeouts": "0/5"
+    },
+    "timeout": {
+      "chars": 7,
+      "matching_rows_24h": 35879,
+      "plan_kind": "seq scan",
+      "n": 5,
+      "p50": 625.32,
+      "p95": 776.41,
+      "p99": 776.41,
+      "min": 559.05,
+      "max": 776.41,
+      "mean": 640.89,
+      "timeouts": "0/5"
+    },
+    "0000c2d6485b": {
+      "chars": 12,
+      "matching_rows_24h": 1,
+      "plan_kind": "seq scan",
+      "n": 5,
+      "p50": 765.97,
+      "p95": 831.55,
+      "p99": 831.55,
+      "min": 746.75,
+      "max": 831.55,
+      "mean": 774.93,
+      "timeouts": "0/5"
+    }
+  },
+  "rls": "on, FORCE (as planned)"
+}

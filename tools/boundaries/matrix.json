@@ -1,0 +1,18 @@
+{
+  "_source": "docs/adr/ADR-001-architecture-style.md section 5 (allowed dependencies: row may import column; amended 18 November 2026: logs, deployments, metrics modules). 'platform' is cross-cutting and importable by all.",
+  "platform": [],
+  "identity": ["platform"],
+  "tenancy": ["platform", "identity"],
+  "catalog": ["platform", "tenancy"],
+  "ingest": ["platform", "catalog", "telemetry"],
+  "telemetry": ["platform", "catalog", "errors", "logs", "metrics", "deployments"],
+  "errors": ["platform", "catalog"],
+  "logs": ["platform", "catalog"],
+  "metrics": ["platform", "catalog"],
+  "deployments": ["platform", "catalog", "errors"],
+  "rules": ["platform", "catalog", "telemetry", "errors", "metrics"],
+  "incidents": ["platform", "tenancy", "catalog", "errors", "rules", "deployments"],
+  "notifications": ["platform", "tenancy", "catalog", "incidents"],
+  "ai": ["platform", "catalog", "telemetry", "errors", "incidents"],
+  "integrations": ["platform"]
+}

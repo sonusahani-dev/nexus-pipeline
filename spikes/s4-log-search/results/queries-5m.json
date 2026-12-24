@@ -1,0 +1,1326 @@
+{
+  "scale": "5m",
+  "rls": "on, FORCE (as planned)",
+  "rows": 5000000,
+  "window_24h": [
+    "2026-11-17T18:17:00.000Z",
+    "2026-11-18T18:17:00.000Z"
+  ],
+  "anchor": "2026-11-18T18:17:00.000Z",
+  "machine": {
+    "host_os": "Windows_NT 10.0.26200",
+    "cpu_model": "Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz",
+    "logical_cpus": 8,
+    "ram_gb": 15.8,
+    "node": "v24.16.0"
+  },
+  "pg": {
+    "version": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "settings": {
+      "autovacuum": "on",
+      "effective_cache_size": "5242888kB",
+      "fsync": "on",
+      "gin_pending_list_limit": "4096kB",
+      "jit": "on",
+      "maintenance_work_mem": "65536kB",
+      "max_connections": "200",
+      "max_parallel_workers_per_gather": "2",
+      "max_wal_size": "1024MB",
+      "random_page_cost": "4",
+      "shared_buffers": "163848kB",
+      "synchronous_commit": "on",
+      "wal_buffers": "5128kB",
+      "work_mem": "4096kB"
+    },
+    "collation": "en_US.utf8"
+  },
+  "candidates": {
+    "T0": {
+      "build_ms": null,
+      "build_reps_ms": [],
+      "sizes": {
+        "heap_mb": 1779.6,
+        "btree_indexes_mb": 1010.2,
+        "message_index_mb": 0,
+        "total_mb": 2790.5,
+        "per_1m_rows_mb": {
+          "heap": 355.9,
+          "btree": 202,
+          "message_index": 0,
+          "total": 558.1
+        },
+        "index_breakdown_mb": {
+          "log_records_env_time": 454.6,
+          "log_records_svc_time": 454.6,
+          "log_records_trace": 101
+        },
+        "schema_total_mb": 2790.5
+      },
+      "shapes": {
+        "s01_service_level_24h": {
+          "desc": "service + level=error, 24 h, newest 101",
+          "first_ms": 6.2,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 4.33,
+          "p95": 5.39,
+          "p99": 7.86,
+          "min": 3.14,
+          "max": 7.86,
+          "mean": 4.58,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            101,
+            101
+          ]
+        },
+        "s02_text_common_24h": {
+          "desc": "text 'timeout' (about 6 % of rows), 24 h, no service",
+          "first_ms": 898.7,
+          "first_timeout": false,
+          "n": 10,
+          "p50": 687.69,
+          "p95": 926.23,
+          "p99": 926.23,
+          "min": 600.04,
+          "max": 926.23,
+          "mean": 722.2,
+          "timeouts_of_n": "0/11",
+          "rows_min_max": [
+            101,
+            101
+          ]
+        },
+        "s02b_text_common_service_24h": {
+          "desc": "text 'timeout' + service + level, 24 h",
+          "first_ms": 257,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 287.34,
+          "p95": 408.1,
+          "p99": 478.98,
+          "min": 213.88,
+          "max": 478.98,
+          "mean": 315.42,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            101,
+            101
+          ]
+        },
+        "s02s_text_common_24h_small_tenant": {
+          "desc": "text 'timeout', 24 h, small tenant (org-3, about 5 % of rows)",
+          "first_ms": 12.1,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 9.48,
+          "p95": 10.45,
+          "p99": 12.34,
+          "min": 7.62,
+          "max": 12.34,
+          "mean": 9.45,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            101,
+            101
+          ]
+        },
+        "s03_text_rare_24h": {
+          "desc": "text: one request id (about 1 match), 24 h, no service",
+          "first_ms": 797,
+          "first_timeout": false,
+          "n": 10,
+          "p50": 658.94,
+          "p95": 773.38,
+          "p99": 773.38,
+          "min": 581.2,
+          "max": 773.38,
+          "mean": 673.42,
+          "timeouts_of_n": "0/11",
+          "rows_min_max": [
+            1,
+            1
+          ]
+        },
+        "s04_text_medium_7d": {
+          "desc": "text 'card_declined' (about 1.3 % of rows), 7 d, no service",
+          "first_ms": 4996.3,
+          "first_timeout": false,
+          "n": 5,
+          "p50": 2845.72,
+          "p95": 3746.28,
+          "p99": 3746.28,
+          "min": 2792.72,
+          "max": 3746.28,
+          "mean": 3083.98,
+          "timeouts_of_n": "0/6",
+          "rows_min_max": [
+            101,
+            101
+          ]
+        },
+        "s04b_text_rare_7d": {
+          "desc": "text: one request id, 7 d, no service (worst case for a scan)",
+          "first_ms": 2979,
+          "first_timeout": false,
+          "n": 5,
+          "p50": 2990.09,
+          "p95": 3643.76,
+          "p99": 3643.76,
+          "min": 2916.66,
+          "max": 3643.76,
+          "mean": 3107.3,
+          "timeouts_of_n": "0/6",
+          "rows_min_max": [
+            1,
+            1
+          ]
+        },
+        "s05_trace_id_7d": {
+          "desc": "trace id lookup (org, trace_id), 7 d",
+          "first_ms": 3.6,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 2.45,
+          "p95": 3.21,
+          "p99": 3.58,
+          "min": 2.19,
+          "max": 3.58,
+          "mean": 2.66,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            2,
+            5
+          ]
+        },
+        "s06a_attr_enterprise_24h": {
+          "desc": "attributes @> customer_tier=enterprise (about 5 %), 24 h",
+          "first_ms": 3.8,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 3.51,
+          "p95": 4.05,
+          "p99": 4.15,
+          "min": 3.03,
+          "max": 4.15,
+          "mean": 3.55,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            101,
+            101
+          ]
+        },
+        "s06b_attr_rare_24h": {
+          "desc": "attributes->>'build' = one value (about 1 match), 24 h",
+          "first_ms": 442.6,
+          "first_timeout": false,
+          "n": 10,
+          "p50": 383.79,
+          "p95": 487.28,
+          "p99": 487.28,
+          "min": 359.27,
+          "max": 487.28,
+          "mean": 397.18,
+          "timeouts_of_n": "0/11",
+          "rows_min_max": [
+            1,
+            1
+          ]
+        },
+        "s07a_deep_page5_structured": {
+          "desc": "keyset page 5 (100/page), env + 24 h, no other filter",
+          "first_ms": 3.2,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 2.14,
+          "p95": 2.64,
+          "p99": 2.9,
+          "min": 1.83,
+          "max": 2.9,
+          "mean": 2.16,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            100,
+            100
+          ]
+        },
+        "s07b_deep_page5_text_common": {
+          "desc": "keyset page 5, text 'timeout', 24 h",
+          "first_ms": 661.8,
+          "first_timeout": false,
+          "n": 10,
+          "p50": 555.73,
+          "p95": 1068.23,
+          "p99": 1068.23,
+          "min": 494.59,
+          "max": 1068.23,
+          "mean": 646.21,
+          "timeouts_of_n": "0/11",
+          "rows_min_max": [
+            100,
+            100
+          ]
+        },
+        "s08a_histogram_24h": {
+          "desc": "count per severity per 12-minute bucket (120 buckets), 24 h",
+          "first_ms": 583.5,
+          "first_timeout": false,
+          "n": 10,
+          "p50": 472.2,
+          "p95": 553.16,
+          "p99": 553.16,
+          "min": 436.28,
+          "max": 553.16,
+          "mean": 486.39,
+          "timeouts_of_n": "0/11",
+          "rows_min_max": [
+            605,
+            605
+          ]
+        },
+        "s08b_histogram_text_common_24h": {
+          "desc": "histogram with text 'timeout', 24 h",
+          "first_ms": 501.1,
+          "first_timeout": false,
+          "n": 10,
+          "p50": 493.21,
+          "p95": 615.92,
+          "p99": 615.92,
+          "min": 461.97,
+          "max": 615.92,
+          "mean": 506.03,
+          "timeouts_of_n": "0/11",
+          "rows_min_max": [
+            242,
+            242
+          ]
+        },
+        "s09_latest_100_24h": {
+          "desc": "latest 100, env, 24 h, no filter",
+          "first_ms": 2.6,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 1.86,
+          "p95": 2.04,
+          "p99": 2.05,
+          "min": 1.75,
+          "max": 2.05,
+          "mean": 1.87,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            100,
+            100
+          ]
+        },
+        "s10a_count_24h": {
+          "desc": "count(*) env, 24 h",
+          "first_ms": 153.9,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 82.55,
+          "p95": 104.95,
+          "p99": 141.41,
+          "min": 72.02,
+          "max": 141.41,
+          "mean": 87.6,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            575980,
+            575980
+          ]
+        },
+        "s10b_count_text_common_24h": {
+          "desc": "count(*) with text 'timeout', 24 h",
+          "first_ms": 497.5,
+          "first_timeout": false,
+          "n": 10,
+          "p50": 483.67,
+          "p95": 546.6,
+          "p99": 546.6,
+          "min": 453.08,
+          "max": 546.6,
+          "mean": 497.27,
+          "timeouts_of_n": "0/11",
+          "rows_min_max": [
+            35879,
+            35879
+          ]
+        }
+      },
+      "explain": {
+        "s01_service_level_24h": {
+          "partitions_in_plan": [
+            "log_records_p20261117",
+            "log_records_p20261118"
+          ],
+          "partition_count": 2,
+          "subplans_removed": 0,
+          "indexes": [
+            "organization_id_project_id_service_id_idx"
+          ],
+          "execution_ms": 1.882,
+          "planning_ms": 0.426
+        },
+        "s02_text_common_24h": {
+          "partitions_in_plan": [
+            "log_records_p20261117",
+            "log_records_p20261118"
+          ],
+          "partition_count": 2,
+          "subplans_removed": 0,
+          "indexes": [
+            "organization_id_project_id_environmen_idx"
+          ],
+          "execution_ms": 503.565,
+          "planning_ms": 0.345
+        },
+        "s03_text_rare_24h": {
+          "partitions_in_plan": [
+            "log_records_p20261117",
+            "log_records_p20261118"
+          ],
+          "partition_count": 2,
+          "subplans_removed": 0,
+          "indexes": [
+            "organization_id_project_id_environmen_idx"
+          ],
+          "execution_ms": 505.442,
+          "planning_ms": 0.383
+        },
+        "s04b_text_rare_7d": {
+          "partitions_in_plan": [
+            "log_records_p20261112",
+            "log_records_p20261113",
+            "log_records_p20261114",
+            "log_records_p20261115",
+            "log_records_p20261116",
+            "log_records_p20261117",
+            "log_records_p20261118"
+          ],
+          "partition_count": 7,
+          "subplans_removed": 0,
+          "indexes": [],
+          "execution_ms": 2414.149,
+          "planning_ms": 0.809
+        },
+        "s05_trace_id_7d": {
+          "partitions_in_plan": [
+            "log_records_p20261112",
+            "log_records_p20261113",
+            "log_records_p20261114",
+            "log_records_p20261115",
+            "log_records_p20261116",
+            "log_records_p20261117",
+            "log_records_p20261118"
+          ],
+          "partition_count": 7,
+          "subplans_removed": 0,
+          "indexes": [
+            "organization_id_trace_id_idx"
+          ],
+          "execution_ms": 0.361,
+          "planning_ms": 0.692
+        },
+        "s09_latest_100_24h": {
+          "partitions_in_plan": [
+            "log_records_p20261117",
+            "log_records_p20261118"
+          ],
+          "partition_count": 2,
+          "subplans_removed": 0,
+          "indexes": [
+            "organization_id_project_id_environmen_idx"
+          ],
+          "execution_ms": 0.227,
+          "planning_ms": 0.339
+        }
+      },
+      "activity_before": {
+        "other_active_sessions": 0,
+        "other_sessions": 0
+      },
+      "activity_after": {
+        "other_active_sessions": 0,
+        "other_sessions": 0
+      }
+    },
+    "T1": {
+      "build_ms": {
+        "n": 1,
+        "p50": 125463,
+        "p95": 125463,
+        "p99": 125463,
+        "min": 125463,
+        "max": 125463,
+        "mean": 125463
+      },
+      "build_reps_ms": [
+        125463
+      ],
+      "sizes": {
+        "heap_mb": 1779.6,
+        "btree_indexes_mb": 1010.2,
+        "message_index_mb": 683.1,
+        "total_mb": 3473.6,
+        "per_1m_rows_mb": {
+          "heap": 355.9,
+          "btree": 202,
+          "message_index": 136.6,
+          "total": 694.7
+        },
+        "index_breakdown_mb": {
+          "log_records_env_time": 454.6,
+          "log_records_svc_time": 454.6,
+          "log_records_trace": 101,
+          "s4_msg_trgm": 683.1
+        },
+        "schema_total_mb": 3473.6
+      },
+      "shapes": {
+        "s01_service_level_24h": {
+          "desc": "service + level=error, 24 h, newest 101",
+          "first_ms": 3.6,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 3,
+          "p95": 4.17,
+          "p99": 4.79,
+          "min": 2.39,
+          "max": 4.79,
+          "mean": 3.14,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            101,
+            101
+          ]
+        },
+        "s02_text_common_24h": {
+          "desc": "text 'timeout' (about 6 % of rows), 24 h, no service",
+          "first_ms": 552.1,
+          "first_timeout": false,
+          "n": 10,
+          "p50": 521.16,
+          "p95": 580.86,
+          "p99": 580.86,
+          "min": 512.39,
+          "max": 580.86,
+          "mean": 534.63,
+          "timeouts_of_n": "0/11",
+          "rows_min_max": [
+            101,
+            101
+          ]
+        },
+        "s02b_text_common_service_24h": {
+          "desc": "text 'timeout' + service + level, 24 h",
+          "first_ms": 184.4,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 202.75,
+          "p95": 232.43,
+          "p99": 241.34,
+          "min": 180.16,
+          "max": 241.34,
+          "mean": 206.87,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            101,
+            101
+          ]
+        },
+        "s02s_text_common_24h_small_tenant": {
+          "desc": "text 'timeout', 24 h, small tenant (org-3, about 5 % of rows)",
+          "first_ms": 6.7,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 5.73,
+          "p95": 6.26,
+          "p99": 6.31,
+          "min": 5.49,
+          "max": 6.31,
+          "mean": 5.8,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            101,
+            101
+          ]
+        },
+        "s03_text_rare_24h": {
+          "desc": "text: one request id (about 1 match), 24 h, no service",
+          "first_ms": 510.1,
+          "first_timeout": false,
+          "n": 10,
+          "p50": 534.27,
+          "p95": 617.54,
+          "p99": 617.54,
+          "min": 513,
+          "max": 617.54,
+          "mean": 549.03,
+          "timeouts_of_n": "0/11",
+          "rows_min_max": [
+            1,
+            1
+          ]
+        },
+        "s04_text_medium_7d": {
+          "desc": "text 'card_declined' (about 1.3 % of rows), 7 d, no service",
+          "first_ms": 2855.9,
+          "first_timeout": false,
+          "n": 5,
+          "p50": 2072.52,
+          "p95": 2408.48,
+          "p99": 2408.48,
+          "min": 1945.63,
+          "max": 2408.48,
+          "mean": 2135.27,
+          "timeouts_of_n": "0/6",
+          "rows_min_max": [
+            101,
+            101
+          ]
+        },
+        "s04b_text_rare_7d": {
+          "desc": "text: one request id, 7 d, no service (worst case for a scan)",
+          "first_ms": 2009.7,
+          "first_timeout": false,
+          "n": 5,
+          "p50": 2381.52,
+          "p95": 2767.68,
+          "p99": 2767.68,
+          "min": 1887.53,
+          "max": 2767.68,
+          "mean": 2326.97,
+          "timeouts_of_n": "0/6",
+          "rows_min_max": [
+            1,
+            1
+          ]
+        },
+        "s05_trace_id_7d": {
+          "desc": "trace id lookup (org, trace_id), 7 d",
+          "first_ms": 2.4,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 1.96,
+          "p95": 2.15,
+          "p99": 2.32,
+          "min": 1.85,
+          "max": 2.32,
+          "mean": 2.01,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            2,
+            5
+          ]
+        },
+        "s06a_attr_enterprise_24h": {
+          "desc": "attributes @> customer_tier=enterprise (about 5 %), 24 h",
+          "first_ms": 3.7,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 2.95,
+          "p95": 3.92,
+          "p99": 4.63,
+          "min": 2.69,
+          "max": 4.63,
+          "mean": 3.11,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            101,
+            101
+          ]
+        },
+        "s06b_attr_rare_24h": {
+          "desc": "attributes->>'build' = one value (about 1 match), 24 h",
+          "first_ms": 381.4,
+          "first_timeout": false,
+          "n": 10,
+          "p50": 347.39,
+          "p95": 398.6,
+          "p99": 398.6,
+          "min": 326.67,
+          "max": 398.6,
+          "mean": 351.55,
+          "timeouts_of_n": "0/11",
+          "rows_min_max": [
+            1,
+            1
+          ]
+        },
+        "s07a_deep_page5_structured": {
+          "desc": "keyset page 5 (100/page), env + 24 h, no other filter",
+          "first_ms": 2.5,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 2.28,
+          "p95": 2.75,
+          "p99": 2.87,
+          "min": 1.91,
+          "max": 2.87,
+          "mean": 2.31,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            100,
+            100
+          ]
+        },
+        "s07b_deep_page5_text_common": {
+          "desc": "keyset page 5, text 'timeout', 24 h",
+          "first_ms": 499.4,
+          "first_timeout": false,
+          "n": 10,
+          "p50": 516.53,
+          "p95": 561.55,
+          "p99": 561.55,
+          "min": 494.47,
+          "max": 561.55,
+          "mean": 526.82,
+          "timeouts_of_n": "0/11",
+          "rows_min_max": [
+            100,
+            100
+          ]
+        },
+        "s08a_histogram_24h": {
+          "desc": "count per severity per 12-minute bucket (120 buckets), 24 h",
+          "first_ms": 494.1,
+          "first_timeout": false,
+          "n": 10,
+          "p50": 434.1,
+          "p95": 529.79,
+          "p99": 529.79,
+          "min": 416.33,
+          "max": 529.79,
+          "mean": 450.87,
+          "timeouts_of_n": "0/11",
+          "rows_min_max": [
+            605,
+            605
+          ]
+        },
+        "s08b_histogram_text_common_24h": {
+          "desc": "histogram with text 'timeout', 24 h",
+          "first_ms": 446.6,
+          "first_timeout": false,
+          "n": 10,
+          "p50": 493.26,
+          "p95": 547.46,
+          "p99": 547.46,
+          "min": 467.16,
+          "max": 547.46,
+          "mean": 502.09,
+          "timeouts_of_n": "0/11",
+          "rows_min_max": [
+            242,
+            242
+          ]
+        },
+        "s09_latest_100_24h": {
+          "desc": "latest 100, env, 24 h, no filter",
+          "first_ms": 2.1,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 1.89,
+          "p95": 1.98,
+          "p99": 2,
+          "min": 1.71,
+          "max": 2,
+          "mean": 1.89,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            100,
+            100
+          ]
+        },
+        "s10a_count_24h": {
+          "desc": "count(*) env, 24 h",
+          "first_ms": 136.3,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 86.6,
+          "p95": 121.25,
+          "p99": 149.98,
+          "min": 74.22,
+          "max": 149.98,
+          "mean": 92.52,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            575980,
+            575980
+          ]
+        },
+        "s10b_count_text_common_24h": {
+          "desc": "count(*) with text 'timeout', 24 h",
+          "first_ms": 596.7,
+          "first_timeout": false,
+          "n": 10,
+          "p50": 461.05,
+          "p95": 605.48,
+          "p99": 605.48,
+          "min": 364.76,
+          "max": 605.48,
+          "mean": 461.24,
+          "timeouts_of_n": "0/11",
+          "rows_min_max": [
+            35879,
+            35879
+          ]
+        }
+      },
+      "explain": {
+        "s01_service_level_24h": {
+          "partitions_in_plan": [
+            "log_records_p20261117",
+            "log_records_p20261118"
+          ],
+          "partition_count": 2,
+          "subplans_removed": 0,
+          "indexes": [
+            "organization_id_project_id_service_id_idx"
+          ],
+          "execution_ms": 1.944,
+          "planning_ms": 0.393
+        },
+        "s02_text_common_24h": {
+          "partitions_in_plan": [
+            "log_records_p20261117",
+            "log_records_p20261118"
+          ],
+          "partition_count": 2,
+          "subplans_removed": 0,
+          "indexes": [
+            "organization_id_project_id_environmen_idx"
+          ],
+          "execution_ms": 538.946,
+          "planning_ms": 0.381
+        },
+        "s03_text_rare_24h": {
+          "partitions_in_plan": [
+            "log_records_p20261117",
+            "log_records_p20261118"
+          ],
+          "partition_count": 2,
+          "subplans_removed": 0,
+          "indexes": [
+            "organization_id_project_id_environmen_idx"
+          ],
+          "execution_ms": 529.847,
+          "planning_ms": 0.511
+        },
+        "s04b_text_rare_7d": {
+          "partitions_in_plan": [
+            "log_records_p20261112",
+            "log_records_p20261113",
+            "log_records_p20261114",
+            "log_records_p20261115",
+            "log_records_p20261116",
+            "log_records_p20261117",
+            "log_records_p20261118"
+          ],
+          "partition_count": 7,
+          "subplans_removed": 0,
+          "indexes": [],
+          "execution_ms": 2598.145,
+          "planning_ms": 0.924
+        },
+        "s05_trace_id_7d": {
+          "partitions_in_plan": [
+            "log_records_p20261112",
+            "log_records_p20261113",
+            "log_records_p20261114",
+            "log_records_p20261115",
+            "log_records_p20261116",
+            "log_records_p20261117",
+            "log_records_p20261118"
+          ],
+          "partition_count": 7,
+          "subplans_removed": 0,
+          "indexes": [
+            "organization_id_trace_id_idx"
+          ],
+          "execution_ms": 0.27,
+          "planning_ms": 0.703
+        },
+        "s09_latest_100_24h": {
+          "partitions_in_plan": [
+            "log_records_p20261117",
+            "log_records_p20261118"
+          ],
+          "partition_count": 2,
+          "subplans_removed": 0,
+          "indexes": [
+            "organization_id_project_id_environmen_idx"
+          ],
+          "execution_ms": 0.226,
+          "planning_ms": 0.38
+        }
+      },
+      "activity_before": {
+        "other_active_sessions": 0,
+        "other_sessions": 0
+      },
+      "activity_after": {
+        "other_active_sessions": 0,
+        "other_sessions": 0
+      }
+    },
+    "T2": {
+      "build_ms": {
+        "n": 1,
+        "p50": 100348,
+        "p95": 100348,
+        "p99": 100348,
+        "min": 100348,
+        "max": 100348,
+        "mean": 100348
+      },
+      "build_reps_ms": [
+        100348
+      ],
+      "sizes": {
+        "heap_mb": 1779.6,
+        "btree_indexes_mb": 1010.2,
+        "message_index_mb": 430.9,
+        "total_mb": 3221.4,
+        "per_1m_rows_mb": {
+          "heap": 355.9,
+          "btree": 202,
+          "message_index": 86.2,
+          "total": 644.3
+        },
+        "index_breakdown_mb": {
+          "log_records_env_time": 454.6,
+          "log_records_svc_time": 454.6,
+          "log_records_trace": 101,
+          "s4_msg_tsv": 430.9
+        },
+        "schema_total_mb": 3221.4
+      },
+      "shapes": {
+        "s01_service_level_24h": {
+          "desc": "service + level=error, 24 h, newest 101",
+          "first_ms": 3.4,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 2.86,
+          "p95": 4.75,
+          "p99": 5.29,
+          "min": 2.26,
+          "max": 5.29,
+          "mean": 3.15,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            101,
+            101
+          ]
+        },
+        "s02_text_common_24h": {
+          "desc": "text 'timeout' (about 6 % of rows), 24 h, no service",
+          "first_ms": 16.7,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 15.01,
+          "p95": 18.23,
+          "p99": 20.61,
+          "min": 14.24,
+          "max": 20.61,
+          "mean": 15.51,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            101,
+            101
+          ]
+        },
+        "s02b_text_common_service_24h": {
+          "desc": "text 'timeout' + service + level, 24 h",
+          "first_ms": 7.9,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 8.38,
+          "p95": 12.36,
+          "p99": 22.84,
+          "min": 5.69,
+          "max": 22.84,
+          "mean": 8.93,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            101,
+            101
+          ]
+        },
+        "s02s_text_common_24h_small_tenant": {
+          "desc": "text 'timeout', 24 h, small tenant (org-3, about 5 % of rows)",
+          "first_ms": 19.3,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 19.35,
+          "p95": 26.13,
+          "p99": 28.34,
+          "min": 17.61,
+          "max": 28.34,
+          "mean": 20.48,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            101,
+            101
+          ]
+        },
+        "s03_text_rare_24h": {
+          "desc": "text: one request id (about 1 match), 24 h, no service",
+          "first_ms": 2893.1,
+          "first_timeout": false,
+          "n": 5,
+          "p50": 2943.91,
+          "p95": 3208.63,
+          "p99": 3208.63,
+          "min": 2750.14,
+          "max": 3208.63,
+          "mean": 2953.58,
+          "timeouts_of_n": "0/6",
+          "rows_min_max": [
+            1,
+            1
+          ]
+        },
+        "s04_text_medium_7d": {
+          "desc": "text 'card_declined' (about 1.3 % of rows), 7 d, no service",
+          "first_ms": 153.2,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 90.81,
+          "p95": 123.65,
+          "p99": 139.74,
+          "min": 83.32,
+          "max": 139.74,
+          "mean": 97.53,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            101,
+            101
+          ]
+        },
+        "s04b_text_rare_7d": {
+          "desc": "text: one request id, 7 d, no service (worst case for a scan)",
+          "first_ms": 5000,
+          "first_timeout": true,
+          "n": 5,
+          "p50": 5000,
+          "p95": 5000,
+          "p99": 5000,
+          "min": 5000,
+          "max": 5000,
+          "mean": 5000,
+          "timeouts_of_n": "6/6",
+          "rows_min_max": [
+            0,
+            0
+          ]
+        },
+        "s05_trace_id_7d": {
+          "desc": "trace id lookup (org, trace_id), 7 d",
+          "first_ms": 3.5,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 3.04,
+          "p95": 3.47,
+          "p99": 6.33,
+          "min": 2.16,
+          "max": 6.33,
+          "mean": 3.11,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            2,
+            5
+          ]
+        },
+        "s06a_attr_enterprise_24h": {
+          "desc": "attributes @> customer_tier=enterprise (about 5 %), 24 h",
+          "first_ms": 4.8,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 4.32,
+          "p95": 5.81,
+          "p99": 6.53,
+          "min": 3.28,
+          "max": 6.53,
+          "mean": 4.57,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            101,
+            101
+          ]
+        },
+        "s06b_attr_rare_24h": {
+          "desc": "attributes->>'build' = one value (about 1 match), 24 h",
+          "first_ms": 798.2,
+          "first_timeout": false,
+          "n": 10,
+          "p50": 596.61,
+          "p95": 914.27,
+          "p99": 914.27,
+          "min": 504.22,
+          "max": 914.27,
+          "mean": 643.28,
+          "timeouts_of_n": "0/11",
+          "rows_min_max": [
+            1,
+            1
+          ]
+        },
+        "s07a_deep_page5_structured": {
+          "desc": "keyset page 5 (100/page), env + 24 h, no other filter",
+          "first_ms": 2.3,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 2.39,
+          "p95": 3.32,
+          "p99": 3.69,
+          "min": 2.15,
+          "max": 3.69,
+          "mean": 2.68,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            100,
+            100
+          ]
+        },
+        "s07b_deep_page5_text_common": {
+          "desc": "keyset page 5, text 'timeout', 24 h",
+          "first_ms": 27,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 22.75,
+          "p95": 37.86,
+          "p99": 60.34,
+          "min": 18.82,
+          "max": 60.34,
+          "mean": 26,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            100,
+            100
+          ]
+        },
+        "s08a_histogram_24h": {
+          "desc": "count per severity per 12-minute bucket (120 buckets), 24 h",
+          "first_ms": 759.4,
+          "first_timeout": false,
+          "n": 10,
+          "p50": 785.7,
+          "p95": 1151.05,
+          "p99": 1151.05,
+          "min": 635.49,
+          "max": 1151.05,
+          "mean": 841.8,
+          "timeouts_of_n": "0/11",
+          "rows_min_max": [
+            605,
+            605
+          ]
+        },
+        "s08b_histogram_text_common_24h": {
+          "desc": "histogram with text 'timeout', 24 h",
+          "first_ms": 4492.4,
+          "first_timeout": false,
+          "n": 5,
+          "p50": 5000,
+          "p95": 5000,
+          "p99": 5000,
+          "min": 4473.81,
+          "max": 5000,
+          "mean": 4832.73,
+          "timeouts_of_n": "3/6",
+          "rows_min_max": [
+            0,
+            242
+          ]
+        },
+        "s09_latest_100_24h": {
+          "desc": "latest 100, env, 24 h, no filter",
+          "first_ms": 3.9,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 2.83,
+          "p95": 3.26,
+          "p99": 3.73,
+          "min": 2.12,
+          "max": 3.73,
+          "mean": 2.77,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            100,
+            100
+          ]
+        },
+        "s10a_count_24h": {
+          "desc": "count(*) env, 24 h",
+          "first_ms": 183.3,
+          "first_timeout": false,
+          "n": 20,
+          "p50": 126.07,
+          "p95": 157.39,
+          "p99": 160.46,
+          "min": 114.29,
+          "max": 160.46,
+          "mean": 134.52,
+          "timeouts_of_n": "0/21",
+          "rows_min_max": [
+            575980,
+            575980
+          ]
+        },
+        "s10b_count_text_common_24h": {
+          "desc": "count(*) with text 'timeout', 24 h",
+          "first_ms": 3690.5,
+          "first_timeout": false,
+          "n": 5,
+          "p50": 3090.1,
+          "p95": 3993.28,
+          "p99": 3993.28,
+          "min": 2932,
+          "max": 3993.28,
+          "mean": 3353.6,
+          "timeouts_of_n": "0/6",
+          "rows_min_max": [
+            35879,
+            35879
+          ]
+        }
+      },
+      "explain": {
+        "s01_service_level_24h": {
+          "partitions_in_plan": [
+            "log_records_p20261117",
+            "log_records_p20261118"
+          ],
+          "partition_count": 2,
+          "subplans_removed": 0,
+          "indexes": [
+            "organization_id_project_id_service_id_idx"
+          ],
+          "execution_ms": 1.944,
+          "planning_ms": 0.719
+        },
+        "s02_text_common_24h": {
+          "partitions_in_plan": [
+            "log_records_p20261117",
+            "log_records_p20261118"
+          ],
+          "partition_count": 2,
+          "subplans_removed": 0,
+          "indexes": [
+            "organization_id_project_id_environmen_idx"
+          ],
+          "execution_ms": 16.577,
+          "planning_ms": 0.584
+        },
+        "s03_text_rare_24h": {
+          "partitions_in_plan": [
+            "log_records_p20261117",
+            "log_records_p20261118"
+          ],
+          "partition_count": 2,
+          "subplans_removed": 0,
+          "indexes": [
+            "organization_id_project_id_environmen_idx"
+          ],
+          "execution_ms": 2737.442,
+          "planning_ms": 0.43
+        },
+        "s04b_text_rare_7d": {
+          "partitions_in_plan": [],
+          "partition_count": 0,
+          "subplans_removed": 0,
+          "indexes": [],
+          "execution_ms": null,
+          "planning_ms": null
+        },
+        "s05_trace_id_7d": {
+          "partitions_in_plan": [
+            "log_records_p20261112",
+            "log_records_p20261113",
+            "log_records_p20261114",
+            "log_records_p20261115",
+            "log_records_p20261116",
+            "log_records_p20261117",
+            "log_records_p20261118"
+          ],
+          "partition_count": 7,
+          "subplans_removed": 0,
+          "indexes": [
+            "organization_id_trace_id_idx"
+          ],
+          "execution_ms": 0.671,
+          "planning_ms": 1.026
+        },
+        "s09_latest_100_24h": {
+          "partitions_in_plan": [
+            "log_records_p20261117",
+            "log_records_p20261118"
+          ],
+          "partition_count": 2,
+          "subplans_removed": 0,
+          "indexes": [
+            "organization_id_project_id_environmen_idx"
+          ],
+          "execution_ms": 0.351,
+          "planning_ms": 0.476
+        }
+      },
+      "activity_before": {
+        "other_active_sessions": 0,
+        "other_sessions": 0
+      },
+      "activity_after": {
+        "other_active_sessions": 0,
+        "other_sessions": 1
+      }
+    }
+  },
+  "pruning": {
+    "bounded_24h_custom_plan": {
+      "partitions_in_plan": [
+        "log_records_p20261117",
+        "log_records_p20261118"
+      ],
+      "partition_count": 2,
+      "subplans_removed": 0,
+      "indexes": [
+        "organization_id_project_id_service_id_idx"
+      ],
+      "execution_ms": 2.419,
+      "planning_ms": 0.56
+    },
+    "no_time_predicate": {
+      "partitions_in_plan": [
+        "log_records_p20261112",
+        "log_records_p20261113",
+        "log_records_p20261114",
+        "log_records_p20261115",
+        "log_records_p20261116",
+        "log_records_p20261117",
+        "log_records_p20261118"
+      ],
+      "partition_count": 7,
+      "subplans_removed": 0,
+      "indexes": [
+        "organization_id_project_id_service_id_idx"
+      ],
+      "execution_ms": 1,
+      "planning_ms": 0.954
+    },
+    "bounded_24h_generic_plan_runtime_pruning": {
+      "partitions_in_plan": [
+        "log_records_p20261117",
+        "log_records_p20261118"
+      ],
+      "partition_count": 2,
+      "subplans_removed": 5,
+      "indexes": [
+        "organization_id_project_id_service_id_idx"
+      ],
+      "execution_ms": 1.598,
+      "planning_ms": 1.419
+    }
+  }
+}

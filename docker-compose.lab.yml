@@ -1,0 +1,35 @@
+# Isolated Failure Lab PostgreSQL service (Milestone 2.2).
+# Completely separate from docker-compose.yml (nexus-postgres / nexus_pgdata) and prohibited databases.
+# Loopback-only host port (127.0.0.1:55433) and dedicated volume (nexus_lab_pgdata).
+services:
+  postgres-lab:
+    image: postgres:17
+    container_name: nexus-postgres-lab
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_LAB_PASSWORD:?POSTGRES_LAB_PASSWORD must be set}
+      POSTGRES_DB: nexus_lab_bootstrap
+      NEXUS_OWNER_PASSWORD: ${NEXUS_OWNER_PASSWORD:?NEXUS_OWNER_PASSWORD must be set}
+      NEXUS_APP_PASSWORD: ${NEXUS_APP_PASSWORD:?NEXUS_APP_PASSWORD must be set}
+      NEXUS_WORKER_PASSWORD: ${NEXUS_WORKER_PASSWORD:?NEXUS_WORKER_PASSWORD must be set}
+      NEXUS_MAINT_PASSWORD: ${NEXUS_MAINT_PASSWORD:?NEXUS_MAINT_PASSWORD must be set}
+    ports:
+      - "127.0.0.1:${POSTGRES_LAB_PORT:-55433}:5432"
+    command:
+      - postgres
+      - -c
+      - max_connections=200
+      - -c
+      - timezone=UTC
+      - -c
+      - synchronous_commit=on
+    volumes:
+      - nexus_lab_pgdata:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d nexus_lab_bootstrap"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  nexus_lab_pgdata:

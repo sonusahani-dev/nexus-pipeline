@@ -1,0 +1,40 @@
+{
+  "node": "v24.16.0",
+  "platform": "win32",
+  "events": 71,
+  "by_kind": {
+    "real": 65,
+    "synthetic": 6
+  },
+  "by_tier": {
+    "gated": 57,
+    "judgment": 3,
+    "limitation": 11
+  },
+  "distinct_groups_labeled": 29,
+  "distinct_fingerprints": 30,
+  "pairwise_gated_only": {
+    "tp": 49,
+    "fp_over_merge_pairs": 0,
+    "fn_over_split_pairs": 0,
+    "tn": 1547,
+    "precision": 1,
+    "recall": 1
+  },
+  "pairwise_all_cases_vs_ideal_labels": {
+    "tp": 53,
+    "fp_over_merge_pairs": 7,
+    "fn_over_split_pairs": 27,
+    "tn": 2398,
+    "precision": 0.8833,
+    "recall": 0.6625
+  },
+  "pairwise_excluding_synthetic": {
+    "tp": 49,
+    "fp_over_merge_pairs": 5,
+    "fn_over_split_pairs": 27,
+    "tn": 1999,
+    "precision": 0.9074,
+    "recall": 0.6447
+  }
+}

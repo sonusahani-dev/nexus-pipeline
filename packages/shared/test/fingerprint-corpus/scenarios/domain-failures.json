@@ -1,0 +1,136 @@
+{
+  "id": "domain-failures",
+  "family": "domain-validation",
+  "service": "checkout",
+  "root_cause": "Validation and domain errors thrown from named functions across several files of the checkout service (custom Error subclasses, some with cause chains).",
+  "labeling": "expected_group_key is assigned by hand from the known root cause of the demo code path (as in S-7); it is not derived from NEXUS output",
+  "groups": [
+    {
+      "expected_group_key": "domain.validate-quantity",
+      "root_cause": "validateQuantity rejects a non-positive quantity (ValidationError, order id and value vary)",
+      "event_ids": [
+        "domain-failures.quantity-o-1",
+        "domain-failures.quantity-o-2",
+        "domain-failures.quantity-o-3",
+        "domain-failures.quantity-o-4"
+      ]
+    },
+    {
+      "expected_group_key": "domain.validate-email",
+      "root_cause": "validateEmail rejects an email without @: same class, different validator and root cause",
+      "event_ids": [
+        "domain-failures.email-0",
+        "domain-failures.email-1",
+        "domain-failures.email-2"
+      ]
+    },
+    {
+      "expected_group_key": "domain.card-declined",
+      "root_cause": "chargeCard: issuer declined the card (PaymentDeclinedError caused by GatewayError), reached through handleCheckout; the reorder events (handleReorder) share this label",
+      "event_ids": [
+        "domain-failures.card-declined-o-11",
+        "domain-failures.card-declined-o-12",
+        "domain-failures.card-declined-o-13",
+        "domain-failures.card-declined-o-14",
+        "domain-failures.card-declined-reorder-o-21",
+        "domain-failures.card-declined-reorder-o-22"
+      ]
+    },
+    {
+      "expected_group_key": "domain.out-of-stock",
+      "root_cause": "reserveStock: requested sku is out of stock (InventoryError)",
+      "event_ids": [
+        "domain-failures.stock-sku-1",
+        "domain-failures.stock-sku-2",
+        "domain-failures.stock-sku-3"
+      ]
+    },
+    {
+      "expected_group_key": "domain.pricing-config",
+      "root_cause": "loadPricingConfig: required key missing, nested ConfigError cause chain of depth 3",
+      "event_ids": [
+        "domain-failures.pricing-config-0",
+        "domain-failures.pricing-config-1"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "case_id": "domain-failures.quantity-o-1",
+      "expected_group_key": "domain.validate-quantity"
+    },
+    {
+      "case_id": "domain-failures.quantity-o-2",
+      "expected_group_key": "domain.validate-quantity"
+    },
+    {
+      "case_id": "domain-failures.quantity-o-3",
+      "expected_group_key": "domain.validate-quantity"
+    },
+    {
+      "case_id": "domain-failures.quantity-o-4",
+      "expected_group_key": "domain.validate-quantity"
+    },
+    {
+      "case_id": "domain-failures.email-0",
+      "expected_group_key": "domain.validate-email"
+    },
+    {
+      "case_id": "domain-failures.email-1",
+      "expected_group_key": "domain.validate-email"
+    },
+    {
+      "case_id": "domain-failures.email-2",
+      "expected_group_key": "domain.validate-email"
+    },
+    {
+      "case_id": "domain-failures.card-declined-o-11",
+      "expected_group_key": "domain.card-declined"
+    },
+    {
+      "case_id": "domain-failures.card-declined-o-12",
+      "expected_group_key": "domain.card-declined"
+    },
+    {
+      "case_id": "domain-failures.card-declined-o-13",
+      "expected_group_key": "domain.card-declined"
+    },
+    {
+      "case_id": "domain-failures.card-declined-o-14",
+      "expected_group_key": "domain.card-declined"
+    },
+    {
+      "case_id": "domain-failures.card-declined-reorder-o-21",
+      "expected_group_key": "domain.card-declined",
+      "known_limitation": true,
+      "limitation_kind": "over_split"
+    },
+    {
+      "case_id": "domain-failures.card-declined-reorder-o-22",
+      "expected_group_key": "domain.card-declined",
+      "known_limitation": true,
+      "limitation_kind": "over_split"
+    },
+    {
+      "case_id": "domain-failures.stock-sku-1",
+      "expected_group_key": "domain.out-of-stock"
+    },
+    {
+      "case_id": "domain-failures.stock-sku-2",
+      "expected_group_key": "domain.out-of-stock"
+    },
+    {
+      "case_id": "domain-failures.stock-sku-3",
+      "expected_group_key": "domain.out-of-stock"
+    },
+    {
+      "case_id": "domain-failures.pricing-config-0",
+      "expected_group_key": "domain.pricing-config"
+    },
+    {
+      "case_id": "domain-failures.pricing-config-1",
+      "expected_group_key": "domain.pricing-config"
+    }
+  ],
+  "notes": "The reorder events share the label domain.card-declined (same root cause). Fingerprint v1 includes up to 5 in-app frames, so a different caller splits them: S-7 J1, documented as a known limitation."
+}

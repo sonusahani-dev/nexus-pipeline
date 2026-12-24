@@ -1,0 +1,6 @@
+{
+  "name": "checkout",
+  "version": "2.0.0",
+  "private": true,
+  "note": "demo service metadata for the NEXUS B4a corpus capture (not a package)"
+}
