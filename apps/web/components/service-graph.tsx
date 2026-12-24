@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { DepEdge, GraphNode } from '../lib/dependencies-api';
 import { DASH, NODE_H, NODE_W, describeEdge, edgeKind, layoutGraph } from '../lib/service-graph-layout';
 
-const SEVERITY_COLOR: Record<string, string> = { critical: '#d93025', high: '#e8710a', medium: '#f9ab00', low: '#5f6368' };
+const SEVERITY_COLOR: Record<string, string> = { critical: 'var(--severity-critical)', high: 'var(--severity-high)', medium: 'var(--severity-medium)', low: 'var(--severity-low)' };
 
 /**
  * Service dependency graph as inline SVG (no chart library). Everything is a React text node: service names and notes come from telemetry and

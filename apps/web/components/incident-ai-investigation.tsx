@@ -81,7 +81,7 @@ export function IncidentAiInvestigation({
   const packItems = inv?.pack?.items ?? [];
 
   return (
-    <section aria-label="AI Investigation" style={{ border: '1px solid #333', padding: '1rem', borderRadius: 6, marginTop: '1rem' }}>
+    <section aria-label="AI Investigation" style={{ border: '1px solid var(--line-strong)', background: 'var(--card)', padding: '1rem', borderRadius: 'var(--radius-md)', marginTop: '1rem' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
         <h2 style={{ margin: 0 }}>AI Investigation</h2>
         {canManage && (

@@ -1,0 +1,129 @@
+/* ==========================================================================
+   NEXUS Design System Tokens (Single Source of Truth)
+   --------------------------------------------------------------------------
+   To re-theme the entire frontend, update the 9 --palette-* hex values
+   and/or the --font-* stacks below. All semantic surface, text, border,
+   accent, chart, and status tokens derive from this file.
+   ========================================================================== */
+
+:root {
+  /* 1. Brand Color Palette (Coolors: 03045e -> caf0f8) */
+  --palette-950: #03045e;
+  --palette-900: #023e8a;
+  --palette-700: #0077b6;
+  --palette-600: #0096c7;
+  --palette-500: #00b4d8;
+  --palette-400: #48cae4;
+  --palette-300: #90e0ef;
+  --palette-200: #ade8f4;
+  --palette-100: #caf0f8;
+
+  /* 2. Typography Tokens */
+  --font-sans: "Inter", "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.8125rem;    /* 13px */
+  --text-base: 0.9375rem;  /* 15px */
+  --text-md: 1.0625rem;    /* 17px */
+  --text-lg: 1.25rem;      /* 20px */
+  --text-xl: 1.375rem;     /* 22px */
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --tracking-tight: -0.015em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-brand: 0.08em;
+
+  /* 3. Spacing & Shape Tokens */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-pill: 9999px;
+  --container-max: 1000px;
+  --narrow-max: 380px;
+
+  /* 4. Semantic Surface, Text & Border Tokens (Light Mode) */
+  --bg: color-mix(in srgb, var(--palette-100) 22%, #ffffff);
+  --bg-elevated: #ffffff;
+  --card: color-mix(in srgb, var(--palette-100) 42%, #ffffff);
+  --card-hover: color-mix(in srgb, var(--palette-100) 68%, #ffffff);
+
+  --fg: var(--palette-950);
+  --fg-secondary: var(--palette-900);
+  --muted: color-mix(in srgb, var(--palette-900) 72%, #64748b);
+
+  --line: var(--palette-200);
+  --line-strong: var(--palette-300);
+
+  --accent: var(--palette-700);
+  --accent-hover: var(--palette-900);
+  --accent-soft: var(--palette-100);
+  --accent-fg: #ffffff;
+  --focus-ring: var(--palette-500);
+
+  /* 5. Semantic Status & Severity Tokens */
+  --warn: #a15c00;
+  --status-success: #067647;
+  --status-warning: #b54708;
+  --status-danger: #b42318;
+  --status-info: var(--palette-700);
+
+  --severity-critical: #d93025;
+  --severity-high: #e8710a;
+  --severity-medium: #b54708;
+  --severity-low: var(--muted);
+
+  /* 6. Chart Series Tokens */
+  --chart-1: var(--palette-700);
+  --chart-2: var(--palette-500);
+  --chart-3: var(--palette-900);
+  --chart-4: var(--palette-400);
+  --chart-5: var(--palette-600);
+  --chart-6: var(--palette-300);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: color-mix(in srgb, var(--palette-950) 92%, #000000);
+    --bg-elevated: color-mix(in srgb, var(--palette-950) 80%, #020817);
+    --card: color-mix(in srgb, var(--palette-900) 32%, var(--palette-950));
+    --card-hover: color-mix(in srgb, var(--palette-900) 48%, var(--palette-950));
+
+    --fg: var(--palette-100);
+    --fg-secondary: var(--palette-200);
+    --muted: var(--palette-300);
+
+    --line: color-mix(in srgb, var(--palette-700) 42%, transparent);
+    --line-strong: var(--palette-700);
+
+    --accent: var(--palette-500);
+    --accent-hover: var(--palette-400);
+    --accent-soft: color-mix(in srgb, var(--palette-700) 28%, transparent);
+    --accent-fg: var(--palette-950);
+    --focus-ring: var(--palette-300);
+
+    --warn: #e5a23a;
+    --status-success: #34d399;
+    --status-warning: #fbbf24;
+    --status-danger: #f87171;
+    --status-info: var(--palette-400);
+
+    --severity-critical: #f87171;
+    --severity-high: #fb923c;
+    --severity-medium: #fbbf24;
+    --severity-low: var(--palette-300);
+  }
+}

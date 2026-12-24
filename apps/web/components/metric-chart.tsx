@@ -62,7 +62,7 @@ export function buildChart(series: QuerySeries[], fromMs: number, toMs: number, 
   return { width: size.width, height: size.height, lines, yTicks, xTicks, empty: false };
 }
 
-const COLORS = ['var(--accent)', '#1a7f37', 'var(--warn)', '#8250df', '#cf222e', '#0a7d8c'];
+const COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--chart-6)'];
 
 export function MetricChart({ series, fromMs, toMs, unit }: { series: QuerySeries[]; fromMs: number; toMs: number; unit?: string | null }) {
   const g = buildChart(series, fromMs, toMs);

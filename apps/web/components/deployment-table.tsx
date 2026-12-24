@@ -3,10 +3,10 @@ import type { DeploymentItem } from '../app/orgs/[orgId]/deployments/api';
 import { timeAgo } from '../lib/format';
 
 /** Everything below is rendered as React text nodes: CI-provided content (release, repository, url) is never interpreted as HTML. */
-const COLORS: Record<string, string> = { failed: '#b42318', succeeded: '#067647', rolled_back: '#b54708', started: '#475467' };
+const COLORS: Record<string, string> = { failed: 'var(--status-danger)', succeeded: 'var(--status-success)', rolled_back: 'var(--status-warning)', started: 'var(--muted)' };
 
 export function DeploymentStatusBadge({ status }: { status: string }) {
-  return <span className={`pill deployment-status deployment-status-${/^[a-z_]{1,20}$/.test(status) ? status : 'unknown'}`} style={{ color: COLORS[status] ?? '#475467' }}>{status.replace('_', ' ')}</span>;
+  return <span className={`pill deployment-status deployment-status-${/^[a-z_]{1,20}$/.test(status) ? status : 'unknown'}`} style={{ color: COLORS[status] ?? 'var(--muted)' }}>{status.replace('_', ' ')}</span>;
 }
 
 /** A link target is only ever an absolute http(s) URL: anything else (javascript:, data:, relative) is shown as plain text, never as an href. */
