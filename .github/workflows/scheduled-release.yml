@@ -1,0 +1,29 @@
+name: Scheduled NEXUS Release
+
+on:
+  schedule:
+    # 14:30 UTC = 8:00 PM IST on December 25
+    - cron: '30 14 25 12 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Publish v1.0.0 release if not already published
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            echo "Release v1.0.0 already exists; skipping."
+            exit 0
+          fi
+          gh release create v1.0.0 \
+            --title "NEXUS — AI Production Incident Intelligence Platform" \
+            --notes-file docs/press-release/NEXUS-PRESS-RELEASE.md
