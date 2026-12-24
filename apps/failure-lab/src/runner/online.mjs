@@ -191,12 +191,13 @@ export async function startLabStack({
 
   try {
     // 2. Verify db-identity-guard.cjs inside both live processes
-    for (const label of ['api', 'worker']) {
+    for (const [label, proc] of [['api', apiProc], ['worker', workerProc]]) {
       const idFile = path.join(identityDir, `identity-${label}.json`);
       const rep = await waitFor(() => {
+        if (proc.exitCode !== null) throw new Error(`${label} exited early (${proc.exitCode}): ${proc.logs.slice(-500)}`);
         if (!fs.existsSync(idFile)) return null;
         return JSON.parse(fs.readFileSync(idFile, 'utf8'));
-      }, `db-identity-guard receipt for ${label}`, 30_000);
+      }, `db-identity-guard receipt for ${label}`, 45_000);
       const dbs = rep.current_database ? Object.values(rep.current_database) : [];
       if (!rep.ok || dbs.length !== 4 || !dbs.every((d) => d === safeDb)) {
         throw new Error(`Identity guard mismatch in ${label}: ${JSON.stringify(rep)}`);
@@ -222,6 +223,8 @@ export async function startLabStack({
       getLogs: () => ({ api: apiProc.logs, worker: workerProc.logs }),
     };
   } catch (err) {
+    console.error('[startLabStack] API logs:', apiProc.logs.slice(-1000));
+    console.error('[startLabStack] Worker logs:', workerProc.logs.slice(-1000));
     await stop();
     throw err;
   }

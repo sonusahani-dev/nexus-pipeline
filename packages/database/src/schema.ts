@@ -313,3 +313,5 @@ export * from './schema-logs.js';
 export * from './schema-deployments.js';
 export * from './schema-notifications.js';
 export * from './schema-metrics.js';
+export * from './schema-ai.js';
+export * from './schema-integrations.js';

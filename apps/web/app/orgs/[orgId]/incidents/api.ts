@@ -43,3 +43,12 @@ export async function listAssignable(orgId: string, role: Role | undefined): Pro
 }
 
 export const incidentRequest = <T = unknown>(path: string, method: string, body?: unknown): Promise<RuleCallResult<T>> => ruleRequest<T>(path, method, body);
+
+export async function getLatestInvestigation(orgId: string, incidentId: string) {
+  const list = await sessionGet<{ items: Array<{ id: string }> }>(`/orgs/${enc(orgId)}/incidents/${enc(incidentId)}/investigations`);
+  const first = list.items[0];
+  if (!first) return null;
+  return sessionGet<import('../../../../components/incident-ai-investigation').AiInvestigationDetail>(
+    `/orgs/${enc(orgId)}/investigations/${enc(first.id)}`,
+  );
+}

@@ -2,15 +2,16 @@ import { notFound } from 'next/navigation';
 import { ApiError, getMe, listOrgs } from '../../../../../lib/api';
 import type { IncidentStatus } from '../../../../../lib/incidents';
 import {
-  addCommentAction, assignIncidentAction, attachLinkAction, removeLinkAction, deleteCommentAction, editCommentAction, setSeverityAction, suppressIncidentAction, transitionIncidentAction, unsuppressIncidentAction,
+  addCommentAction, assignIncidentAction, attachLinkAction, cancelInvestigationAction, decideRecommendationAction, removeLinkAction, deleteCommentAction, editCommentAction, setSeverityAction, startInvestigationAction, suppressIncidentAction, transitionIncidentAction, unsuppressIncidentAction,
 } from '../../../../actions/incidents';
+import { IncidentAiInvestigation } from '../../../../../components/incident-ai-investigation';
 import { IncidentComments } from '../../../../../components/incident-comments';
 import { IncidentControls } from '../../../../../components/incident-controls';
 import { IncidentEvidence } from '../../../../../components/incident-evidence';
 import { IncidentTimeline } from '../../../../../components/incident-timeline';
 import { IncidentTags, SeverityBadge, StatusBadge } from '../../../../../components/incident-badges';
 import { absoluteTime } from '../logic';
-import { getComments, getIncident, getLinks, getRelatedCandidates, getTimeline, listAssignable } from '../api';
+import { getComments, getIncident, getLatestInvestigation, getLinks, getRelatedCandidates, getTimeline, listAssignable } from '../api';
 import type { TransitionForm } from '../logic';
 
 export const dynamic = 'force-dynamic';
@@ -34,9 +35,15 @@ export default async function IncidentPage({ params }: { params: Promise<{ orgId
   }
   if (!role) notFound();
   const members = await listAssignable(orgId, role);
-  // Suggestions are optional: a failure here never hides the incident.
-  const candidates = await getRelatedCandidates(orgId, incidentId).then((r) => r.items).catch(() => []);
+  // Suggestions & AI investigation are optional: a failure here never hides the incident.
+  const [candidates, latestInvestigation] = await Promise.all([
+    getRelatedCandidates(orgId, incidentId).then((r) => r.items).catch(() => []),
+    getLatestInvestigation(orgId, incidentId).catch(() => null),
+  ]);
   const v = incident.version;
+  async function startAi() { 'use server'; return startInvestigationAction(orgId, incidentId); }
+  async function cancelAi(invId: string) { 'use server'; return cancelInvestigationAction(orgId, incidentId, invId); }
+  async function decideAi(recId: string, decision: 'approved' | 'rejected', note?: string) { 'use server'; return decideRecommendationAction(orgId, incidentId, recId, decision, note); }
   async function transition(expectedVersion: number, form: TransitionForm) { 'use server'; return transitionIncidentAction(orgId, incidentId, expectedVersion, form); }
   async function assign(expectedVersion: number, userId: string | null) { 'use server'; return assignIncidentAction(orgId, incidentId, expectedVersion, userId); }
   async function setSeverity(expectedVersion: number, severity: string) { 'use server'; return setSeverityAction(orgId, incidentId, expectedVersion, severity); }
@@ -64,6 +71,7 @@ export default async function IncidentPage({ params }: { params: Promise<{ orgId
       />
       <h2>Evidence</h2>
       <IncidentEvidence orgId={orgId} role={role} version={v} links={links.items} candidates={candidates} actions={{ attach, remove: removeLink }} />
+      <IncidentAiInvestigation role={role} latest={latestInvestigation} actions={{ start: startAi, cancel: cancelAi, decide: decideAi }} />
       <h2>Comments</h2>
       <IncidentComments comments={comments.items} role={role} userId={me.id} actions={{ add, edit, remove }} />
       <h2>Timeline</h2>

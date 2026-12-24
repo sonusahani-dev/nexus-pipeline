@@ -41,6 +41,8 @@ export const JOB_QUEUES = {
   linkDeployment: q('link-deployment'),
   // Task 3.17 (mechanism only: the retention duration is a pending owner decision, FD-6)
   purgeOrganization: q('purge-organization', { retryLimit: 5, expireInSeconds: 300 }),
+  // Phase 5: AI Investigation
+  aiInvestigate: q('ai-investigate', { retryLimit: 1, expireInSeconds: 180 }, { localConcurrency: 2 }),
 } as const;
 
 export const ALL_JOB_QUEUES: readonly QueueDef[] = Object.values(JOB_QUEUES);

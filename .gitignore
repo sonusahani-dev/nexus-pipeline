@@ -36,3 +36,10 @@ Thumbs.db
 
 # local agent tooling state
 .claude/settings.local.json
+
+# generated runtime temp & bundles
+apps/failure-lab/.tmp-online/
+apps/failure-lab/artifacts/
+tools/e2e/.tmp/
+bundles/
+*.bundle

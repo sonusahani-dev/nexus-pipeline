@@ -82,3 +82,31 @@ export async function removeLinkAction(orgId: string, id: string, linkId: string
   if (!UUID.test(linkId)) return { error: 'This link cannot be removed.' };
   return send(orgId, id, `${base(orgId, id)}/links/${enc(linkId)}`, 'DELETE', undefined, 'Link removed.');
 }
+
+export async function startInvestigationAction(orgId: string, incidentId: string): Promise<IncidentActionState> {
+  return send(orgId, incidentId, `${base(orgId, incidentId)}/investigate`, 'POST', undefined, 'AI investigation queued.');
+}
+
+export async function cancelInvestigationAction(orgId: string, incidentId: string, investigationId: string): Promise<IncidentActionState> {
+  if (!UUID.test(investigationId)) return { error: 'Invalid investigation id.' };
+  return send(orgId, incidentId, `/orgs/${enc(orgId)}/investigations/${enc(investigationId)}/cancel`, 'POST', undefined, 'Investigation cancelled.');
+}
+
+export async function decideRecommendationAction(
+  orgId: string,
+  incidentId: string,
+  recommendationId: string,
+  decision: 'approved' | 'rejected',
+  note?: string,
+): Promise<IncidentActionState> {
+  if (!UUID.test(recommendationId)) return { error: 'Invalid recommendation id.' };
+  const verb = decision === 'approved' ? 'approve' : 'reject';
+  return send(
+    orgId,
+    incidentId,
+    `/orgs/${enc(orgId)}/recommendations/${enc(recommendationId)}/${verb}`,
+    'POST',
+    note ? { note } : {},
+    `Recommendation ${decision}.`,
+  );
+}
